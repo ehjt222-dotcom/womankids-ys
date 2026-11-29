@@ -3753,3 +3753,94 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .mascot-art { order: -1; width: 100%; max-width: 420px; margin: 0 auto; }
   .mascot-chips { justify-content: flex-start; }
 }
+
+/* ============================================================
+   GUIDE BAND — 모바일 입소 안내서 안내 (index.html → guide.html)
+   ============================================================ */
+.guide-band {
+  padding: 26px 0 0;
+}
+
+.guide-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  background:
+    linear-gradient(118deg, #eef4ec 0%, #fdf8ee 58%, #fbece3 100%);
+  border: 1px solid #e3ebde;
+  box-shadow: var(--shadow-s);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.guide-card:hover,
+.guide-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-m);
+  border-color: #d5e2d0;
+}
+
+.guide-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--sage-d);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(69, 96, 78, 0.8);
+}
+
+.guide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.guide-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+}
+
+.guide-copy strong {
+  font-family: "Noto Serif KR", "Pretendard Variable", Pretendard, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--sage-dd);
+  line-height: 1.4;
+}
+
+.guide-desc {
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.guide-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sage-d);
+  border: 1px solid #e0e8db;
+}
+
+@media (max-width: 640px) {
+  .guide-band { padding-top: 18px; }
+  .guide-card { gap: 12px; padding: 15px 16px; border-radius: 17px; }
+  .guide-ico { width: 40px; height: 40px; border-radius: 13px; }
+  .guide-copy strong { font-size: 16px; }
+  .guide-desc { font-size: 12.2px; }
+  .guide-go { display: none; }
+}
