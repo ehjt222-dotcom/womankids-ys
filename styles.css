@@ -1740,6 +1740,15 @@ h2.promise-title span { color: var(--sage-d); }
   line-height: 1.7;
 }
 
+.section-note a {
+  color: var(--sage-d);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(69, 96, 78, 0.28);
+  padding-bottom: 1px;
+}
+
+.section-note a:hover { border-bottom-color: var(--sage-d); }
+
 /* ------------------------------------------------------------
    Ratio — 교사 대 아동 비율 (법정 기준 비교)
    ------------------------------------------------------------ */
@@ -3843,4 +3852,137 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .guide-copy strong { font-size: 16px; }
   .guide-desc { font-size: 12.2px; }
   .guide-go { display: none; }
+}
+
+/* ============================================================
+   CAMPUS BAND — 여광이네 교실 구경하기 (index.html → campus.html)
+   ============================================================ */
+.campus-band {
+  padding: 48px 0 0;
+}
+
+.campus-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 22px 18px 18px;
+  border-radius: 24px;
+  background:
+    radial-gradient(420px 200px at 6% 0%, #fdeedd 0%, rgba(253, 238, 221, 0) 70%),
+    linear-gradient(118deg, #fdf6e9 0%, #fdf8ee 46%, #f2f7ec 100%);
+  border: 1px solid #efe3cf;
+  box-shadow: var(--shadow-s);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.campus-card:hover,
+.campus-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-m);
+  border-color: #e8d8bf;
+}
+
+.campus-thumb {
+  flex: none;
+  width: 208px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fdf4e6;
+  box-shadow: 0 10px 24px -16px rgba(96, 74, 50, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+}
+
+.campus-thumb img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.campus-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.campus-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sun-d);
+}
+
+.campus-copy strong {
+  font-family: "Noto Serif KR", "Pretendard Variable", Pretendard, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--sage-dd);
+  line-height: 1.4;
+}
+
+.campus-desc {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  letter-spacing: -0.02em;
+  line-height: 1.6;
+}
+
+.campus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.campus-tags li {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7c6a52;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #efe4d3;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+
+.campus-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--sage-d);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: 0 14px 26px -18px rgba(69, 96, 78, 0.95);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.campus-card:hover .campus-go {
+  transform: translateX(2px);
+  background: var(--sage-dd);
+}
+
+@media (max-width: 900px) {
+  .campus-card { flex-wrap: wrap; gap: 14px 18px; }
+  .campus-thumb { width: 156px; }
+  .campus-go { margin-left: auto; }
+}
+
+@media (max-width: 640px) {
+  .campus-band { padding-top: 34px; }
+  .campus-card { padding: 14px; border-radius: 19px; gap: 12px; }
+  .campus-thumb { width: 100%; border-radius: 13px; }
+  .campus-thumb img { aspect-ratio: 16 / 8; }
+  .campus-copy strong { font-size: 17px; }
+  .campus-desc { font-size: 12.4px; }
+  .campus-tags { display: none; }
+  .campus-go { width: 100%; justify-content: center; padding: 11px 16px; }
 }
