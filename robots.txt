@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# 원장님 전용 비서실(office.html)은 검색에 노출하지 않습니다.
+Disallow: /womankids-ys/office.html
+Disallow: /womankids-ys/office-manifest.json
+Disallow: /womankids-ys/status.json
+
+Sitemap: https://ehjt222-dotcom.github.io/womankids-ys/sitemap.xml
