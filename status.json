@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-11-30 21:58 KST",
+  "note": "원아·학부모 개인정보는 담지 않습니다. 채널·루틴·공개 운영 상태만 표시합니다.",
+  "channels": [
+    {
+      "id": "instagram",
+      "icon": "📷",
+      "name": "인스타그램",
+      "handle": "@womankids_ys",
+      "state": "ok",
+      "stateLabel": "정상 운영 중",
+      "detail": "오늘 복구 완료 · 게시물 6개",
+      "url": "https://www.instagram.com/womankids_ys/"
+    },
+    {
+      "id": "blog",
+      "icon": "📝",
+      "name": "네이버 블로그",
+      "handle": "blog.naver.com/8196077",
+      "state": "ok",
+      "stateLabel": "정상 운영 중",
+      "detail": "새 댓글 0건",
+      "url": "https://blog.naver.com/8196077"
+    },
+    {
+      "id": "smartplace",
+      "icon": "📍",
+      "name": "스마트플레이스 · 지도",
+      "handle": "플레이스 · 네이버 지도",
+      "state": "progress",
+      "stateLabel": "진행 중",
+      "detail": "주인 변경 완료 · 기본정보 검토중(12/7 예상) · 1:1 정정 문의 접수 완료",
+      "url": "https://map.naver.com/p/search/%EA%B5%AD%EA%B3%B5%EB%A6%BD%20%EC%97%AC%EC%84%B1%EC%9D%98%EA%B4%91%EC%9E%A5%EC%96%B4%EB%A6%B0%EC%9D%B4%EC%A7%91"
+    },
+    {
+      "id": "homepage",
+      "icon": "🏡",
+      "name": "홈페이지",
+      "handle": "womankids-ys",
+      "state": "ok",
+      "stateLabel": "정상 가동 중",
+      "detail": "모바일 안내서 · 교실맵 · 새 비서실 반영",
+      "url": "https://ehjt222-dotcom.github.io/womankids-ys/"
+    }
+  ],
+  "doneToday": [
+    "인스타그램 복구 · 프로필 링크 연결",
+    "스마트플레이스 사진 · 운영시간 · SNS 3종 반영",
+    "Gmail · 네이버메일 2,700여 통 정리",
+    "신입교사 연수 PT 10장 완성",
+    "여광이 단짝 '포근이' 캐릭터 제작",
+    "네이버 1:1 정정 문의 접수",
+    "비서실 3D 평면도 새로 단장 — 지휘실·대회의실·워크스테이션·라운지",
+    "여광이·포근이·희망이 비서실 입주 (희망이 = 명예 힐링실장)"
+  ],
+  "pending": [
+    {
+      "title": "네이버 지도 홈페이지 주소 반영 확인",
+      "when": "매일 10:10",
+      "state": "progress"
+    },
+    {
+      "title": "스마트플레이스 대표키워드 등록",
+      "when": "12/1 09:30",
+      "state": "wait"
+    },
+    {
+      "title": "금요일 어린이집 · 유치원 카드뉴스 게시",
+      "when": "12/4 13:00",
+      "state": "wait"
+    },
+    {
+      "title": "놀이사진 피드 준비",
+      "when": "내일(12/1)",
+      "state": "wait"
+    }
+  ],
+  "routines": [
+    {
+      "icon": "☀️",
+      "title": "아침 브리핑",
+      "when": "매일 09:03"
+    },
+    {
+      "icon": "🌱",
+      "title": "세이브더칠드런 강사모집 체크",
+      "when": "매일 09:00"
+    },
+    {
+      "icon": "💬",
+      "title": "댓글 · 리뷰 점검",
+      "when": "매일 10 · 14 · 18시"
+    },
+    {
+      "icon": "📸",
+      "title": "인스타그램 피드 챙기기",
+      "when": "매일 13:00"
+    },
+    {
+      "icon": "🔎",
+      "title": "지도 홈페이지 주소 반영 확인",
+      "when": "매일 10:10"
+    },
+    {
+      "icon": "🧹",
+      "title": "Gmail 광고메일 정리",
+      "when": "매주 월 08:30"
+    },
+    {
+      "icon": "🧹",
+      "title": "네이버메일 광고 정리",
+      "when": "매주 수 08:30"
+    }
+  ]
+}
