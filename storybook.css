@@ -626,3 +626,340 @@ h2.phil-title {
 @media (prefers-reduced-motion: reduce) {
   .hero-sticker { animation: none; }
 }
+
+/* ------------------------------------------------------------
+   여광 이음 프로젝트 — 연령을 잇는 다섯 걸음 (2026-12-03)
+   ------------------------------------------------------------ */
+.ieum {
+  position: relative;
+  background:
+    radial-gradient(760px 460px at 92% -8%, rgba(251, 236, 216, 0.75), rgba(251, 236, 216, 0) 66%),
+    radial-gradient(700px 500px at -6% 102%, rgba(228, 238, 224, 0.7), rgba(228, 238, 224, 0) 72%),
+    linear-gradient(180deg, #fdf9f1 0%, #fbf8f2 62%, #faf6ee 100%);
+  border-top: 1px solid #f7ecdb;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.ieum-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(22px, 3.6vw, 56px);
+  align-items: end;
+}
+
+.ieum-head { max-width: 720px; }
+
+.ieum-title { margin: 14px 0 16px; }
+
+.ieum-accent { color: var(--sage-dd); }
+
+.ieum-accent em {
+  font-style: normal;
+  color: var(--terra);
+}
+
+.ieum-lead {
+  max-width: 40em;
+  color: var(--ink-2);
+  font-size: clamp(0.94rem, 1.05vw, 1rem);
+  line-height: 1.82;
+  word-break: keep-all;
+}
+
+.ieum-aside { display: flex; justify-content: flex-end; }
+
+.ieum-aside .yg-note { max-width: 30em; margin-top: 0; }
+
+/* 다섯 걸음 흐름 띠 */
+.ieum-steps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(20px, 2.6vw, 30px) 0 clamp(18px, 2.2vw, 24px);
+  padding: 12px 18px;
+  border: 1px solid #e9e2d3;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.ieum-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+}
+
+.ieum-step i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tint, var(--sage));
+  opacity: 0.9;
+}
+
+.ieum-step > span {
+  color: var(--ink-2);
+  font-size: 0.775rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.ieum-step > span b { color: var(--ink); font-weight: 700; }
+
+.ieum-step-arrow { padding: 0 2px; color: #c9c0af; font-size: 0.72rem; }
+
+/* 다섯 카드 */
+.ieum-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ieum-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(44, 53, 47, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ieum-card:hover {
+  transform: translateY(-4px);
+  border-color: #e3dbc9;
+  box-shadow: 0 18px 44px -24px rgba(44, 53, 47, 0.42);
+}
+
+.ieum-card-top {
+  padding: 22px 18px 20px;
+  text-align: center;
+  background: linear-gradient(168deg, var(--tint-l, #eef3ec), var(--tint-ll, #e4eee2));
+}
+
+.ieum-card-age {
+  display: inline-block;
+  padding: 3px 13px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--tint-ink, var(--sage-d));
+  font-size: 0.735rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 8px rgba(70, 62, 45, 0.06);
+}
+
+.ieum-card-name {
+  margin-top: 9px;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.ieum-card-en {
+  margin-top: 5px;
+  color: var(--tint-ink, var(--sage-d));
+  font-size: 0.605rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  opacity: 0.72;
+}
+
+.ieum-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 17px 17px 19px;
+}
+
+.ieum-card-when {
+  margin-bottom: 11px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--sage-dd);
+  font-size: 0.855rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ieum-card-desc {
+  color: var(--ink-2);
+  font-size: 0.812rem;
+  line-height: 1.72;
+}
+
+.ieum-card-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.ieum-card-acts span {
+  padding: 4px 9px 5px;
+  border: 1px solid #e8e1d3;
+  border-radius: 999px;
+  background: #fdfbf6;
+  color: #5f6a62;
+  font-size: 0.685rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 다름이 어우러져 함께 자라는 이음 */
+.harmony {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 26px);
+  margin-top: clamp(24px, 2.8vw, 34px);
+  padding: clamp(22px, 3vw, 30px) clamp(22px, 3.2vw, 34px);
+  border-radius: 26px;
+  background: linear-gradient(112deg, #3f5a49 0%, #4a6653 52%, #58755f 100%);
+  color: #fdf8ee;
+  box-shadow: 0 26px 54px -40px rgba(50, 72, 58, 0.95);
+}
+
+.harmony::after {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 216, 158, 0.34), rgba(255, 216, 158, 0) 68%);
+  pointer-events: none;
+}
+
+.harmony-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fbe3c6;
+}
+
+.harmony-text { position: relative; }
+
+.harmony-tag {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #f3cfa7;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.harmony-title {
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+
+.harmony-desc {
+  margin-top: 6px;
+  max-width: 52em;
+  color: rgba(253, 248, 238, 0.84);
+  font-size: 0.845rem;
+  line-height: 1.72;
+}
+
+@media (max-width: 1120px) and (min-width: 901px) {
+  .ieum-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .ieum-card { grid-column: span 2; }
+  .ieum-card:nth-child(4),
+  .ieum-card:nth-child(5) { grid-column: span 3; }
+}
+
+@media (max-width: 900px) {
+  .ieum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+@media (max-width: 640px) {
+  .ieum { padding: 34px 0 40px; }
+  .ieum-top { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ieum-aside { display: block; }
+  .ieum-aside .yg-note { margin-top: 16px; padding: 10px 13px 10px 10px; }
+  .ieum-aside .yg-note-face { width: 32px; height: 32px; }
+  .ieum-aside .yg-note-body { font-size: 0.795rem; }
+  .ieum-title { font-size: 1.44rem; line-height: 1.42; }
+  .ieum-lead { font-size: 0.875rem; line-height: 1.78; }
+  .ieum-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    margin: 18px 0 16px;
+    padding: 10px 4px 9px;
+    border-radius: 18px;
+  }
+  .ieum-step {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    padding: 0;
+  }
+  .ieum-step i { width: 5px; height: 5px; margin-bottom: 2px; }
+  .ieum-step > span { font-size: 0.63rem; line-height: 1.3; text-align: center; letter-spacing: -0.03em; }
+  .ieum-step > span b { display: block; font-size: 0.71rem; }
+  .ieum-step-arrow { display: none; }
+  .ieum-grid { gap: 10px; }
+  .ieum-card { border-radius: 18px; }
+  .ieum-card-top { padding: 14px 9px 13px; }
+  .ieum-card-age { padding: 2px 9px 3px; font-size: 0.655rem; }
+  .ieum-card-name { margin-top: 7px; font-size: 1.05rem; }
+  .ieum-card-en { margin-top: 4px; font-size: 0.53rem; letter-spacing: 0.06em; }
+  .ieum-card-body { padding: 12px 11px 14px; }
+  .ieum-card-when { margin-bottom: 8px; padding-bottom: 7px; font-size: 0.76rem; }
+  .ieum-card-desc { font-size: 0.715rem; line-height: 1.68; }
+  .ieum-card-acts { gap: 4px; padding-top: 11px; }
+  .ieum-card-acts span { padding: 3px 7px 4px; font-size: 0.635rem; }
+  .ieum-card--last { grid-column: 1 / -1; }
+  .ieum-card--last .ieum-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .ieum-card--last .ieum-card-age { margin: 0; }
+  .ieum-card--last .ieum-card-name { margin: 0; font-size: 1.12rem; }
+  .ieum-card--last .ieum-card-en { margin: 0; font-size: 0.56rem; }
+  .ieum-card--last .ieum-card-desc { font-size: 0.755rem; }
+  .harmony {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 20px 18px;
+    border-radius: 20px;
+  }
+  .harmony-icon { width: 42px; height: 42px; margin-bottom: 2px; }
+  .harmony-title { font-size: 1rem; }
+  .harmony-desc { font-size: 0.79rem; }
+}
+
+@media (max-width: 380px) {
+  .ieum-card-en { display: none; }
+  .ieum-card--last .ieum-card-top { flex-wrap: wrap; }
+}
