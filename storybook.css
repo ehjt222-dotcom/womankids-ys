@@ -984,3 +984,71 @@ h2.phil-title {
   .ieum-card-en { display: none; }
   .ieum-card--last .ieum-card-top { flex-wrap: wrap; }
 }
+
+/* ------------------------------------------------------------
+   오시는 길 — 위치 지도 · 무료 주차 안내 (2026-12-03)
+   ------------------------------------------------------------ */
+.visit-map {
+  position: relative;
+  margin: clamp(24px, 3vw, 34px) 0 0;
+  overflow: hidden;
+  border: 8px solid #fffdf7;
+  border-radius: 30px;
+  background: var(--sage-l);
+  box-shadow: 0 30px 54px -34px rgba(120, 95, 50, 0.55), 0 0 0 1px #f2e6d1;
+}
+
+.visit-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 32vw, 400px);
+  border: 0;
+  background: #eef3ec;
+}
+
+.visit-map figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid #f1e7d6;
+  background: #fdf8ec;
+  color: #5d6757;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.visit-map-addr { display: inline-flex; align-items: center; gap: 5px; }
+
+.visit-map-link {
+  color: #3f6a4b;
+  font-weight: 700;
+  border-bottom: 1px solid #cfe0c2;
+}
+
+.visit-map + .visit-grid { margin-top: clamp(16px, 2vw, 22px); }
+
+.visit-parking {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 15px;
+  border: 1px solid #e6e0d0;
+  border-radius: 14px;
+  background: #fffdf6;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  line-height: 1.62;
+}
+
+.visit-parking strong { color: #3f6a4b; margin-right: 2px; }
+.visit-parking-ico { line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .visit-map { border-width: 6px; border-radius: 22px; }
+  .visit-map iframe { height: 240px; }
+  .visit-map figcaption { padding: 9px 12px 11px; font-size: 0.76rem; }
+}
