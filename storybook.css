@@ -553,7 +553,12 @@ h2.phil-title {
 }
 
 @media (max-width: 900px) {
-  .nav { background: rgba(253, 249, 240, 0.985); }
+  .nav {
+    background: #fdf9f0;
+    border-bottom: 1px solid #efe4d2;
+    box-shadow: 0 24px 34px -30px rgba(80, 70, 40, 0.55);
+  }
+  .nav a { font-family: var(--font-round); font-size: 1.02rem; }
   .brand { padding: 4px 14px 4px 5px; }
   .brand-chip { width: 40px; height: 40px; }
   .brand-name { font-size: 0.95rem; }
