@@ -51,7 +51,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css?v=20261203">
-<link rel="stylesheet" href="storybook.css?v=20261203e">
+<link rel="stylesheet" href="storybook.css?v=20261203f">
 </head>
 <body>
 
@@ -401,10 +401,22 @@
       </p>
     </div>
     <div class="about-grid">
-      <!-- 원장 인사말 -->
-      <div class="letter">
-        <span class="mark" aria-hidden="true">“</span>
-        <h3>원장 인사말</h3>
+      <!-- 원장 인사말 — 기본은 접힘, 누르면 펼쳐집니다 -->
+      <details class="letter letter--fold" id="letter">
+        <summary class="letter-summary">
+          <span class="mark" aria-hidden="true">“</span>
+          <span class="letter-head">
+            <h3>원장 인사말</h3>
+            <span class="letter-sub">아이의 첫 사회생활을 맡겨 주신 마음에 답하는 편지</span>
+          </span>
+          <span class="letter-more">
+            <span class="letter-more-label">원장 인사말 전문 보기</span>
+            <span class="letter-more-label letter-more-label--open">접기</span>
+            <span class="letter-chev" aria-hidden="true"></span>
+          </span>
+        </summary>
+        <div class="letter-body">
+          <div class="letter-inner">
         <p>
           안녕하세요. 국공립 여성의광장어린이집 원장 배희정입니다.
           아이의 첫 사회생활을 맡겨 주신 학부모님의 마음을 잘 알고 있습니다.
@@ -435,7 +447,9 @@
           언제든 편하게 말씀해 주세요. 열린 마음으로 듣고 함께 방법을 찾겠습니다.
         </p>
         <p class="sign">국공립 여성의광장어린이집 원장 <strong>배희정</strong> 드림</p>
-      </div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <figure class="about-photo">
@@ -2462,6 +2476,41 @@
       if (playing && audio && audio.paused) audio.play().catch(function () {});
       if (playing && ctx && ctx.state === 'suspended') ctx.resume();
     }
+  });
+})();
+</script>
+
+<script>
+/* 원장 인사말 — 접었다 펴기 (부드럽게) */
+(function () {
+  var d = document.getElementById('letter');
+  if (!d) return;
+  var summary = d.querySelector('summary');
+  var body = d.querySelector('.letter-body');
+  if (!summary || !body) return;
+  var busy = false;
+  var finish = function () {
+    body.removeEventListener('transitionend', finish);
+    body.style.height = '';
+    busy = false;
+  };
+  summary.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    if (d.open) {
+      body.style.height = body.scrollHeight + 'px';
+      void body.offsetHeight;
+      body.style.height = '0px';
+      body.addEventListener('transitionend', finish);
+    } else {
+      d.open = true;
+      body.style.height = '0px';
+      void body.offsetHeight;
+      body.style.height = body.scrollHeight + 'px';
+      body.addEventListener('transitionend', finish);
+    }
+    window.setTimeout(finish, 480);
   });
 })();
 </script>

@@ -1052,3 +1052,109 @@ h2.phil-title {
   .visit-map iframe { height: 240px; }
   .visit-map figcaption { padding: 9px 12px 11px; font-size: 0.76rem; }
 }
+
+/* ------------------------------------------------------------
+   원장 인사말 — 접었다 펴는 편지 (2026-12-03)
+   ------------------------------------------------------------ */
+.letter--fold {
+  padding: 0;
+  overflow: hidden;
+}
+
+.letter-summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 16px);
+  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 2.8vw, 34px);
+  cursor: pointer;
+  list-style: none;
+}
+
+.letter-summary::-webkit-details-marker { display: none; }
+.letter-summary::marker { content: ""; }
+
+.letter-summary .mark {
+  flex: none;
+  margin: 0;
+  font-size: 2.1rem;
+  line-height: 0.8;
+  color: var(--sage);
+  opacity: 0.38;
+}
+
+.letter-head {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 4px;
+  min-width: 0;
+}
+
+.letter-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.letter-sub {
+  color: var(--ink-3);
+  font-size: 0.855rem;
+  line-height: 1.5;
+}
+
+.letter-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border: 1px solid #dce7d0;
+  border-radius: 999px;
+  background: #f5f9ef;
+  color: #3f6a4b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.letter-summary:hover .letter-more {
+  background: #edf5e3;
+  border-color: #cbdcb9;
+}
+
+.letter-chev {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease, margin-top 0.3s ease;
+}
+
+.letter--fold[open] .letter-chev {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.letter-more-label--open { display: none; }
+.letter--fold[open] .letter-more-label { display: none; }
+.letter--fold[open] .letter-more-label--open { display: inline; }
+
+.letter-body {
+  overflow: hidden;
+  transition: height 0.34s ease;
+}
+
+.letter-inner { padding: 2px clamp(20px, 2.8vw, 34px) clamp(22px, 2.8vw, 30px); }
+
+.letter-inner > p:first-child { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .letter-summary { flex-wrap: wrap; gap: 8px 10px; }
+  .letter-head { flex-basis: calc(100% - 40px); }
+  .letter-more { margin-left: auto; padding: 7px 12px; font-size: 0.75rem; }
+  .letter-sub { font-size: 0.8rem; }
+}
