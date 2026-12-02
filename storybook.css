@@ -158,7 +158,6 @@ h1, h2,
   width: min(100%, 1000px);
   margin: clamp(22px, 3.2vw, 34px) auto 0;
 }
-
 .hero-banner > img:first-of-type {
   width: 100%;
   height: auto;
@@ -173,7 +172,8 @@ h1, h2,
 .hero-sign {
   position: absolute;
   left: 50%;
-  bottom: 3%;
+  bottom: -16px;
+  z-index: 2;
   transform: translateX(-50%) rotate(-1deg);
   display: flex;
   flex-direction: column;
@@ -207,7 +207,8 @@ h1, h2,
 .hero-sticker {
   position: absolute;
   left: -2.5%;
-  bottom: -9%;
+  bottom: -18px;
+  z-index: 3;
   width: clamp(66px, 9vw, 118px) !important;
   height: auto;
   max-width: none;
@@ -269,6 +270,17 @@ h1, h2,
   font-size: 0.815rem;
   font-weight: 600;
 }
+
+/* 입소 상담 줄 + 음악 버튼 — 좁은 화면에서는 세로로 쌓아 겹침을 막습니다 */
+.hero-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hero-contact .hero-call { margin-top: 0; }
 
 .hero-call a {
   color: #3f6a4b;
@@ -486,6 +498,16 @@ h2.phil-title {
 
 .music-ico { font-size: 1rem; }
 
+/* 960px 미만에서는 떠 있는 버튼 대신 입소 상담 줄 아래에 놓아 본문과 겹치지 않게 합니다 */
+@media (max-width: 959px) {
+  .music-toggle {
+    position: static;
+    left: auto;
+    bottom: auto;
+    box-shadow: 0 12px 24px -20px rgba(70, 110, 60, 0.55);
+  }
+}
+
 /* ------------------------------------------------------------
    Responsive
    ------------------------------------------------------------ */
@@ -538,6 +560,14 @@ h2.phil-title {
     gap: 8px;
   }
 
+  .hero-contact {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
   .hero-call { justify-content: flex-start; }
 
   .hero-pill {
@@ -571,7 +601,7 @@ h2.phil-title {
   .hero h1 { margin-top: 12px; }
   .hero-banner > img { border-width: 7px; border-radius: 26px; }
   .hero-sign {
-    bottom: 2.8%;
+    bottom: -12px;
     padding: 5px 13px 7px;
     border-radius: 12px;
     border-width: 1.5px;
@@ -579,7 +609,7 @@ h2.phil-title {
 
   .hero-sign-top { font-size: 0.58rem; }
   .hero-sign-main { font-size: 0.9rem; }
-  .hero-sticker { width: 68px; left: -1%; bottom: -8%; }
+  .hero-sticker { width: 62px; left: -2%; bottom: -14px; }
   .hero-pill {
     flex: 1 1 calc(50% - 5px);
     min-width: 0;
@@ -587,7 +617,8 @@ h2.phil-title {
     font-size: 0.92rem;
   }
   .hero-pill:nth-child(3) { flex: 0 0 auto; padding: 12px 22px; }
-  .hero-call { margin-top: 15px; font-size: 0.78rem; }
+  .hero-call { margin-top: 0; font-size: 0.78rem; }
+  .hero-contact { gap: 10px; margin-top: 16px; }
   .hero-pills { margin-top: 34px; }
   .intro-facts strong { font-size: 0.9rem; }
 }

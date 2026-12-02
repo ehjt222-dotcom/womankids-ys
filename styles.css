@@ -770,59 +770,17 @@ h2.promise-title span { color: var(--sage-d); }
    ------------------------------------------------------------ */
 .about-grid {
   display: grid;
-  grid-template-columns: 0.82fr 1.18fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(20px, 3.2vw, 40px);
   align-items: stretch;
   margin-top: clamp(32px, 4vw, 48px);
 }
 
-/* 원장님 프로필 사진 */
-.director-card {
-  display: flex;
-  flex-direction: column;
-  padding: 14px 14px 22px;
-  border: 1px solid var(--line-2);
-  border-radius: 26px;
-  background: var(--white);
-  box-shadow: var(--shadow-s);
-}
-
-.portrait {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: 1 1 auto;
-  aspect-ratio: 4 / 5;
-  min-height: 300px;
-  overflow: hidden;
-  border: 1px solid #e9e2d3;
-  border-radius: 18px;
-  background: linear-gradient(156deg, #edf4ea 0%, #f7f3e9 54%, #fdf5e8 100%);
-}
-
-.portrait img {
+/* 원장 인사말 — 사진 없이 글 중심으로 */
+.about-grid .letter {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-
-
-
-
-.director-meta { padding: 16px 6px 0; text-align: center; }
-
-.director-meta strong {
-  display: block;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-}
-
-.director-meta span {
-  display: block;
-  margin-top: 3px;
-  color: var(--ink-3);
-  font-size: 0.775rem;
+  max-width: 58rem;
+  margin-inline: auto;
 }
 
 /* 마스코트 */
@@ -3532,7 +3490,7 @@ h2.promise-title span { color: var(--sage-d); }
   .hero-pills { justify-content: center; }
   .hero-photo { aspect-ratio: 16 / 10; }
   .hero { padding-top: 26px; }
-  .about-grid { grid-template-columns: 0.62fr 1.38fr; }
+  .about-grid { grid-template-columns: minmax(0, 1fr); }
 
   .class-grid { grid-template-columns: repeat(2, 1fr); }
   .news-card { grid-template-columns: 250px 1fr; }
@@ -3637,7 +3595,6 @@ h2.promise-title span { color: var(--sage-d); }
   .ratio-facts li { padding: 13px 16px; }
   .ratio { border-radius: 22px; padding: 20px 16px 18px; }
   .ratio-wrap { border-radius: 14px; }
-  .director-card { width: 100%; max-width: 340px; margin: 0 auto; }
   .focus-grid { grid-template-columns: 1fr; }
   .focus-grid--three { grid-template-columns: 1fr; }
   .special-grid { grid-template-columns: 1fr; }
