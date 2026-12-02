@@ -3986,3 +3986,193 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .campus-tags { display: none; }
   .campus-go { width: 100%; justify-content: center; padding: 11px 16px; }
 }
+
+/* ------------------------------------------------------------
+   Philosophy — 아이의 ‘왜?’를 기다리는 시간 (2026-12-02)
+   ------------------------------------------------------------ */
+.philosophy {
+  position: relative;
+  background:
+    radial-gradient(720px 420px at 6% -8%, rgba(233, 240, 231, 0.9), rgba(233, 240, 231, 0) 72%),
+    radial-gradient(620px 400px at 98% 4%, rgba(251, 236, 227, 0.72), rgba(251, 236, 227, 0) 70%),
+    linear-gradient(180deg, #fdfaf2 0%, #f8f6ee 100%);
+  border-top: 1px solid #efe8d9;
+  border-bottom: 1px solid #efe8d9;
+}
+
+.phil-head { max-width: 720px; }
+
+h2.phil-title span { color: var(--terra); }
+
+.phil-quote {
+  position: relative;
+  margin: clamp(24px, 3.2vw, 36px) 0 clamp(26px, 3.2vw, 38px);
+  padding: clamp(26px, 3vw, 38px) clamp(24px, 3.4vw, 44px);
+  border-radius: clamp(20px, 2.4vw, 26px);
+  background: linear-gradient(158deg, #364c3e 0%, #2f4337 100%);
+  color: #f3f1e8;
+  box-shadow: 0 24px 46px -34px rgba(44, 60, 50, 0.72);
+  overflow: hidden;
+}
+
+.phil-quote-mark {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: 6.4rem;
+  line-height: 1;
+  color: rgba(232, 182, 115, 0.32);
+}
+
+.phil-quote blockquote {
+  position: relative;
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: clamp(1.26rem, 2.4vw, 1.72rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.55;
+}
+
+.phil-quote figcaption {
+  position: relative;
+  max-width: 46em;
+  margin-top: 14px;
+  color: rgba(243, 241, 232, 0.78);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.phil-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.phil-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 28px);
+  border: 1px solid #e8e2d4;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-s);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.phil-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 46px -34px rgba(60, 80, 64, 0.5);
+}
+
+.phil-card--sage { background: linear-gradient(158deg, #f3f8f0 0%, #ffffff 62%); border-color: #e3ecde; }
+.phil-card--amber { background: linear-gradient(158deg, #fdf4e3 0%, #fffdf8 62%); border-color: #f3e6cd; }
+.phil-card--terra { background: linear-gradient(158deg, #fcefe6 0%, #fffdf9 62%); border-color: #f2ded1; }
+.phil-card--rose { background: linear-gradient(158deg, #fbf0ef 0%, #fffdfb 62%); border-color: #f2dedd; }
+
+.phil-num {
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #b8ad99;
+}
+
+.phil-label {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--sage-d);
+}
+
+.phil-card--amber .phil-label { color: #96681c; }
+.phil-card--terra .phil-label { color: #a9552f; }
+.phil-card--rose .phil-label { color: #a44a45; }
+
+.phil-card h3 {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 1.03rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+.phil-card p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  line-height: 1.86;
+}
+
+.phil-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: clamp(28px, 3.2vw, 40px);
+  padding: clamp(18px, 2.2vw, 24px) clamp(20px, 2.6vw, 30px);
+  border: 1px dashed #ddd3c1;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.phil-flow-title {
+  margin-right: 4px;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.phil-flow ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.phil-flow li {
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--sage-d);
+}
+
+.phil-flow li + li::before {
+  content: "→";
+  margin-right: 10px;
+  color: #cbb99c;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.phil-close {
+  margin: clamp(26px, 3.2vw, 38px) auto 0;
+  text-align: center;
+  font-family: "Noto Serif KR", Georgia, serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.95;
+  color: var(--ink-2);
+}
+
+.phil-close strong { color: var(--sage-d); font-weight: 600; }
+
+@media (max-width: 1024px) {
+  .phil-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .phil-grid { grid-template-columns: 1fr; }
+  .phil-flow { justify-content: flex-start; }
+  .phil-quote blockquote { font-size: 1.2rem; }
+  .phil-close { font-size: 1.02rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phil-card { transition: none; }
+}
