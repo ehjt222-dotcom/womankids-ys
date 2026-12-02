@@ -1,0 +1,592 @@
+/* ============================================================
+   국공립 여성의광장어린이집 — storybook theme
+   크림 종이 바탕 · 파스텔 3D 캐릭터 · 둥근 글씨
+   (styles.css 뒤에 불러와 덧입힌다)
+   ============================================================ */
+
+:root {
+  --ivory: #fdf9f0;
+  --ivory-2: #f9f1e1;
+  --white: #fffdf7;
+  --ink: #34382e;
+  --ink-2: #566052;
+  --ink-3: #8b9184;
+  --sage: #7ba178;
+  --sage-d: #3f6a4b;
+  --sage-dd: #2f5138;
+  --sage-l: #ecf3e5;
+  --terra: #cd7a52;
+  --terra-l: #fdeee4;
+  --amber: #e0aa52;
+  --amber-l: #fdf2dd;
+  --sun: #e6ae55;
+  --cream: #fff7e8;
+  --line: #eee3d0;
+  --line-2: #f2e9d9;
+  --line-warm: #f4e6cd;
+  --radius: 26px;
+  --font-round: "Jua", "Pretendard Variable", Pretendard, "Noto Sans KR",
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+body {
+  background: var(--ivory);
+}
+
+h1, h2,
+.brand-name,
+.section-title,
+.hero h1,
+.hero-sign,
+.hero-pill,
+.music-label,
+.yg-buddy-menu-title {
+  font-family: var(--font-round);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+.site-header {
+  background: rgba(253, 249, 240, 0.9);
+}
+
+.header-inner { min-height: 80px; }
+
+.brand {
+  gap: 10px;
+  padding: 5px 20px 5px 6px;
+  border: 1px solid #f3e8d5;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.9);
+  box-shadow: 0 12px 24px -24px rgba(120, 95, 50, 0.9);
+}
+
+.brand-chip {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fff8e6 0%, #fdf0d6 100%);
+  box-shadow: inset 0 0 0 1px #f6e8cd;
+}
+
+.brand-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.04);
+}
+
+.brand-text { gap: 1px; }
+
+.brand-slogan {
+  font-family: var(--font-round);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  color: #5f9455;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: #35402f;
+}
+
+/* ------------------------------------------------------------
+   Hero — 우리의 하루
+   ------------------------------------------------------------ */
+.hero {
+  padding: clamp(20px, 3.2vw, 40px) 0 clamp(38px, 5vw, 64px);
+  overflow: hidden;
+  background:
+    radial-gradient(760px 440px at 90% -12%, rgba(255, 228, 186, 0.6), rgba(255, 228, 186, 0) 70%),
+    radial-gradient(620px 420px at 4% 6%, rgba(226, 241, 214, 0.85), rgba(226, 241, 214, 0) 74%),
+    linear-gradient(180deg, #fffdf6 0%, #fdf8ec 62%, #fdf9f0 100%);
+}
+
+.hero::after { display: none; }
+
+.hero-story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-head { display: contents; }
+.hero-tail { display: contents; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
+  border: 1px solid #efe2c9;
+  border-radius: 999px;
+  background: rgba(255, 253, 246, 0.92);
+  color: #6c7b62;
+  font-size: 0.775rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.hero h1 {
+  margin: 16px 0 0;
+  color: #4b8d47;
+  font-size: clamp(2.1rem, 6vw, 3.35rem);
+  line-height: 1.24;
+  text-shadow: 0 2px 0 #fffdf6;
+}
+
+.hero-story-lead {
+  margin: 14px 0 0;
+  max-width: 34em;
+  color: #6e776a;
+  font-size: clamp(0.94rem, 1.4vw, 1.06rem);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.hero-banner {
+  position: relative;
+  width: min(100%, 1000px);
+  margin: clamp(22px, 3.2vw, 34px) auto 0;
+}
+
+.hero-banner > img:first-of-type {
+  width: 100%;
+  height: auto;
+  border: 9px solid #fffdf7;
+  border-radius: 34px;
+  background: #fdf5e4;
+  box-shadow:
+    0 34px 64px -38px rgba(120, 95, 50, 0.6),
+    0 0 0 1px #f3e7d1;
+}
+
+.hero-sign {
+  position: absolute;
+  left: 50%;
+  bottom: 3%;
+  transform: translateX(-50%) rotate(-1deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  max-width: 88%;
+  padding: 8px 22px 10px;
+  border: 2px solid #e9d5b0;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf6 0%, #fdf3de 100%);
+  box-shadow:
+    0 14px 26px -16px rgba(120, 90, 40, 0.6),
+    inset 0 1px 0 #ffffff;
+  white-space: nowrap;
+}
+
+.hero-sign-top {
+  font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+  font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #7c8c62;
+}
+
+.hero-sign-main {
+  font-size: clamp(0.92rem, 2.5vw, 1.32rem);
+  color: #3f6a4b;
+  line-height: 1.25;
+}
+
+.hero-sticker {
+  position: absolute;
+  left: -2.5%;
+  bottom: -9%;
+  width: clamp(66px, 9vw, 118px) !important;
+  height: auto;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 16px 18px rgba(120, 95, 50, 0.26));
+  animation: hero-float 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+
+/* 둥근 흰색 알약 버튼 */
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 720px);
+  margin-top: clamp(38px, 4.6vw, 52px);
+}
+
+.hero-pill {
+  flex: 1 1 0;
+  min-width: 140px;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border: 1px solid #f1e7d4;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #3d4a3c;
+  font-size: clamp(0.92rem, 1.5vw, 1.06rem);
+  font-weight: 400;
+  box-shadow: 0 16px 28px -22px rgba(120, 95, 50, 0.9);
+}
+
+.hero-pill:hover {
+  border-color: #cfe2bf;
+  color: #33603c;
+  background: #fffefb;
+}
+
+.hero-pill-ico { font-size: 1.02em; }
+
+.hero-call {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #7b8578;
+  font-size: 0.815rem;
+  font-weight: 600;
+}
+
+.hero-call a {
+  color: #3f6a4b;
+  font-weight: 700;
+  border-bottom: 1px solid #cfe0c2;
+}
+
+/* ------------------------------------------------------------
+   Intro band — 전경과 핵심 정보
+   ------------------------------------------------------------ */
+.intro-band {
+  padding: clamp(40px, 5vw, 66px) 0 clamp(46px, 5.6vw, 76px);
+  border-top: 1px solid #f4e9d7;
+  border-bottom: 1px solid #f4e9d7;
+  background:
+    radial-gradient(620px 360px at 92% 10%, rgba(255, 231, 192, 0.45), rgba(255, 231, 192, 0) 70%),
+    linear-gradient(180deg, #fdf8ed 0%, #fbf5e8 100%);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(22px, 3.6vw, 50px);
+  align-items: center;
+}
+
+.intro-photo {
+  position: relative;
+  overflow: hidden;
+  border: 8px solid #fffdf7;
+  border-radius: 30px;
+  background: var(--sage-l);
+  box-shadow: 0 30px 54px -34px rgba(120, 95, 50, 0.55), 0 0 0 1px #f2e6d1;
+}
+
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: 56% 54%;
+}
+
+.intro-photo figcaption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, 0.93);
+  color: #5d6757;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.intro-copy h2 {
+  margin: 12px 0 14px;
+  color: #375a40;
+  font-size: clamp(1.5rem, 2.7vw, 2.05rem);
+  line-height: 1.38;
+}
+
+.intro-copy .lead { max-width: 36em; }
+
+.intro-facts {
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.intro-facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 11px 15px;
+  border: 1px solid #f1e6d3;
+  border-radius: 16px;
+  background: rgba(255, 253, 247, 0.9);
+}
+
+.intro-fact-ico {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.intro-facts strong {
+  display: block;
+  color: #36423a;
+  font-size: 0.925rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.intro-facts em {
+  display: block;
+  margin-top: 1px;
+  color: #8b9186;
+  font-size: 0.79rem;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------
+   Section headings — 가운데 정렬 · 알약 라벨
+   ------------------------------------------------------------ */
+.section-head {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 15px;
+  border: 1px solid #e3efd2;
+  border-radius: 999px;
+  background: #f1f7e9;
+  color: #4f8249;
+  font-size: 0.775rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.eyebrow::before { display: none; }
+
+.section-head h2,
+h2.section-title {
+  margin: 14px 0 14px;
+  color: #375a40;
+  font-family: var(--font-round);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: clamp(1.6rem, 2.9vw, 2.18rem);
+  line-height: 1.44;
+}
+
+h2.promise-title,
+h2.phil-title {
+  font-family: var(--font-round);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.44;
+}
+
+.promise-head,
+.vows-head,
+.phil-head {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.intro-copy h2 {
+  font-family: var(--font-round);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.section-head .lead { margin-left: auto; margin-right: auto; }
+
+.section-head .yg-note,
+.promise-head .yg-note,
+.vows-head .yg-note,
+.phil-head .yg-note {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.section-head .yg-note {
+  max-width: 34em;
+}
+
+/* 카드 — 조금 더 둥글고 부드럽게 */
+:is(.promise-card, .phil-card, .strength-card, .class-card, .news-card,
+    .faq-item, .sub, .step, .yg-note, .guide-card, .ratio-cards li,
+    .facts, .rc) {
+  border-radius: 24px;
+}
+
+:is(.promise-card, .phil-card, .strength-card, .class-card, .news-card) {
+  box-shadow: 0 22px 40px -34px rgba(120, 95, 50, 0.5), 0 1px 0 #fff inset;
+}
+
+/* ------------------------------------------------------------
+   음악 켜기 — 초록 테두리 알약 (참고 화면과 같은 모양)
+   ------------------------------------------------------------ */
+.music-toggle {
+  gap: 8px;
+  padding: 10px 18px 10px 16px;
+  border: 2px solid #79ad63;
+  background: rgba(255, 253, 246, 0.97);
+  color: #3f8a45;
+  font-size: 0.86rem;
+  font-weight: 400;
+  box-shadow: 0 16px 28px -20px rgba(70, 110, 60, 0.65);
+}
+
+.music-toggle:hover {
+  border-color: #5b9950;
+  background: #fffef9;
+}
+
+.music-toggle[aria-pressed="true"] {
+  border-color: #5b9950;
+  background: #eef7e3;
+  color: #2f6f36;
+}
+
+.music-ico { font-size: 1rem; }
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+@media (min-width: 960px) {
+  .hero {
+    padding: clamp(26px, 3vw, 46px) 0 clamp(46px, 4.6vw, 70px);
+  }
+
+  .hero-story {
+    display: grid;
+    grid-template-columns: 0.98fr 1.02fr;
+    grid-template-areas:
+      "head banner"
+      "tail banner";
+    align-items: center;
+    column-gap: clamp(28px, 3.6vw, 56px);
+    row-gap: clamp(22px, 3vw, 34px);
+    text-align: left;
+  }
+
+  .hero-head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: end;
+  }
+
+  .hero-tail {
+    grid-area: tail;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+  }
+
+  .hero-banner {
+    grid-area: banner;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero-badge { justify-self: start; }
+  .hero h1 { margin-top: 14px; }
+
+  .hero-pills {
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: 0;
+    gap: 8px;
+  }
+
+  .hero-call { justify-content: flex-start; }
+
+  .hero-pill {
+    flex: 0 1 auto;
+    padding: 13px 20px;
+  }
+}
+
+@media (max-width: 960px) {
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-photo { order: -1; }
+  .intro-photo img { aspect-ratio: 16 / 9; }
+}
+
+@media (max-width: 900px) {
+  .nav { background: rgba(253, 249, 240, 0.985); }
+  .brand { padding: 4px 14px 4px 5px; }
+  .brand-chip { width: 40px; height: 40px; }
+  .brand-name { font-size: 0.95rem; }
+  .brand-slogan { font-size: 0.68rem; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { min-height: 72px; gap: 10px; }
+  .hero { padding-top: 14px; }
+  .hero h1 { margin-top: 12px; }
+  .hero-banner > img { border-width: 7px; border-radius: 26px; }
+  .hero-sign {
+    bottom: 2.8%;
+    padding: 5px 13px 7px;
+    border-radius: 12px;
+    border-width: 1.5px;
+  }
+
+  .hero-sign-top { font-size: 0.58rem; }
+  .hero-sign-main { font-size: 0.9rem; }
+  .hero-sticker { width: 68px; left: -1%; bottom: -8%; }
+  .hero-pill {
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+    padding: 12px 10px;
+    font-size: 0.92rem;
+  }
+  .hero-pill:nth-child(3) { flex: 0 0 auto; padding: 12px 22px; }
+  .hero-call { margin-top: 15px; font-size: 0.78rem; }
+  .hero-pills { margin-top: 34px; }
+  .intro-facts strong { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-sticker { animation: none; }
+}
