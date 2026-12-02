@@ -156,7 +156,7 @@ h1, h2,
 .hero-banner {
   position: relative;
   width: min(100%, 1000px);
-  margin: clamp(22px, 3.2vw, 34px) auto 0;
+  margin: clamp(22px, 3.2vw, 34px) auto 14px;
 }
 .hero-banner > img:first-of-type {
   width: 100%;
@@ -172,7 +172,7 @@ h1, h2,
 .hero-sign {
   position: absolute;
   left: 50%;
-  bottom: -16px;
+  bottom: -26px;
   z-index: 2;
   transform: translateX(-50%) rotate(-1deg);
   display: flex;
@@ -207,7 +207,7 @@ h1, h2,
 .hero-sticker {
   position: absolute;
   left: -2.5%;
-  bottom: -18px;
+  bottom: -26px;
   z-index: 3;
   width: clamp(66px, 9vw, 118px) !important;
   height: auto;
@@ -601,7 +601,7 @@ h2.phil-title {
   .hero h1 { margin-top: 12px; }
   .hero-banner > img { border-width: 7px; border-radius: 26px; }
   .hero-sign {
-    bottom: -12px;
+    bottom: -22px;
     padding: 5px 13px 7px;
     border-radius: 12px;
     border-width: 1.5px;
@@ -609,7 +609,7 @@ h2.phil-title {
 
   .hero-sign-top { font-size: 0.58rem; }
   .hero-sign-main { font-size: 0.9rem; }
-  .hero-sticker { width: 62px; left: -2%; bottom: -14px; }
+  .hero-sticker { width: 54px; left: -2%; bottom: -22px; }
   .hero-pill {
     flex: 1 1 calc(50% - 5px);
     min-width: 0;
