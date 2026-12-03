@@ -2489,9 +2489,14 @@
   var body = d.querySelector('.letter-body');
   if (!summary || !body) return;
   var busy = false;
+  var closing = false;
   var finish = function () {
     body.removeEventListener('transitionend', finish);
     body.style.height = '';
+    if (closing) {
+      closing = false;
+      d.open = false;
+    }
     busy = false;
   };
   summary.addEventListener('click', function (e) {
@@ -2499,6 +2504,7 @@
     if (busy) return;
     busy = true;
     if (d.open) {
+      closing = true;
       body.style.height = body.scrollHeight + 'px';
       void body.offsetHeight;
       body.style.height = '0px';
