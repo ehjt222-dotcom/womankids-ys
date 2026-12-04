@@ -2399,6 +2399,22 @@ h2.promise-title span { color: var(--sage-d); }
   font-size: 0.875rem;
 }
 
+/* 여광신문 카드 — A4 세로 신문이 잘리지 않도록 */
+.news-card--newspaper {
+  align-items: start;
+  grid-template-columns: 340px 1fr;
+}
+
+.news-card--newspaper .news-media {
+  aspect-ratio: 210 / 297;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.news-card--newspaper .news-media img {
+  object-fit: contain;
+}
+
 /* 12월 월간 일정표 카드 — 세로 달력이 잘리지 않도록 */
 .news-card--calendar {
   align-items: start;
@@ -3507,6 +3523,7 @@ h2.promise-title span { color: var(--sage-d); }
 
   .class-grid { grid-template-columns: repeat(2, 1fr); }
   .news-card { grid-template-columns: 250px 1fr; }
+  .news-card--newspaper { grid-template-columns: 250px 1fr; }
   .visit-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 1fr 1fr 1fr; }
 
