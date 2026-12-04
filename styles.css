@@ -2386,6 +2386,19 @@ h2.promise-title span { color: var(--sage-d); }
   font-weight: 700;
 }
 
+/* 현장체험 카드 — 인스타 릴스·블로그 후기 링크 */
+.news-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.news-links .btn {
+  padding: 10px 19px;
+  font-size: 0.875rem;
+}
+
 /* 12월 월간 일정표 카드 — 세로 달력이 잘리지 않도록 */
 .news-card--calendar {
   align-items: start;
