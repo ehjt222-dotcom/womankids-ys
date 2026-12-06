@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7EC">
+<title>여광 어린이집 입학 안내</title>
+<style>
+  :root{
+    --cream:#FFF8EF;
+    --cream2:#FFEFDD;
+    --card:#FFFCF6;
+    --card2:#FFF7EC;
+    --ink:#4A382E;
+    --ink2:#8B7365;
+    --ink3:#B09A8A;
+    --peach:#FFDCC7;
+    --peach2:#FFEFE3;
+    --butter:#FFEDC4;
+    --butter2:#FFF6DF;
+    --sage:#6E8C66;
+    --sage2:#EDF3E7;
+    --terra:#C4704C;
+    --line:#F2E3D2;
+    --shadow:0 10px 26px rgba(168,124,92,.10);
+    --shadow-sm:0 3px 10px rgba(168,124,92,.08);
+    --r:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --cream:#1C1712;
+      --cream2:#2A211A;
+      --card:#29211A;
+      --card2:#2E251D;
+      --ink:#F6E9DA;
+      --ink2:#C2AC9B;
+      --ink3:#94806F;
+      --peach:#7A5442;
+      --peach2:#3A2C22;
+      --butter:#7A6636;
+      --butter2:#33291C;
+      --sage:#9FBE93;
+      --sage2:#283021;
+      --terra:#E29B79;
+      --line:#3A2E24;
+      --shadow:0 10px 26px rgba(0,0,0,.35);
+      --shadow-sm:0 3px 10px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    word-break:keep-all;overflow-wrap:break-word;
+    background:
+      radial-gradient(120% 60% at 8% -8%, var(--butter2) 0%, transparent 60%),
+      radial-gradient(90% 50% at 100% 0%, var(--peach2) 0%, transparent 55%),
+      var(--cream);
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:560px;margin:0 auto;
+    padding:14px 16px calc(34px + env(safe-area-inset-bottom));
+  }
+
+  /* ── 상단 인사 ───────────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;gap:14px;
+    padding:18px 16px 18px 18px;
+    border-radius:28px;
+    background:linear-gradient(155deg, var(--butter2) 0%, var(--peach2) 55%, var(--cream2) 100%);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+  }
+  .hero-photo{
+    flex:0 0 auto;width:104px;height:104px;border-radius:20px;overflow:hidden;
+    background:var(--card);box-shadow:var(--shadow-sm);
+    border:3px solid var(--card);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-text{flex:1;min-width:0;position:relative;z-index:1}
+  .eyebrow{
+    margin:0 0 4px;font-size:11.5px;letter-spacing:.02em;color:var(--terra);font-weight:700;
+  }
+  .hero h1{
+    font-family:"Jua","Pretendard",sans-serif;font-weight:400;
+    font-size:25px;line-height:1.22;margin:0 0 7px;letter-spacing:-.01em;
+  }
+  .hero-lead{margin:0;font-size:13px;color:var(--ink);opacity:.85;font-weight:600}
+  .hero-sub{margin:2px 0 0;font-size:12.5px;color:var(--ink2)}
+
+  /* ── 탭 ─────────────────────────────────── */
+  .tabbar{
+    position:sticky;top:0;z-index:30;
+    margin:0 -16px;padding:10px 16px 8px;
+    background:linear-gradient(var(--cream) 62%, rgba(255,248,239,0));
+  }
+  @media (prefers-color-scheme: dark){
+    .tabbar{background:linear-gradient(var(--cream) 62%, rgba(28,23,18,0))}
+  }
+  .tabrow{display:flex;gap:5px;min-width:0;align-items:stretch}
+  .tab{
+    flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:2px;
+    border:1px solid var(--line);background:var(--card2);
+    color:var(--ink2);
+    font-family:inherit;font-size:11px;font-weight:700;line-height:1.2;
+    padding:7px 2px 8px;border-radius:15px;cursor:pointer;
+    transition:background .18s,color .18s,border-color .18s,transform .12s;
+  }
+  .tab span.e{font-size:15px;line-height:1.15}
+  .tab span.l{display:block;letter-spacing:-.03em}
+  .tab.on{
+    background:var(--card);color:var(--ink);
+    border-color:var(--peach);box-shadow:var(--shadow-sm);
+  }
+  .tab:active{transform:scale(.97)}
+  @media (prefers-color-scheme: dark){
+    .tab{background:#332A21}
+    .tab.on{background:#3E3227;border-color:#5F4A38}
+  }
+
+  /* ── 섹션 · 카드 ─────────────────────────── */
+  main{padding-top:4px}
+  .pane{display:none;animation:fade .22s ease}
+  .pane.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:16px;box-shadow:var(--shadow-sm);margin-bottom:12px;
+  }
+  .card.tint{background:var(--card2)}
+  .chead{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .chead .kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sage)}
+  h2.ct{
+    font-family:"Jua","Pretendard",sans-serif;font-weight:400;
+    font-size:19px;line-height:1.3;margin:0 0 4px;letter-spacing:-.01em;
+  }
+  .cdesc{margin:0 0 10px;font-size:13px;color:var(--ink2)}
+
+  /* 정보 표 */
+  .info{margin:2px 0 0}
+  .info div{
+    display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);
+  }
+  .info div:last-child{border-bottom:0;padding-bottom:2px}
+  .info dt{flex:0 0 62px;font-size:12.5px;font-weight:700;color:var(--ink2);padding-top:2px}
+  .info dd{flex:1;min-width:0;margin:0;font-size:14px}
+  .info dd small{display:block;font-size:12px;color:var(--ink2);margin-top:1px}
+  .info b{font-weight:700}
+
+  /* 버튼 */
+  .btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;
+    text-decoration:none;font-size:13.5px;font-weight:800;color:var(--ink);
+    background:var(--butter2);border:1px solid var(--butter);
+    padding:11px 8px;border-radius:14px;
+    transition:transform .12s;
+  }
+  .btn.primary{background:var(--sage);border-color:var(--sage);color:#fff}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink2)}
+  .btn:active{transform:scale(.97)}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#14210F} }
+
+  /* 하루 일과 */
+  .tl{position:relative;padding:8px 0 2px 24px}
+  .tl::before{
+    content:"";position:absolute;left:5px;top:11px;bottom:16px;width:2px;
+    background:repeating-linear-gradient(var(--peach) 0 4px, transparent 4px 9px);
+  }
+  .tl-row{position:relative;padding-bottom:15px}
+  .tl-row:last-child{padding-bottom:0}
+  .tl-dot{
+    position:absolute;left:-24px;top:5px;width:12px;height:12px;border-radius:50%;
+    background:var(--card);border:2.5px solid var(--peach);box-sizing:border-box;
+  }
+  .tl-row.hl .tl-dot{background:var(--sage);border-color:var(--sage)}
+  .tl-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .tl-time{
+    font-size:10.5px;font-weight:800;color:var(--terra);background:var(--peach2);
+    border-radius:6px;padding:1.5px 6px;font-variant-numeric:tabular-nums;white-space:nowrap;
+    letter-spacing:-.01em;
+  }
+  .tl-row.hl .tl-time{color:var(--sage);background:var(--sage2)}
+  .tl-head b{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  .tl-body small{display:block;font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.55}
+
+  .note{
+    margin:12px 0 0;padding:11px 12px;border-radius:14px;
+    background:var(--butter2);font-size:12.5px;color:var(--ink2);line-height:1.55;
+  }
+  .note b{color:var(--ink)}
+
+  /* 적응 단계 */
+  .steps{counter-reset:s;list-style:none;margin:6px 0 0;padding:0}
+  .steps li{
+    position:relative;padding:0 0 11px 32px;font-size:13.5px;
+  }
+  .steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
+    background:var(--peach2);color:var(--terra);
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  }
+  .steps li:last-child{padding-bottom:0}
+  .steps .when{
+    display:inline-block;font-size:11px;font-weight:800;color:var(--sage);
+    background:var(--sage2);border-radius:6px;padding:1px 6px;margin-right:5px;
+  }
+  .steps p{margin:1px 0 0;font-size:12.5px;color:var(--ink2)}
+
+  /* 반 구성 */
+  .classes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+  .cls{
+    border-radius:16px;padding:11px 12px;background:var(--card2);
+    border:1px solid var(--line);
+  }
+  .cls .nm{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px}
+  .cls .nm i{
+    width:9px;height:9px;border-radius:50%;background:var(--peach);display:inline-block;
+  }
+  .cls.s2 .nm i{background:var(--butter)}
+  .cls.s3 .nm i{background:#CDE3C6}
+  .cls .ag{font-size:11.5px;color:var(--ink2);margin-top:2px}
+  .cls .num{font-size:11.5px;color:var(--ink3);margin-top:1px}
+
+  /* 칩 */
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{
+    font-size:12.5px;font-weight:700;padding:6px 10px;border-radius:11px;
+    background:var(--peach2);color:var(--ink);
+  }
+  .chip.g{background:var(--sage2);color:var(--sage)}
+  .chip.b{background:var(--butter2);color:#8A6A2A}
+  @media (prefers-color-scheme: dark){ .chip.b{color:#E7CA84} }
+  .chip small{font-weight:600;font-size:11px;color:var(--ink2);margin-left:3px}
+
+  /* 체크리스트 */
+  .progwrap{display:flex;align-items:center;gap:11px;margin:2px 0 12px}
+  .prog{
+    flex:1;height:10px;border-radius:99px;background:var(--cream2);overflow:hidden;
+  }
+  .prog i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--butter),var(--sage));
+    transition:width .3s ease;
+  }
+  .prog-num{font-size:13px;font-weight:800;color:var(--sage);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .chk-group{margin-top:12px}
+  .chk-group:first-of-type{margin-top:0}
+  .chk-h{
+    display:flex;align-items:baseline;gap:6px;margin:0 0 7px;
+    font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--ink2);
+  }
+  .chk-h em{font-style:normal;color:var(--ink3);font-weight:600}
+  .chk{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 11px;margin-bottom:6px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card2);
+    font-size:13.5px;line-height:1.45;cursor:pointer;
+    transition:background .16s,border-color .16s;
+  }
+  .chk:active{background:var(--peach2)}
+  .chk input{position:absolute;opacity:0;width:0;height:0}
+  .chk .box{
+    flex:0 0 auto;width:21px;height:21px;border-radius:7px;margin-top:1px;
+    border:2px solid var(--peach);background:var(--card);position:relative;
+    transition:background .16s,border-color .16s,transform .12s;
+  }
+  .chk .box::after{
+    content:"";position:absolute;left:5.5px;top:2px;width:6px;height:10px;
+    border:2.5px solid #fff;border-top:0;border-left:0;border-radius:1px;
+    transform:rotate(42deg) scale(.2);opacity:0;transition:opacity .14s,transform .14s;
+  }
+  .chk.done{background:var(--sage2);border-color:#CFE0C6}
+  @media (prefers-color-scheme: dark){ .chk.done{border-color:#3C5233} }
+  .chk.done .box{background:var(--sage);border-color:var(--sage)}
+  .chk.done .box::after{opacity:1;transform:rotate(42deg) scale(1)}
+  .chk.done b{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink3)}
+  .chk b{font-weight:800}
+  .chk span.t{min-width:0}
+  .chk small{display:block;font-size:11.5px;color:var(--ink2);margin-top:1px}
+  .reset{
+    display:block;width:100%;margin-top:10px;padding:9px;border-radius:12px;
+    border:1px dashed var(--line);background:transparent;color:var(--ink3);
+    font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .reset.arm{color:var(--terra);border-color:var(--peach)}
+
+  /* FAQ */
+  details.faq{
+    border:1px solid var(--line);border-radius:16px;background:var(--card2);
+    margin-bottom:8px;overflow:hidden;
+  }
+  details.faq summary{
+    display:flex;align-items:center;gap:9px;list-style:none;cursor:pointer;
+    padding:13px 13px;font-size:13.8px;font-weight:800;line-height:1.45;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary .q{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--terra);
+    background:var(--peach2);border-radius:7px;padding:2px 6px;letter-spacing:.02em;
+  }
+  details.faq summary .ar{
+    margin-left:auto;flex:0 0 auto;width:18px;height:18px;position:relative;
+    transition:transform .2s;
+  }
+  details.faq summary .ar::before,details.faq summary .ar::after{
+    content:"";position:absolute;background:var(--ink3);border-radius:2px;
+  }
+  details.faq summary .ar::before{left:2px;right:2px;top:8px;height:2px}
+  details.faq summary .ar::after{top:2px;bottom:2px;left:8px;width:2px;transition:opacity .2s}
+  details.faq[open] summary .ar{transform:rotate(180deg)}
+  details.faq[open] summary .ar::after{opacity:0}
+  details.faq .ans{
+    padding:0 13px 13px 13px;font-size:13px;color:var(--ink2);line-height:1.68;
+  }
+  details.faq .ans b{color:var(--ink)}
+
+  /* 하단 */
+  .foot{
+    margin-top:6px;text-align:center;font-size:11.5px;color:var(--ink3);line-height:1.8;
+  }
+  .foot b{color:var(--ink2)}
+  .spark{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 6px}
+  .spark img{width:26px;height:auto;opacity:.95}
+  .callbar{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin:14px 0 0;padding:13px;border-radius:18px;text-decoration:none;
+    background:var(--sage);color:#fff;font-weight:800;font-size:14.5px;
+    box-shadow:0 8px 20px rgba(110,140,102,.28);
+  }
+  @media (prefers-color-scheme: dark){ .callbar{color:#14210F} }
+
+  @media (max-width:359px){
+    .tab{font-size:10px}
+    .tab span.e{font-size:14px}
+    .hero{padding:15px 13px;gap:11px}
+    .hero-photo{width:74px;height:74px;border-radius:16px;border-width:2px}
+    .hero h1{font-size:22px;margin-bottom:5px}
+    .eyebrow{font-size:10.5px;margin-bottom:3px}
+    .hero-lead{font-size:12px}
+    .hero-sub{font-size:11.5px}
+  }
+  @media (min-width:700px){
+    .wrap{max-width:768px;padding-top:20px}
+    .hero{padding:24px;gap:22px}
+    .hero-photo{width:138px;height:138px;border-radius:24px}
+    .hero h1{font-size:31px}
+    .hero-lead{font-size:14.5px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+    .two > .card{margin-bottom:12px}
+    .classes{grid-template-columns:repeat(3,1fr)}
+    .tab{font-size:12px}
+    .tab span.e{font-size:17px}
+    .tabbar{margin:0 -16px;padding:12px 16px 10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-photo"><img src="yeogwang.jpg" alt="그림책 위에 앉아 손을 흔드는 여광이"></div>
+    <div class="hero-text">
+      <p class="eyebrow">국공립 여성의광장어린이집</p>
+      <h1>여광 어린이집<br>입학 안내</h1>
+      <p class="hero-lead">다름이 어우러져 함께 자라는 곳</p>
+      <p class="hero-sub">한 아이의 속도를 끝까지 기다립니다</p>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="안내 갈래">
+    <div class="tabrow" role="tablist">
+      <button class="tab on" data-tab="home" role="tab" aria-selected="true"><span class="e">🏡</span><span class="l">우리 원</span></button>
+      <button class="tab" data-tab="day" role="tab" aria-selected="false"><span class="e">🌤️</span><span class="l">하루 일과</span></button>
+      <button class="tab" data-tab="class" role="tab" aria-selected="false"><span class="e">🌱</span><span class="l">반·교육</span></button>
+      <button class="tab" data-tab="pack" role="tab" aria-selected="false"><span class="e">🎒</span><span class="l">준비물</span></button>
+      <button class="tab" data-tab="faq" role="tab" aria-selected="false"><span class="e">💬</span><span class="l">FAQ</span></button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── 우리 원 ───────────────────────────── -->
+    <section class="pane on" id="pane-home">
+      <div class="two">
+      <div class="card">
+        <div class="chead"><span class="kicker">WELCOME</span></div>
+        <h2 class="ct">첫 만남, 반갑습니다</h2>
+        <p class="cdesc">아이가 처음 어린이집 문을 두드리는 순간부터, 하루의 흐름에 몸이 익숙해질 때까지 함께 걷겠습니다. 궁금한 것은 언제든 편하게 물어보세요.</p>
+
+        <dl class="info">
+          <div><dt>원 이름</dt><dd><b>국공립 여성의광장어린이집</b><small>인천 연수구 동춘동 · 만 0~5세</small></dd></div>
+          <div><dt>주소</dt><dd>인천 연수구 앵고개로 183<small>동춘동 · 여성의광장 안</small></dd></div>
+          <div><dt>전화</dt><dd><b>032-819-6077</b></dd></div>
+          <div><dt>운영</dt><dd>평일 07:30 ~ 19:30<small>기본보육 09:00~16:00 · 연장보육 16:00~19:30</small></dd></div>
+          <div><dt>등하원</dt><dd>도보 등하원<small>통학차량은 운행하지 않습니다</small></dd></div>
+          <div><dt>규모</dt><dd>6개 반 · 61명<small>교사 1인당 아이 수를 반별로 맞춰 돌봅니다</small></dd></div>
+          <div><dt>인스타</dt><dd>@womankids_ys</dd></div>
+          <div><dt>주차</dt><dd>무료 주차 가능<small>여성의광장 주차장 148면</small></dd></div>
+        </dl>
+
+        <div class="btns">
+          <a class="btn primary" href="tel:032-819-6077">☎ 전화 걸기</a>
+          <a class="btn" href="https://www.instagram.com/womankids_ys/" target="_blank" rel="noopener">📷 인스타그램</a>
+        </div>
+      </div>
+
+      <div class="card tint">
+        <div class="chead"><span class="kicker">여광의 약속</span></div>
+        <h2 class="ct">작은 목소리도 끝까지</h2>
+        <p class="cdesc">매일 그림책으로 마음을 읽고, 느낀 것을 자기 목소리로 말해 보는 하루를 쌓습니다.</p>
+        <div class="chips">
+          <span class="chip">📚 그림책 문해력</span>
+          <span class="chip">🎤 발표력</span>
+          <span class="chip">🤝 리더십</span>
+          <span class="chip g">🌿 아동존중 · 인권</span>
+          <span class="chip g">💛 장애통합보육</span>
+        </div>
+        <p class="note">그림책으로 마음을 읽고, 작은 목소리도 끝까지 들어 주는 하루. 다름이 틀린 게 아니라는 말을 우리 원에서는 매일 그림책으로 연습합니다.</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- ── 하루 일과 ─────────────────────────── -->
+    <section class="pane" id="pane-day">
+      <div class="two">
+      <div class="card">
+        <div class="chead"><span class="kicker">A DAY</span></div>
+        <h2 class="ct">여광이의 하루</h2>
+        <p class="cdesc">종일반 기준입니다. 반과 계절에 따라 조금씩 달라집니다.</p>
+
+        <div class="tl">
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">07:30~09:30</span><b>등원 · 아침 통합보육</b></div><small>선생님과 인사하고 자유놀이로 하루를 엽니다</small></div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">09:30</span><b>오전 간식</b></div><small>손 씻고 맛있게, 오늘의 간식 한 그릇</small></div></div>
+          <div class="tl-row hl"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">10:00~11:30</span><b>놀이 · 특별활동</b></div><small>바깥놀이 · 꼬꼬마 숲 · 농부 · 요리사 · 영어</small></div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">11:30</span><b>점심 식사</b></div><small>원내 조리실에서 만든 따뜻한 밥</small></div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">13:00~15:00</span><b>낮잠 · 휴식</b></div><small>영아반 낮잠 시간, 잠드는 동안 자세와 호흡을 살핍니다</small></div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">15:00</span><b>오후 간식</b></div><small>일어나서 물 한 모금, 간식 한 그릇</small></div></div>
+          <div class="tl-row hl"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">15:30</span><b>오후 활동</b></div><small>그림책 · 발표 놀이 · 독서릴레이 · 사회정서학습(SEL)</small></div></div>
+          <div class="tl-row"><span class="tl-dot"></span><div class="tl-body"><div class="tl-head"><span class="tl-time">16:00~19:30</span><b>통합반 · 하원</b></div><small>연장보육은 19:30까지, 보호자께 직접 인계합니다</small></div></div>
+        </div>
+
+        <p class="note"><b>운영시간</b> 평일 07:30~19:30 · 기본보육 09:00~16:00 · 연장보육 16:00~19:30. 통학차량 없이 <b>도보 등하원</b>입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="chead"><span class="kicker">3 WEEKS</span></div>
+        <h2 class="ct">적응 5단계 · 3주</h2>
+        <p class="cdesc">빨리 끝내는 것이 목표가 아니라, 아이가 교사를 믿고 하루의 흐름을 몸으로 익히는 시간입니다.</p>
+        <ol class="steps">
+          <li><span class="when">1~3일</span><b>보호자 동반 · 교실 1시간</b><p>놀이실을 둘러보고 교사와 인사합니다.</p></li>
+          <li><span class="when">4~5일</span><b>보호자 없이 · 오전</b><p>오전 일과와 간식을 함께하고 점심 전에 하원합니다.</p></li>
+          <li><span class="when">2주차</span><b>점심까지 · 3~4시간</b><p>점심을 먹고 하원합니다. 낮잠은 아직 집에서.</p></li>
+          <li><span class="when">3주차</span><b>낮잠까지 · 5~6시간</b><p>13:00에 눕고 15:00에 깨어 오후 간식 뒤 하원합니다.</p></li>
+          <li><span class="when">3주 이후</span><b>종일반</b><p>하원 시간을 조금씩 늘려 종일 일과로 넘어갑니다.</p></li>
+        </ol>
+        <p class="note">아이가 힘들어하면 그 단계에 더 머물러도 됩니다. 되돌아가는 것은 후퇴가 아니라 아이에게 맞는 속도를 찾는 일이에요. 낯선 곳에서 아이를 지켜 주는 <b>애착인형 · 이불은 함께 다녀도 됩니다.</b></p>
+      </div>
+      </div>
+    </section>
+
+    <!-- ── 반 · 프로그램 ─────────────────────── -->
+    <section class="pane" id="pane-class">
+      <div class="card">
+        <div class="chead"><span class="kicker">CLASSES</span></div>
+        <h2 class="ct">여섯 개 반, 61명</h2>
+        <p class="cdesc">씨앗에서 열매까지, 아이의 나이와 속도에 맞춘 반에서 지냅니다.</p>
+        <div class="classes">
+          <div class="cls"><div class="nm"><i></i>씨앗반</div><div class="ag">만 0세</div><div class="num">6명 · 교사 1인당 3명</div></div>
+          <div class="cls"><div class="nm"><i></i>새싹반</div><div class="ag">만 1세</div><div class="num">15명 · 교사 1인당 5명</div></div>
+          <div class="cls s2"><div class="nm"><i></i>나무반</div><div class="ag">만 2세</div><div class="num">14명 · 교사 1인당 7명</div></div>
+          <div class="cls s2"><div class="nm"><i></i>꽃잎반</div><div class="ag">만 3세</div><div class="num">10명</div></div>
+          <div class="cls s3"><div class="nm"><i></i>열매반</div><div class="ag">만 4·5세 혼합</div><div class="num">10명</div></div>
+          <div class="cls s3"><div class="nm"><i></i>장애통합반</div><div class="ag">통합보육</div><div class="num">6명 · 교사 1인당 3명</div></div>
+        </div>
+        <p class="note">장애가 있든 없든 아이들은 같은 놀이실에서 하루를 함께 보냅니다. 특수교사가 함께 돌보고, 통합보육이 필요하신 가정은 특수교사 상담을 먼저 진행합니다.</p>
+      </div>
+
+      <div class="card tint">
+        <div class="chead"><span class="kicker">여광 특색</span></div>
+        <h2 class="ct">흙과 그림책, 목소리</h2>
+        <p class="cdesc">교실 밖으로 나가고, 그림책으로 마음을 읽고, 느낀 것을 말로 꺼냅니다.</p>
+        <div class="chips">
+          <span class="chip g">🌱 꼬꼬마 농부</span>
+          <span class="chip g">🍳 꼬꼬마 요리사</span>
+          <span class="chip g">🌳 꼬꼬마 숲</span>
+          <span class="chip">📖 가정연계 독서릴레이</span>
+          <span class="chip">🎤 발표력</span>
+          <span class="chip b">💗 사회정서학습(SEL)</span>
+          <span class="chip b">🌿 아동존중 · 인권</span>
+        </div>
+        <p class="note">가정연계 <b>독서릴레이</b>는 집에서 읽은 그림책을 원으로 가져와 친구들과 이야기로 잇는 시간입니다. 부모님의 한 줄이 아이의 발표를 만들어 줍니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="chead"><span class="kicker">SPECIAL</span></div>
+        <h2 class="ct">특별활동 8종</h2>
+        <p class="cdesc">반과 나이에 맞춰 골라 듣습니다.</p>
+        <div class="chips">
+          <span class="chip">🎨 오감<small>새싹·나무</small></span>
+          <span class="chip">🤸 체육<small>전 연령</small></span>
+          <span class="chip">🔤 영어<small>나무·꽃잎·열매</small></span>
+          <span class="chip">🩰 키즈발레<small>새싹·나무</small></span>
+          <span class="chip">💃 키즈댄스<small>꽃잎·열매</small></span>
+          <span class="chip">🧱 창의력블럭<small>꽃잎·열매</small></span>
+          <span class="chip">🎵 오르프<small>꽃잎</small></span>
+          <span class="chip">🎹 피아노<small>열매</small></span>
+        </div>
+        <p class="note">열매반은 <b>승마 · 스케이트</b> 특화수업도 함께합니다.</p>
+      </div>
+    </section>
+
+    <!-- ── 준비물 ───────────────────────────── -->
+    <section class="pane" id="pane-pack">
+      <div class="card">
+        <div class="chead"><span class="kicker">CHECKLIST</span></div>
+        <h2 class="ct">입학 준비물</h2>
+        <p class="cdesc">하나씩 눌러 체크해 두세요. 원하는 만큼 채워지면 준비 끝입니다.</p>
+
+        <div class="progwrap">
+          <div class="prog" aria-hidden="true"><i id="progfill"></i></div>
+          <span class="prog-num" id="prognum">0 / 10</span>
+        </div>
+
+        <div class="chk-group">
+          <p class="chk-h">준비 서류 <em>4가지</em></p>
+          <label class="chk"><input type="checkbox" data-k="doc1"><span class="box"></span><span class="t"><b>입소 신청서</b></span></label>
+          <label class="chk"><input type="checkbox" data-k="doc2"><span class="box"></span><span class="t"><b>건강기록부</b> · 예방접종 기록</span></label>
+          <label class="chk"><input type="checkbox" data-k="doc3"><span class="box"></span><span class="t"><b>식품 알레르기 조사서</b></span></label>
+          <label class="chk"><input type="checkbox" data-k="doc4"><span class="box"></span><span class="t"><b>귀가동의서</b><small>대리하원하실 때</small></span></label>
+        </div>
+
+        <div class="chk-group">
+          <p class="chk-h">입소 준비물 <em>6가지</em></p>
+          <label class="chk"><input type="checkbox" data-k="it1"><span class="box"></span><span class="t"><b>낮잠이불</b><small>계절별 · 금요일에는 집으로</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="it2"><span class="box"></span><span class="t"><b>여벌옷</b> 1~2벌</span></label>
+          <label class="chk"><input type="checkbox" data-k="it3"><span class="box"></span><span class="t"><b>개인 물통</b></span></label>
+          <label class="chk"><input type="checkbox" data-k="it4"><span class="box"></span><span class="t"><b>손수건 · 개인 가방</b></span></label>
+          <label class="chk"><input type="checkbox" data-k="it5"><span class="box"></span><span class="t"><b>기저귀 · 물티슈</b><small>연령에 따라</small></span></label>
+          <label class="chk"><input type="checkbox" data-k="it6"><span class="box"></span><span class="t"><b>칫솔 · 양치컵</b><small>연령에 따라</small></span></label>
+        </div>
+
+        <button class="reset" id="resetBtn" type="button">체크 표시 지우기</button>
+        <p class="note"><b>이름 라벨은 꼭 붙여 주세요.</b> 실내화는 따로 준비하지 않으시고, 아이가 다니기 편한 신발로 오시면 됩니다.</p>
+      </div>
+
+      <div class="card tint">
+        <div class="chead"><span class="kicker">FIRST DAY</span></div>
+        <h2 class="ct">첫날, 이렇게 와 주세요</h2>
+        <p class="cdesc">7:30부터 등원할 수 있습니다. 3주 적응은 1~3일 보호자 동반 1시간으로 시작합니다.</p>
+        <p class="note" style="margin-top:0">첫날은 <b>보호자와 함께 교실에서 1시간</b>을 보냅니다. 아이가 낯설어하면 애착인형이나 이불을 들려 보내 주세요. 준비물은 서류를 먼저 내고, 나머지는 적응 기간에 맞춰 조금씩 가져오셔도 됩니다.</p>
+        <a class="callbar" href="tel:032-819-6077">☎ 준비물이 궁금하면 032-819-6077</a>
+      </div>
+    </section>
+
+    <!-- ── FAQ ──────────────────────────────── -->
+    <section class="pane" id="pane-faq">
+      <div class="card">
+        <div class="chead"><span class="kicker">FAQ</span></div>
+        <h2 class="ct">학부모님이 가장 많이 묻는 것</h2>
+        <p class="cdesc">눌러서 펼쳐 보세요.</p>
+
+        <details class="faq">
+          <summary><span class="q">Q1</span>적응 기간은 얼마나 걸리나요?<span class="ar"></span></summary>
+          <div class="ans">3주 동안 <b>다섯 단계</b>로 조금씩 늘려 갑니다. 1~3일은 보호자 동반 1시간, 4~5일은 보호자 없이 오전, 2주차는 점심까지, 3주차는 낮잠까지, 그 뒤로 종일반입니다. 아이가 힘들어하면 그 단계에 더 머물러도 됩니다.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q2</span>알레르기와 급식은 어떻게 하나요?<span class="ar"></span></summary>
+          <div class="ans"><b>식품 알레르기 조사서</b>를 내주시면 급식 게시판에 표시하고, 해당 아이 음식은 분리 조리·분리 배식하며 그릇 색을 달리합니다. 급식은 원내 조리실에서 만들고, 간식은 오전·오후 두 번이며 식단은 매달 가정에 안내합니다. 새로 알레르기가 생기면 바로 알려 주세요.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q3</span>아이 하루 소식은 어떻게 받나요?<span class="ar"></span></summary>
+          <div class="ans"><b>키즈노트 알림장</b>으로 식사량·낮잠·표정·또래 관계를 한 줄씩 적어 드리고, 열이 나거나 다치면 바로 전화드립니다. 3주 적응이 끝나면 담임과 짧은 상담을 하고, 그 밖의 궁금한 점은 언제든 문자·전화로 물어보세요. 아이들의 일과 시간에는 확인 후 꼭 다시 연락드립니다.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q4</span>등하원은 어떻게 하나요?<span class="ar"></span></summary>
+          <div class="ans"><b>통학차량 없이 도보 등하원</b>입니다. 현관에서 보호자가 아이를 교사에게 직접 인계합니다. 등원은 07:30부터, 하원은 기본보육 16:00 · 연장보육 19:30까지입니다. 차량으로 오실 때는 정문 앞 정차를 피하고 안내된 곳에 세워 주세요.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q5</span>아침에 약을 맡기려면요?<span class="ar"></span></summary>
+          <div class="ans">보호자가 작성·서명한 <b>투약의뢰서</b>와 약 봉투를 함께 보내 주세요. <b>하루 1회분</b>만 보내시면 되고, 아침에 미리 알려 주시면 담임이 준비해 둡니다. 담임과 다른 교사가 함께 확인해 투약하고 30분은 교실에서 지켜봅니다. 해열제·영양제도 의뢰서가 필요합니다.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q6</span>장애통합반은 어떻게 운영하나요?<span class="ar"></span></summary>
+          <div class="ans">장애통합반은 <b>6명 정원에 교사 1인당 아이 3명</b>, 특수교사가 함께 돌봅니다. 장애가 있든 없든 아이들은 같은 놀이실에서 하루를 함께 보냅니다. 통합보육이 필요하신 가정은 특수교사 상담을 먼저 진행하니 편하게 문의해 주세요.</div>
+        </details>
+
+        <details class="faq">
+          <summary><span class="q">Q7</span>입학 상담은 어떻게 신청하나요?<span class="ar"></span></summary>
+          <div class="ans">전화 <b>032-819-6077</b>로 문의해 주세요. 상담에서 원의 하루와 적응 방법을 함께 살펴보고, 입소 대기 신청은 아이사랑포털에서 하실 수 있습니다. 신청 순서만으로 순번이 정해지는 것은 아닙니다.</div>
+        </details>
+
+        <p class="note">보육료는 아이사랑·정부 보육료 지원 기준을 따릅니다. 입소 준비금 등 따로 드는 비용은 학기 초에 별도로 안내드립니다.</p>
+        <a class="callbar" href="tel:032-819-6077">☎ 더 궁금한 점은 전화로</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="foot">
+    <div class="spark"><img src="pogeuni.png" alt=""></div>
+    <b>국공립 여성의광장어린이집</b><br>
+    인천 연수구 앵고개로 183 · 032-819-6077<br>
+    평일 07:30 ~ 19:30 · @womankids_ys
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function show(id){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-tab') === id;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.pane').forEach(function(p){
+      p.classList.toggle('on', p.id === 'pane-' + id);
+    });
+    try{ sessionStorage.setItem('yg-tab', id); }catch(e){}
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      show(t.getAttribute('data-tab'));
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+  try{
+    var last = sessionStorage.getItem('yg-tab');
+    if(last && document.getElementById('pane-' + last)){ show(last); }
+  }catch(e){}
+
+  /* ── 준비물 체크 (항목마다 따로 저장) ── */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk input[type="checkbox"]'));
+  var fill = document.getElementById('progfill');
+  var num = document.getElementById('prognum');
+
+  function keyOf(box){ return 'pack:' + box.getAttribute('data-k'); }
+
+  function count(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    num.textContent = n + ' / ' + boxes.length;
+    fill.style.width = (boxes.length ? (n / boxes.length * 100) : 0) + '%';
+  }
+
+  boxes.forEach(function(box){
+    var label = box.closest('.chk');
+    var k = null;
+    try{ k = localStorage.getItem(keyOf(box)); }catch(e){}
+    if(k === '1'){ box.checked = true; label.classList.add('done'); }
+    box.addEventListener('change', function(){
+      label.classList.toggle('done', box.checked);
+      try{
+        if(box.checked){ localStorage.setItem(keyOf(box), '1'); }
+        else{ localStorage.removeItem(keyOf(box)); }
+      }catch(e){}
+      count();
+    });
+  });
+  count();
+
+  /* ── 체크 지우기 (두 번 눌러 확인) ── */
+  var reset = document.getElementById('resetBtn');
+  var armed = false, timer = null;
+  reset.addEventListener('click', function(){
+    if(!armed){
+      armed = true;
+      reset.classList.add('arm');
+      reset.textContent = '한 번 더 누르면 모두 지워져요';
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        armed = false;
+        reset.classList.remove('arm');
+        reset.textContent = '체크 표시 지우기';
+      }, 4000);
+      return;
+    }
+    boxes.forEach(function(box){
+      box.checked = false;
+      box.closest('.chk').classList.remove('done');
+      try{ localStorage.removeItem(keyOf(box)); }catch(e){}
+    });
+    count();
+    armed = false;
+    reset.classList.remove('arm');
+    reset.textContent = '체크 표시 지우기';
+    clearTimeout(timer);
+  });
+})();
+</script>
+</body>
+</html>
