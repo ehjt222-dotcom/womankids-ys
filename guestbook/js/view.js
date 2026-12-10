@@ -308,7 +308,7 @@
           ctx.fillText(ln, bx + bw / 2, startY + i * titleFs * 1.2 + titleFs * 0.6);
         });
         ctx.shadowBlur = 0;
-        var subFs = Math.min(titleFs * 0.44, bw * 0.05);
+        var subFs = Math.max(Math.min(titleFs * 0.52, bw * 0.068), bw * 0.035);
         ctx.font = subFs + 'px NanumPen, sans-serif';
         ctx.fillStyle = 'rgba(233,242,228,.92)';
         ctx.fillText(state.config.sub, bx + bw / 2, startY + blockH + subFs * 0.9);
