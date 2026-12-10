@@ -306,24 +306,27 @@
 
   /* ── 교실 배치 계산 (화면 % 좌표) ─────────── */
   function layout(n) {
-    var rowsCap = n <= 24 ? 6 : 7;
-    var rows = Math.min(4, Math.max(1, Math.ceil(n / rowsCap)));
-    var heightFor = [15.5, 18.5, 21.5, 24.5];
-    var feetFor = [70.5, 78.5, 86.5, 94.5];
-    var startRow = 4 - rows;
+    if (n < 1) return [];
+    var rows, heights, feet;
+    if (n <= 4) { rows = 1; heights = [23]; feet = [92]; }
+    else if (n <= 8) { rows = 1; heights = [21.5]; feet = [92]; }
+    else if (n <= 16) { rows = 2; heights = [16.5, 20]; feet = [76, 91]; }
+    else if (n <= 24) { rows = 3; heights = [13, 16, 19]; feet = [69, 79, 89]; }
+    else { rows = 4; heights = [11, 13.5, 16, 18.5]; feet = [66, 74, 81, 88.5]; }
+
+    var per = Math.ceil(n / rows);
+    var spacing = per <= 3 ? 20 : (per <= 6 ? 13.6 : 88 / per);
     var out = [];
     for (var i = 0; i < n; i++) {
-      var r = Math.floor(i / rowsCap);
+      var r = Math.floor(i / per);
       if (r > rows - 1) r = rows - 1;
-      var idx = i % rowsCap;
-      var count = Math.min(rowsCap, n - r * rowsCap);
+      var idx = i - r * per;
+      var count = Math.min(per, n - r * per);
       if (count < 1) count = 1;
-      var rowIdx = startRow + r;
-      var spacing = Math.min(13.4, 74 / count);
       out.push({
         x: 50 + (idx - (count - 1) / 2) * spacing,
-        y: feetFor[rowIdx],
-        h: heightFor[rowIdx]
+        y: feet[r],
+        h: heights[r]
       });
     }
     return out;

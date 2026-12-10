@@ -201,14 +201,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   bottom: calc(100% - 0.2em);
   transform: translate(-50%, .4em) scale(.86);
   transform-origin: 50% 100%;
-  max-width: 12em;
+  max-width: 10.5em;
   width: max-content;
-  padding: .5em .78em;
+  padding: .5em .72em;
   border-radius: .95em;
   background: #fff;
   color: #43331f;
-  font-size: 1.28em;
-  line-height: 1.32;
+  font-size: 1.22em;
+  line-height: 1.3;
   font-weight: 700;
   text-align: center;
   box-shadow: 0 .35em .9em rgba(70, 45, 20, .22);
