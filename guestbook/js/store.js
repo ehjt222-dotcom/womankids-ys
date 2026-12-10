@@ -20,7 +20,7 @@
         var v = s.val() || {};
         cb({
           title: v.title || cfg.defaultTitle,
-          sub: v.sub || cfg.defaultSub
+          sub: v.subtitle || cfg.defaultSub
         });
       });
     },
