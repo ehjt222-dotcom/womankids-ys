@@ -135,12 +135,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* 브랜드 */
 .brand {
   position: absolute;
-  right: 2%; top: 3%;
-  font-size: 1.05em;
+  right: 1.8%; top: 2.2%;
+  padding: .42em .95em;
+  border-radius: 2em;
+  background: rgba(255, 253, 247, .82);
+  font-size: 1.02em;
   font-weight: 800;
-  color: rgba(90, 66, 40, .55);
-  letter-spacing: .02em;
-  text-shadow: 0 .1em .4em rgba(255, 255, 255, .5);
+  color: rgba(90, 66, 40, .8);
+  letter-spacing: .01em;
+  box-shadow: 0 .3em .8em rgba(70, 45, 20, .14);
 }
 
 /* 캐릭터 */
@@ -160,16 +163,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 
 .ch-head {
   position: absolute;
-  left: 20%; top: 1.67%;
-  width: 60%; height: 50%;
+  left: 18.5%; top: 1.25%;
+  width: 63%; height: 52.5%;
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 .12em rgba(255, 255, 255, .95), 0 .25em .7em rgba(70, 45, 20, .22);
   background: #fff;
 }
 .ch.plain .ch-head {
-  left: 17%; top: -2%;
-  width: 66%; height: 56%;
+  left: 16%; top: -2.5%;
+  width: 68%; height: 58%;
   border-radius: 0;
   box-shadow: none;
   background: none;
@@ -465,12 +468,12 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .outfit .preview { position: relative; width: 100%; aspect-ratio: 100/120; }
 .outfit .preview svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .outfit .preview img {
-  position: absolute; left: 20%; top: 1.67%; width: 60%; height: 50%;
+  position: absolute; left: 18.5%; top: 1.25%; width: 63%; height: 52.5%;
   border-radius: 50%; object-fit: cover;
   box-shadow: 0 0 0 1.5px #fff;
   background: #fff;
 }
-.outfit.plain .preview img { left: 17%; top: -2%; width: 66%; height: 56%; border-radius: 0; box-shadow: none; background: none; object-fit: contain; }
+.outfit.plain .preview img { left: 16%; top: -2.5%; width: 68%; height: 58%; border-radius: 0; box-shadow: none; background: none; object-fit: contain; }
 .outfit b { display: block; text-align: center; font-size: 11.5px; color: #5C4A35; }
 
 .field { display: block; margin-bottom: 11px; }
@@ -521,8 +524,8 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .bar-preview { position: relative; width: 62px; height: 74px; flex: 0 0 auto; opacity: .35; transition: opacity .25s ease; }
 .bar-preview.ready { opacity: 1; }
 .bar-preview svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.bar-preview img { position: absolute; left: 20%; top: 1.67%; width: 60%; height: 50%; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1.5px #fff; }
-.bar-preview.plain img { left: 17%; top: -2%; width: 66%; height: 56%; border-radius: 0; box-shadow: none; background: none; object-fit: contain; }
+.bar-preview img { position: absolute; left: 18.5%; top: 1.25%; width: 63%; height: 52.5%; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 1.5px #fff; }
+.bar-preview.plain img { left: 16%; top: -2.5%; width: 68%; height: 58%; border-radius: 0; box-shadow: none; background: none; object-fit: contain; }
 
 /* 사진 자르기 */
 .crop-stage {
@@ -569,7 +572,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .admin-guest .mini { position: relative; width: 26px; height: 32px; flex: 0 0 auto; }
 .admin-guest .mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.admin-guest .mini img { position: absolute; left: 20%; top: 1.67%; width: 60%; height: 50%; border-radius: 50%; object-fit: cover; background: #fff; }
+.admin-guest .mini img { position: absolute; left: 18.5%; top: 1.25%; width: 63%; height: 52.5%; border-radius: 50%; object-fit: cover; background: #fff; }
 .admin-guest .nm { flex: 1; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-guest .ms { flex: 1.4; color: var(--brown-soft); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .admin-guest .del { color: #C05D4E; font-weight: 800; font-size: 12px; }

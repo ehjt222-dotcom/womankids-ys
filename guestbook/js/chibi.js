@@ -248,19 +248,19 @@
     ctx.save();
     if (clip === 'circle') {
       ctx.beginPath();
-      ctx.arc(50, 32, 30, 0, Math.PI * 2);
+      ctx.arc(50, 33, 31.5, 0, Math.PI * 2);
       ctx.clip();
     }
-    var bw = clip === 'circle' ? 60 : 64;
-    var bh = clip === 'circle' ? 60 : 66;
-    var bx = 50 - bw / 2, by = clip === 'circle' ? 2 : -1;
+    var bw = clip === 'circle' ? 63 : 68;
+    var bh = clip === 'circle' ? 63 : 70;
+    var bx = 50 - bw / 2, by = clip === 'circle' ? 1.5 : -2;
     var r = Math.max(bw / img.width, bh / img.height);
     var dw = img.width * r, dh = img.height * r;
     ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
     ctx.restore();
     if (clip === 'circle') {
       ctx.beginPath();
-      ctx.arc(50, 32, 30.4, 0, Math.PI * 2);
+      ctx.arc(50, 33, 32, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(255,255,255,.96)';
       ctx.lineWidth = 2.4;
       ctx.stroke();
