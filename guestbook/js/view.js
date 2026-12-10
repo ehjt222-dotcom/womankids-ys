@@ -24,10 +24,10 @@
   };
 
   var PLAIN = { 'av-yeogwang': 1, 'av-pogeuni': 1 };
+  var AVATARS = { 'av-yeogwang': 1, 'av-pogeuni': 1, 'av-girl': 1, 'av-boy': 1 };
   var avatarUrl = function (av) {
-    if (!av) return '';
-    if (/^av-/.test(av)) return 'assets/' + av + (av === 'av-girl' || av === 'av-boy' ? '.jpg' : '.png');
-    return '';
+    if (!av || !AVATARS[av]) return '';
+    return 'assets/' + av + (av === 'av-girl' || av === 'av-boy' ? '.jpg' : '.png');
   };
 
   /* ── 화면 크기 ───────────────────────────── */
@@ -76,7 +76,7 @@
   /* ── 캐릭터 ─────────────────────────────── */
   function guestHead(g) {
     if (g.head) return g.head;
-    return avatarUrl(g.av);
+    return avatarUrl(g.av) || 'assets/av-girl.jpg';
   }
 
   function makeChar(g, pos, index) {
@@ -187,12 +187,13 @@
     });
     if (!els.length) return;
     els.forEach(function (el) { el.classList.remove('show'); });
-    var k = Math.min(els.length, Math.max(2, Math.round(els.length / 4) + 1));
-    for (var i = els.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = els[i]; els[i] = els[j]; els[j] = t;
+    // 서로 겹치지 않도록 왼쪽부터 순서대로 일정 간격으로 고름
+    els.sort(function (a, b) { return parseFloat(a.style.left) - parseFloat(b.style.left); });
+    var k = Math.min(els.length, Math.max(1, Math.round(els.length / 3)));
+    var step = els.length / k;
+    for (var i = 0; i < k; i++) {
+      els[Math.floor(i * step) % els.length].classList.add('show');
     }
-    els.slice(0, k).forEach(function (el) { el.classList.add('show'); });
   }
   setInterval(rotateBubbles, 5000);
 
@@ -221,16 +222,24 @@
     var out = [];
     text.split('\n').forEach(function (para) {
       if (!para) { out.push(''); return; }
+      var words = para.split(' ');
       var line = '';
-      for (var i = 0; i < para.length; i++) {
-        var test = line + para[i];
+      words.forEach(function (w) {
+        var test = line ? line + ' ' + w : w;
         if (ctx.measureText(test).width > maxW && line) {
           out.push(line);
-          line = para[i];
+          line = w;
+          // 단어 하나가 너무 길면 글자 단위로 쪼갬
+          while (ctx.measureText(line).width > maxW && line.length > 1) {
+            var cut = line.length - 1;
+            while (cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxW) cut--;
+            out.push(line.slice(0, cut));
+            line = line.slice(cut);
+          }
         } else {
           line = test;
         }
-      }
+      });
       if (line) out.push(line);
     });
     return out;
