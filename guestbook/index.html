@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>여광 교실 방명록 · 국공립 여성의광장어린이집</title>
+<meta name="theme-color" content="#FBF3E4">
+<meta name="description" content="QR을 찍고 셀카 한 장이면 교실 속 내 캐릭터가 완성됩니다.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="mode-view">
+
+<!-- ═══════════ 큰 화면: 교실 방명록 ═══════════ -->
+<div id="view" class="screen">
+  <div id="stageWrap">
+    <div id="stage">
+      <div class="bg" id="bg"></div>
+
+      <div class="qr-card" id="qrCard">
+        <div class="qr-box"><div id="qrTarget" class="qr-target"></div></div>
+        <p class="qr-title">QR을 스캔하여<br>캐릭터로 입장하세요</p>
+      </div>
+
+      <div class="board">
+        <div class="chalk-title" id="chalkTitle">2026년 올해도 고생 많으셨습니다 :)</div>
+        <div class="chalk-sub" id="chalkSub">국공립 여성의광장어린이집</div>
+      </div>
+
+      <div id="charLayer" class="char-layer"></div>
+
+      <div class="brand">국공립 여성의광장어린이집</div>
+
+      <div class="counter" id="counter">지금 0명이 함께 있어요</div>
+
+      <div class="empty-hint" id="emptyHint">
+        <span>QR을 찍으면 첫 번째 손님이 되어요 🌱</span>
+      </div>
+
+      <div class="hud">
+        <button class="hud-btn" id="btnPolaroid"><i>📷</i><b>폴라로이드 저장</b></button>
+        <button class="hud-btn" id="btnAdmin"><i>🔑</i><b>관리</b></button>
+        <button class="hud-btn round" id="btnFull" title="전체 화면"><i>⛶</i></button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 폰: 참여 화면 ═══════════ -->
+<div id="join" class="screen">
+  <div class="join-wrap">
+    <header class="join-head">
+      <div class="join-badge">여광 교실 방명록</div>
+      <h1>QR 찍고,<br>셀카 한 장</h1>
+      <p>사진 한 장이면 교실 속 내 캐릭터가 완성돼요.<br>큰 화면 속 우리 교실에 함께 서 보세요!</p>
+    </header>
+
+    <main class="join-main">
+      <!-- 1. 얼굴 -->
+      <section class="card" id="cardPhoto">
+        <div class="card-head">
+          <span class="step">1</span>
+          <div>
+            <h2>내 얼굴 사진</h2>
+            <p class="hint">얼굴이 잘 보이는 사진이면 충분해요.</p>
+          </div>
+        </div>
+
+        <div class="photo-actions" id="photoActions">
+          <button class="btn btn-main" id="btnCamera"><i>📷</i>사진 찍기</button>
+          <button class="btn btn-soft" id="btnAlbum"><i>🖼️</i>앨범에서 고르기</button>
+        </div>
+        <input type="file" id="fileCamera" accept="image/*" capture="user" hidden>
+        <input type="file" id="fileAlbum" accept="image/*" hidden>
+
+        <div class="chosen" id="chosenRow" hidden>
+          <div class="chosen-face"><img id="chosenFace" alt="내 사진"></div>
+          <div class="chosen-text">
+            <b>사진 준비 완료!</b>
+            <button class="link" id="btnRecrop">다시 맞추기</button>
+          </div>
+        </div>
+
+        <div class="or"><span>사진 없이도 괜찮아요</span></div>
+
+        <div class="avatars" id="avatarRow">
+          <button class="avatar" data-av="av-yeogwang" data-clip="none">
+            <img src="assets/av-yeogwang.png" alt="">
+            <span>여광이</span>
+          </button>
+          <button class="avatar" data-av="av-pogeuni" data-clip="none">
+            <img src="assets/av-pogeuni.png" alt="">
+            <span>포근이</span>
+          </button>
+          <button class="avatar" data-av="av-girl" data-clip="circle">
+            <img src="assets/av-girl.jpg" alt="">
+            <span>여광 친구</span>
+          </button>
+          <button class="avatar" data-av="av-boy" data-clip="circle">
+            <img src="assets/av-boy.jpg" alt="">
+            <span>여광 친구</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. 옷 -->
+      <section class="card locked" id="cardOutfit">
+        <div class="card-head">
+          <span class="step">2</span>
+          <div>
+            <h2>옷 골라 입히기</h2>
+            <p class="hint">마음에 드는 옷을 눌러 주세요.</p>
+          </div>
+        </div>
+        <div class="outfit-row" id="outfitRow"></div>
+      </section>
+
+      <!-- 3. 이름과 한 마디 -->
+      <section class="card locked" id="cardName">
+        <div class="card-head">
+          <span class="step">3</span>
+          <div>
+            <h2>이름과 한 마디</h2>
+            <p class="hint">큰 화면에 이대로 나타나요.</p>
+          </div>
+        </div>
+        <label class="field">
+          <span>이름</span>
+          <input id="nameInput" maxlength="12" placeholder="예) 김여광" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>한 마디 <em id="msgCount">0/60</em></span>
+          <textarea id="msgInput" maxlength="60" rows="2" placeholder="예) 올 한 해 고생 많으셨어요!"></textarea>
+        </label>
+        <div class="quick-msgs" id="quickMsgs"></div>
+      </section>
+    </main>
+
+    <div class="join-bar">
+      <div class="bar-preview" id="barPreview"></div>
+      <button class="btn btn-go" id="btnJoin" disabled>교실로 입장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 사진 자르기 ═══════════ -->
+<div class="sheet" id="cropSheet" hidden>
+  <div class="sheet-inner">
+    <h2>얼굴을 동그라미 안에 맞춰 주세요</h2>
+    <p class="hint">손가락으로 끌어서 옮기고, 아래로 키우거나 줄여 보세요.</p>
+    <div class="crop-stage">
+      <canvas id="cropCanvas" width="600" height="600"></canvas>
+      <div class="crop-ring"></div>
+    </div>
+    <input type="range" id="zoomRange" min="1" max="3.5" step="0.01" value="1" class="zoom">
+    <div class="sheet-btns">
+      <button class="btn btn-soft" id="btnCropCancel">취소</button>
+      <button class="btn btn-main" id="btnCropOk">이 사진으로!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 입장 완료 ═══════════ -->
+<div class="sheet done-sheet" id="doneSheet" hidden>
+  <div class="sheet-inner">
+    <div class="done-face" id="doneFace"></div>
+    <h2>교실에 입장했어요! 🎉</h2>
+    <p class="hint" id="doneMsg">큰 화면을 확인해 보세요. 내 캐릭터가 나타났어요!</p>
+    <div class="sheet-btns column">
+      <a class="btn btn-main" id="btnView" href="./?mode=view">교실 구경하러 가기</a>
+      <button class="btn btn-soft" id="btnAgain">한 명 더 입장시키기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 관리자 ═══════════ -->
+<div class="sheet" id="adminSheet" hidden>
+  <div class="sheet-inner admin">
+    <h2>원장님 관리</h2>
+    <div id="adminPassStep">
+      <p class="hint">비밀번호를 입력해 주세요.</p>
+      <input id="adminPass" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+      <div class="sheet-btns">
+        <button class="btn btn-soft" id="btnAdminCancel">닫기</button>
+        <button class="btn btn-main" id="btnAdminOk">열기</button>
+      </div>
+    </div>
+    <div id="adminPanel" hidden>
+      <label class="field">
+        <span>칠판 제목</span>
+        <input id="adminTitle" maxlength="60">
+      </label>
+      <label class="field">
+        <span>부제</span>
+        <input id="adminSub" maxlength="60">
+      </label>
+      <div class="presets" id="presets"></div>
+      <div class="sheet-btns">
+        <button class="btn btn-soft" id="btnPresetClose">닫기</button>
+        <button class="btn btn-main" id="btnApply">칠판에 쓰기</button>
+      </div>
+      <hr>
+      <div class="admin-list">
+        <div class="admin-list-head"><b>참여자 <span id="adminCount">0</span>명</b>
+          <button class="link danger" id="btnReset">전체 초기화</button>
+        </div>
+        <div id="adminGuests" class="admin-guests"></div>
+      </div>
+      <div class="sheet-btns">
+        <button class="btn btn-soft" id="btnSample">샘플 미리보기</button>
+        <button class="btn btn-soft" id="btnAdminClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-database-compat.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/chibi.js"></script>
+<script src="js/store.js"></script>
+<script src="js/view.js"></script>
+<script src="js/join.js"></script>
+</body>
+</html>
