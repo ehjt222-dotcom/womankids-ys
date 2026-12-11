@@ -248,7 +248,7 @@ a { color: var(--wood-deep); }
   background: #EBD9BC; border-radius: 99px;
 }
 
-.book {
+.shelf .book {
   display: flex; flex-direction: column; gap: 7px;
   background: none; border: 0; padding: 0;
   cursor: pointer; text-align: left;
@@ -311,13 +311,13 @@ a { color: var(--wood-deep); }
   font-size: 10.5px; color: #93774F;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.book:hover .cover { transform: translateY(-5px) rotate(-.7deg); box-shadow: inset -3px 0 0 rgba(0,0,0,.07), inset 3px 0 0 rgba(255,255,255,.28), 0 22px 28px -16px rgba(120, 85, 45, .75); }
-.book.on .cover {
+.shelf .book:hover .cover { transform: translateY(-5px) rotate(-.7deg); box-shadow: inset -3px 0 0 rgba(0,0,0,.07), inset 3px 0 0 rgba(255,255,255,.28), 0 22px 28px -16px rgba(120, 85, 45, .75); }
+.shelf .book.on .cover {
   transform: translateY(-5px);
   box-shadow: 0 0 0 3px var(--amber), 0 22px 28px -16px rgba(120, 85, 45, .7);
 }
-.book.out .cover { filter: saturate(.5) brightness(.99); }
-.book.out .cov-ttl { opacity: .82; }
+.shelf .book.out .cover { filter: saturate(.5) brightness(.99); }
+.shelf .book.out .cov-ttl { opacity: .82; }
 .b-state {
   display: inline-flex; align-items: center; justify-content: center;
   align-self: flex-start;
