@@ -218,6 +218,7 @@
       label = '먼저 반납해 주세요'; state = 'off';
       text = S.kid.name + '이는 「' + kidLoan.title + '」을(를) 읽고 있어요.';
     } else {
+      state = 'loan';
       text = '버튼을 누르면 바로 대출돼요.';
     }
 
