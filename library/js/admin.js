@@ -173,13 +173,14 @@
     var url = parentUrl();
     var box = $('#qrPreview');
     box.innerHTML = '';
-    var dataUrl = '';
+    var dataUrl = '', hiQr = '';
     try {
       if (typeof qrcode !== 'function') throw new Error('no-qr-lib');
       var qr = qrcode(0, 'M');
       qr.addData(url);
       qr.make();
       dataUrl = qr.createDataURL(8, 0);
+      hiQr = qr.createDataURL(14, 0);
     } catch (e) {
       console.warn(e);
       box.innerHTML = '<p class="muted" style="max-width:220px">QR을 만들지 못했어요.<br>아래 주소를 복사해 보내 주세요.</p>';
@@ -199,7 +200,7 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
       else fallback();
     };
-    $('#btnQrCard').onclick = function () { downloadCard(dataUrl); };
+    $('#btnQrCard').onclick = function () { downloadCard(hiQr || dataUrl); };
   }
 
   /* 안내 카드 PNG 만들기 */
@@ -251,27 +252,28 @@
     g.drawImage(qrImg, qx, qy, q, q);
 
     g.fillStyle = '#4A3826';
-    g.font = '48px "Jua", sans-serif';
-    g.fillText('휴대폰 카메라로 QR을 찍어 주세요', W / 2, 1090);
+    g.font = '46px "Jua", sans-serif';
+    g.fillText('휴대폰 카메라로 QR을 찍어 주세요', W / 2, 1078);
 
     g.fillStyle = '#7A6549';
-    g.font = '32px "Gowun Dodum", "Jua", sans-serif';
-    g.fillText('1. 우리 반과 아이 이름을 고르면', W / 2, 1152);
-    g.fillText('2. 함께 읽은 책과 한 줄 감상을 볼 수 있어요.', W / 2, 1200);
+    g.font = '31px "Gowun Dodum", "Jua", sans-serif';
+    g.fillText('1. 우리 반과 아이 이름을 고르면', W / 2, 1136);
+    g.fillText('2. 함께 읽은 책과 한 줄 감상을 볼 수 있어요.', W / 2, 1182);
 
     // 책등 장식
     var cols = ['#E9A17C', '#D9BE7A', '#8FB0CD', '#9EC3A6', '#C3A5D0', '#E7C158', '#D98D8D'];
-    var bw = 42, gap = 12, total = cols.length * bw + (cols.length - 1) * gap;
-    var sx = (W - total) / 2, sy = 1250;
+    var bw = 38, gap = 11, base = 1300;
+    var total = cols.length * bw + (cols.length - 1) * gap;
+    var sx = (W - total) / 2;
     cols.forEach(function (c, i) {
-      var h = 60 + ((i * 37) % 40);
+      var h = 44 + ((i * 29) % 34);
       g.fillStyle = c;
-      roundRect(g, sx + i * (bw + gap), sy - h + 40, bw, h, 8); g.fill();
+      roundRect(g, sx + i * (bw + gap), base - h, bw, h, 7); g.fill();
     });
 
     g.fillStyle = '#A08A6A';
-    g.font = '26px sans-serif';
-    g.fillText('인천광역시 연수구 동춘동 · 여광 스마트 도서관', W / 2, 1345);
+    g.font = '25px sans-serif';
+    g.fillText('인천광역시 연수구 동춘동 · 여광 스마트 도서관', W / 2, 1358);
 
     var a = document.createElement('a');
     a.download = '여광스마트도서관_QR카드.png';
