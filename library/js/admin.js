@@ -173,31 +173,45 @@
     var url = parentUrl();
     var box = $('#qrPreview');
     box.innerHTML = '';
-    if (typeof QRCode === 'undefined') { box.textContent = 'QR을 만들 수 없어요.'; return; }
-    new QRCode(box, {
-      text: url, width: 240, height: 240,
-      colorDark: '#4A3826', colorLight: '#FFFDF6',
-      correctLevel: QRCode.CorrectLevel.M
-    });
+    var dataUrl = '';
+    try {
+      if (typeof qrcode !== 'function') throw new Error('no-qr-lib');
+      var qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      dataUrl = qr.createDataURL(8, 0);
+    } catch (e) {
+      console.warn(e);
+      box.innerHTML = '<p class="muted" style="max-width:220px">QR을 만들지 못했어요.<br>아래 주소를 복사해 보내 주세요.</p>';
+      $('#qrUrl').textContent = url;
+      return;
+    }
+    box.innerHTML = '<img src="' + dataUrl + '" width="248" height="248" alt="우리 아이 책장 QR 코드">';
     $('#qrUrl').textContent = url;
     $('#btnQrCopy').onclick = function () {
       var done = function () { U.toast('링크를 복사했어요'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
-      else fallback();
-      function fallback() {
+      var fallback = function () {
         var t = document.createElement('textarea');
         t.value = url; document.body.appendChild(t); t.select();
         try { document.execCommand('copy'); done(); } catch (e) {}
         t.remove();
-      }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
     };
-    $('#btnQrCard').onclick = downloadCard;
+    $('#btnQrCard').onclick = function () { downloadCard(dataUrl); };
   }
 
   /* 안내 카드 PNG 만들기 */
-  function downloadCard() {
-    var qrCanvas = $('#qrPreview canvas');
-    if (!qrCanvas) { U.toast('QR을 먼저 만들어 주세요'); return; }
+  function downloadCard(qrDataUrl) {
+    if (!qrDataUrl) { U.toast('QR을 먼저 만들어 주세요'); return; }
+    var qrImg = new Image();
+    qrImg.onload = function () { drawCard(qrImg); };
+    qrImg.onerror = function () { U.toast('안내 카드를 만들지 못했어요.'); };
+    qrImg.src = qrDataUrl;
+  }
+
+  function drawCard(qrImg) {
     var W = 1000, H = 1414;
     var cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
@@ -234,7 +248,7 @@
     roundRect(g, 200, 400, 600, 600, 36); g.stroke();
     var q = 440, qx = (W - q) / 2, qy = 400 + (600 - q) / 2;
     g.imageSmoothingEnabled = false;
-    g.drawImage(qrCanvas, qx, qy, q, q);
+    g.drawImage(qrImg, qx, qy, q, q);
 
     g.fillStyle = '#4A3826';
     g.font = '48px "Jua", sans-serif';
@@ -262,7 +276,9 @@
     var a = document.createElement('a');
     a.download = '여광스마트도서관_QR카드.png';
     a.href = cv.toDataURL('image/png');
+    document.body.appendChild(a);
     a.click();
+    setTimeout(function () { a.remove(); }, 1000);
     U.toast('안내 카드를 저장했어요 🖼️');
 
     // 검증용으로도 남깁니다(브라우저 저장과 별개).
