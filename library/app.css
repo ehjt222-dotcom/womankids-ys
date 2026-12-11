@@ -187,6 +187,7 @@ a { color: var(--wood-deep); }
 .kid-chip.on { border-color: var(--amber); background: #FFF4DB; box-shadow: 0 10px 20px -14px #C9822A; }
 .kid-chip.on .k-face { background: #FBE3B4; }
 .empty-hint { color: var(--ink-mute); font-size: 13px; line-height: 1.6; text-align: center; padding: 18px 12px; margin: 0 auto; max-width: 220px; word-break: keep-all; }
+.kid-grid .empty-hint { grid-column: 1 / -1; margin: 0 auto; }
 .empty-hint.wide { grid-column: 1 / -1; }
 
 .add-link {
@@ -501,6 +502,7 @@ a { color: var(--wood-deep); }
 .class-row.pm .class-chip .c-name { font-size: 11.5px; }
 .class-row.pm .class-chip .c-age { display: none; }
 .kid-grid.pm { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
+.kid-grid.pm .muted { grid-column: 1 / -1; text-align: center; }
 .pm-note { text-align: center; font-size: 11.5px; color: var(--ink-mute); margin: 14px 0 0; }
 
 .pm-main { padding: 0 16px; }
