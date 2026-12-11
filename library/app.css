@@ -111,7 +111,7 @@ a { color: var(--wood-deep); }
 /* ─────────── 태블릿 본문 ─────────── */
 .tb-body {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 322px;
+  grid-template-columns: 288px minmax(0, 1fr) 312px;
   grid-template-areas: "who books action";
   gap: 16px;
   padding: 16px 22px 8px;
@@ -239,7 +239,7 @@ a { color: var(--wood-deep); }
 
 .shelf {
   flex: 1; min-height: 0; overflow-y: auto;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
   gap: 20px 14px; align-content: start;
   padding: 4px 4px 6px;
 }
@@ -430,9 +430,10 @@ a { color: var(--wood-deep); }
   transition: transform .28s cubic-bezier(.2, .9, .3, 1.25);
 }
 .overlay.show .ov-card { transform: none; }
+.ov-card > * { position: relative; z-index: 1; }
 .ov-emoji { font-size: 34px; line-height: 1; margin-bottom: 2px; }
 .ov-img { width: 132px; height: 132px; margin: 0 auto; border-radius: 50%; background: #FBF0D8; overflow: hidden; }
-.ov-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; mix-blend-mode: multiply; }
+.ov-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 64%; transform: scale(1.28); mix-blend-mode: multiply; }
 .ov-card h2 {
   margin: 12px 0 2px;
   font-family: 'Jua', var(--ui); font-size: 40px; font-weight: 400; color: #3E2D1B; letter-spacing: -.01em;
@@ -459,7 +460,7 @@ a { color: var(--wood-deep); }
   border: 1.5px solid var(--line); background: #FFFCF5;
   font-size: 14px; font-weight: 800; color: #7A6549; cursor: pointer;
 }
-.ov-float { position: absolute; bottom: -12px; animation: floatUp 2.6s ease-out forwards; opacity: 0; }
+.ov-float { position: absolute; bottom: -12px; z-index: 0; animation: floatUp 2.6s ease-out forwards; opacity: 0; }
 @keyframes floatUp {
   0% { opacity: 0; transform: translateY(0) scale(.7) rotate(0); }
   18% { opacity: .95; }
@@ -484,7 +485,11 @@ a { color: var(--wood-deep); }
 
 .pm-pick { padding: 18px 18px 0; }
 .pick-hero { text-align: center; padding: 10px 0 18px; }
-.pick-mark { width: 150px; height: 150px; object-fit: contain; mix-blend-mode: multiply; }
+.pick-mark {
+  width: 158px; height: 158px; object-fit: contain; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, rgba(0,0,0,0) 74%);
+  mask-image: radial-gradient(circle at 50% 48%, #000 52%, rgba(0,0,0,0) 74%);
+}
 .pick-hero h1 {
   margin: 4px 0 10px;
   font-family: 'Jua', var(--ui); font-size: 32px; font-weight: 400; line-height: 1.25; color: #3B2A18;
@@ -528,7 +533,7 @@ a { color: var(--wood-deep); }
   font-family: 'Jua', var(--ui); font-size: 30px; font-weight: 400; line-height: 1.15; color: #3B2A18;
 }
 .pm-hero h1 span { color: #B4792C; }
-.pm-hero p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #8A7455; }
+.pm-hero p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #8A7455; word-break: keep-all; }
 .pm-hero-art { flex: none; width: 112px; height: 112px; }
 .pm-hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; border-radius: 50%; mix-blend-mode: multiply; }
 
@@ -622,6 +627,11 @@ a { color: var(--wood-deep); }
   appearance: none;
 }
 .note-select:focus { outline: none; border-color: var(--amber); }
+.note-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23A08253' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+  padding-right: 40px;
+}
 .star-row { display: flex; gap: 4px; margin: 8px 0 2px; }
 .star-row button {
   border: 0; background: none; padding: 2px 4px;

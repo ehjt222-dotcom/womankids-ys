@@ -47,7 +47,9 @@
     } else {
       global.Tablet.boot();
       global.Admin.boot();
-      App.show(mode === 'admin' ? 'admin' : 'tablet');
+      App.show('tablet');
+      // 관리 화면은 주소로 바로 열어도 비밀번호를 먼저 받습니다.
+      if (mode === 'admin') global.Admin.open();
     }
 
     $('#btnAdminOpen') && ($('#btnAdminOpen').onclick = function () { global.Admin.open(); });
