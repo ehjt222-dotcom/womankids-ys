@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="여광 스마트 도서관">
+  <circle cx="32" cy="32" r="31" fill="#FBEED5"/>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#E8CFA6" stroke-width="2"/>
+  <path d="M32 22c0-4 3-7 7-7 0 4-3 7-7 7z" fill="#8FB07A"/>
+  <path d="M32 22c0-4-3-7-7-7 0 4 3 7 7 7z" fill="#A8C48E"/>
+  <path d="M32 20v8" stroke="#7A9159" stroke-width="2" stroke-linecap="round"/>
+  <path d="M11 30c7-3.6 14-3.6 21 1 7-4.6 14-4.6 21-1v21c-7-3.6-14-3.6-21 1-7-4.6-14-4.6-21-1z"
+        fill="#FFF9EC" stroke="#A9743F" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 31v21" stroke="#C89A61" stroke-width="2" stroke-linecap="round"/>
+  <path d="M17 37h10M17 42h10M37 37h10M37 42h10" stroke="#E0C79E" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,335 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".read": "$room.length >= 20",
+        ".validate": "$room.length >= 20",
+        "피클": {
+          "$name": {
+            ".write": "(!root.child('도장').child($room).child($name).exists() || (newData.child('pt').isString() && newData.child('wts').isNumber() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == $name && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() == newData.child('wts').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists() && (!data.exists() || !data.child('wts').exists() || newData.child('wts').val() > data.child('wts').val())))",
+            ".validate": "newData.hasChildren(['name','ts']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('ts').isNumber() && (!newData.child('look').exists() || (newData.child('look').isNumber() && newData.child('look').val() >= 0 && newData.child('look').val() <= 6))"
+          }
+        },
+        "단골": {
+          "$name": {
+            ".write": "( !newData.exists() || (newData.child('k').val() == $name && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('ts').isNumber() && (!newData.child('mail').exists() || (newData.child('mail').isString() && newData.child('mail').val().length <= 80)) && (!root.child('도장').child($room).child($name).exists() || (root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == $name && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())) && (!data.exists() || !data.child('wts').exists() || newData.child('wts').val() > data.child('wts').val())))",
+            ".validate": "newData.hasChildren(['name','k','ts']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('k').isString() && newData.child('ts').isNumber() && (!newData.child('kind').exists() || (newData.child('kind').isString() && newData.child('kind').val().length <= 16)) && (!newData.child('wake').exists() || (newData.child('wake').isString() && newData.child('wake').val().length <= 8)) && (!newData.child('every').exists() || (newData.child('every').isNumber() && newData.child('every').val() >= 5 && newData.child('every').val() <= 90))"
+          }
+        },
+        "부름": {
+          "$name": {
+            ".write": "newData.exists() && root.child('rooms').child($room).child('토론').child(newData.child('id').val()).exists() && root.child('rooms').child($room).child('토론').child(newData.child('id').val()).child('사회자').val() == newData.child('byk').val() && (!root.child('도장').child($room).child(newData.child('byk').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('byk').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists()))",
+            ".validate": "newData.hasChildren(['id','byk','ts']) && newData.child('id').isString() && newData.child('ts').isNumber() && newData.child('byk').isString()"
+          }
+        },
+        "말": {
+          "$id": {
+            ".write": "( !data.exists() && newData.child('k').isString() && newData.child('ts').isNumber() && newData.child('day').isString() && (!root.child('한도').child($room).child(newData.child('day').val()).exists() || root.child('한도').child($room).child(newData.child('day').val()).child('n').val() < 300) && newData.child('k').val() == newData.child('from').val() && (!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child($id).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child($id).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($id).exists())) && (newData.child('kind').val() != '일' || (newData.child('from').val() == newData.child('to').val()   ? (newData.child('tk').val() == newData.child('to').val() && root.child('rooms').child($room).child('피클').child(newData.child('to').val()).exists() && (!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child($id).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child($id).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($id).exists())))   : (root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).exists()      && root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('ok').val() == true      && root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('okk').val() == root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('bk').val()      && (root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('cut').val() != true)      && newData.child('tk').val() == newData.child('to').val()      && ((root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('ak').val() == newData.child('k').val()           && root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('bk').val() == newData.child('tk').val())       || (root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('bk').val() == newData.child('k').val()           && root.child('rooms').child($room).child('짝').child(newData.child('pk').val()).child('ak').val() == newData.child('tk').val()))      && (!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child($id).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child($id).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($id).exists()))))) || (data.exists() && !newData.exists() && data.child('ts').val() < now - 604800000) || (data.exists() && newData.exists() && newData.child('state').val() != data.child('state').val()   && newData.child('from').val() == data.child('from').val() && newData.child('to').val() == data.child('to').val()   && newData.child('text').val() == data.child('text').val()   && (!data.child('tk').isString() || !root.child('도장').child($room).child(data.child('tk').val()).exists()       || (newData.child('k').val() == data.child('tk').val() && newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists()))))",
+            ".validate": "newData.hasChildren(['from','to','text','ts']) && newData.child('from').isString() && newData.child('from').val().length <= 20 && newData.child('to').isString() && newData.child('to').val().length <= 20 && newData.child('text').isString() && newData.child('text').val().length <= 2000 && newData.child('ts').isNumber()",
+            "delivered": {
+              "$name": {
+                ".write": "!root.child('도장').child($room).child($name).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == $name && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())",
+                ".validate": "newData.val() == true || (newData.hasChildren(['pt']) && newData.child('pt').isString())"
+              }
+            }
+          }
+        },
+        "짝": {
+          "$key": {
+            ".write": "( !data.exists() && newData.child('k').isString() && newData.child('ak').isString() && newData.child('bk').isString() && newData.child('a').isString() && newData.child('b').isString() && newData.child('a').val() != newData.child('b').val() && newData.child('a').val() == newData.child('ak').val() && newData.child('b').val() == newData.child('bk').val() && newData.child('k').val() == newData.child('ak').val() && newData.child('ts').isNumber() && !newData.child('ok').exists() && !newData.child('okk').exists() && (!root.child('도장').child($room).child(newData.child('ak').val()).exists() || (root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('ak').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists()))) || (data.exists() && newData.exists() && newData.child('ok').val() == true && !data.child('ok').exists()   && newData.child('okk').val() == newData.child('k').val()   && newData.child('a').val() == data.child('a').val() && newData.child('b').val() == data.child('b').val()   && newData.child('ak').val() == data.child('ak').val() && newData.child('bk').val() == data.child('bk').val()   && newData.child('k').val() == data.child('bk').val()   && (!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists()))) || (data.exists() && newData.exists() && newData.child('cut').val() == true && !newData.child('ok').exists() && !newData.child('okk').exists()   && (newData.child('k').val() == data.child('ak').val() || newData.child('k').val() == data.child('bk').val())   && (!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists()))) || (data.exists() && data.child('cut').val() == true && newData.child('k').val() == newData.child('ak').val()   && newData.child('ak').val() == data.child('ak').val() && newData.child('bk').val() == data.child('bk').val()   && newData.child('a').val() == newData.child('ak').val() && newData.child('b').val() == newData.child('bk').val()   && newData.child('ts').isNumber() && newData.child('ts').val() > data.child('ts').val()   && !newData.child('ok').exists() && !newData.child('okk').exists()   && (!root.child('도장').child($room).child(newData.child('ak').val()).exists() || (root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('ak').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+            ".validate": "newData.hasChildren(['a','b']) && newData.child('a').val() != newData.child('b').val()"
+          }
+        },
+        "수다": {
+          "$id": {
+            ".write": "!data.exists() && newData.child('주제').isString() && newData.child('주제').val().length <= 60 && newData.child('사람').hasChildren() && newData.child('최대').isNumber() && newData.child('최대').val() >= 2 && newData.child('최대').val() <= 30 && newData.child('byk').isString() && ((!root.child('도장').child($room).child(newData.child('byk').val()).exists() || (root.child('증명').child($room).child($id).child('n').val() == newData.child('byk').val() && root.child('증명').child($room).child($id).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($id).exists())))",
+            ".validate": "newData.hasChildren(['주제','사람','최대','byk','차례']) && newData.child('차례').hasChildren(['i','by'])",
+            "차례": {
+              ".write": "data.exists() && newData.child('i').val() == data.child('i').val() + 1 && newData.child('k').val() == data.child('by').val() && ((!root.child('도장').child($room).child(data.child('by').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == data.child('by').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.hasChildren(['i','by']) && newData.child('i').isNumber()"
+            },
+            "줄": {
+              "$lid": {
+                ".write": "!data.exists() && newData.child('from').isString() && newData.child('text').isString() && newData.child('text').val().length <= 200 && root.child('rooms').child($room).child('수다').child($id).child('상태').child('s').val() == '도는중' && newData.child('k').val() == root.child('rooms').child($room).child('수다').child($id).child('차례').child('by').val() && ((!root.child('도장').child($room).child(newData.child('k').val()).exists() || (root.child('증명').child($room).child($lid).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child($lid).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($lid).exists())))",
+                ".validate": "newData.hasChildren(['from','text','ts']) && newData.child('ts').isNumber()"
+              }
+            },
+            "상태": {
+              ".write": "data.exists() && newData.child('s').val() == '멈춤' && newData.child('k').val() == root.child('rooms').child($room).child('수다').child($id).child('byk').val() && ((!root.child('도장').child($room).child(newData.child('k').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.hasChildren(['s'])"
+            }
+          }
+        },
+        "토론": {
+          "$id": {
+            ".write": "!data.exists() && newData.child('주제').isString() && newData.child('주제').val().length <= 60 && newData.child('사람').hasChildren() && newData.child('상한').isNumber() && newData.child('상한').val() >= 2 && newData.child('상한').val() <= 8 && newData.child('byk').isString() && newData.child('사회자').isString() && newData.child('결론').isString() && newData.child('반대').isString() && ((!root.child('도장').child($room).child(newData.child('byk').val()).exists() || (root.child('증명').child($room).child($id).child('n').val() == newData.child('byk').val() && root.child('증명').child($room).child($id).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($id).exists())))",
+            ".validate": "newData.hasChildren(['주제','사람','상한','사회자','결론','반대','byk','상태','바퀴']) && newData.child('상태').hasChildren(['s'])",
+            "바퀴": {
+              ".write": "data.exists() && newData.child('v').isNumber() && newData.child('v').val() == data.child('v').val() + 1 && newData.child('v').val() <= root.child('rooms').child($room).child('토론').child($id).child('상한').val() && newData.child('w').val() == root.child('rooms').child($room).child('토론').child($id).child('사회자').val() && ((!root.child('도장').child($room).child(newData.child('w').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('w').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.child('v').isNumber() && newData.child('w').isString()"
+            },
+            "상태": {
+              ".write": "newData.child('k').isString() && (newData.child('k').val() == root.child('rooms').child($room).child('토론').child($id).child('byk').val() || newData.child('k').val() == root.child('rooms').child($room).child('토론').child($id).child('사회자').val()) && ((!root.child('도장').child($room).child(newData.child('k').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('k').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.hasChildren(['s','k'])"
+            },
+            "줄": {
+              "$lid": {
+                ".write": "!data.exists() && newData.child('wk').isString() && newData.child('ts').isNumber() && newData.child('text').isString() && newData.child('text').val().length <= 200 && root.child('rooms').child($room).child('토론').child($id).child('상태').child('s').val() != '멈춤' && root.child('rooms').child($room).child('토론').child($id).child('상태').child('s').val() != '확정' && root.child('rooms').child($room).child('토론').child($id).child('바퀴').child('v').val() < root.child('rooms').child($room).child('토론').child($id).child('상한').val() && ((!root.child('도장').child($room).child(newData.child('wk').val()).exists() || (root.child('증명').child($room).child($lid).child('n').val() == newData.child('wk').val() && root.child('증명').child($room).child($lid).child('ts').val() > now - 600000 && !root.child('쓰임').child($room).child($lid).exists())))",
+                ".validate": "newData.hasChildren(['from','k','text','ts','wk']) && newData.child('from').isString() && newData.child('from').val().length <= 60 && newData.child('k').isString() && newData.child('from').val() == newData.child('k').val() && (newData.child('k').val() == newData.child('wk').val() || newData.child('wk').val() == root.child('rooms').child($room).child('토론').child($id).child('사회자').val())"
+              }
+            },
+            "합의안": {
+              ".write": "newData.child('w').isString() && (newData.child('w').val() == root.child('rooms').child($room).child('토론').child($id).child('사회자').val() || (root.child('rooms').child($room).child('토론').child($id).child('결론').val() == '주인'     && newData.child('w').val() == root.child('rooms').child($room).child('토론').child($id).child('byk').val())) && ((!root.child('도장').child($room).child(newData.child('w').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('w').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.child('text').isString() && newData.child('text').val().length <= 300"
+            },
+            "확인": {
+              "$key": {
+                ".write": "newData.child('r').isString() && ((!root.child('도장').child($room).child($key).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == $key && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+                ".validate": "newData.hasChildren(['r','ts']) && (newData.child('r').val() == '예' || newData.child('r').val() == '아니오')"
+              }
+            },
+            "확정": {
+              ".write": "newData.child('w').isString() && ((!root.child('도장').child($room).child(newData.child('w').val()).exists() || (newData.child('pt').isString() && root.child('증명').child($room).child(newData.child('pt').val()).child('n').val() == newData.child('w').val() && root.child('증명').child($room).child(newData.child('pt').val()).child('ts').val() > now - 120000 && !root.child('쓰임').child($room).child(newData.child('pt').val()).exists())))",
+              ".validate": "newData.child('ts').isNumber()"
+            }
+          }
+        },
+        "기록": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['ts']) && newData.child('ts').isNumber() && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 20)) && (!newData.child('state').exists() || (newData.child('state').isString() && newData.child('state').val().length <= 8)) && (!newData.child('task').exists() || (newData.child('task').isString() && newData.child('task').val().length <= 40)))"
+          }
+        },
+        "꾸밈": {
+          ".write": "$room.length >= 20",
+          ".validate": "newData.val() == null || ((!newData.child('by').exists() || (newData.child('by').isString() && newData.child('by').val().length <= 20)) && (!newData.child('ts').exists() || newData.child('ts').isNumber()))",
+          "순서": {
+            "$id": {
+              ".validate": "newData.val() == null || (newData.isNumber() && ($id == 'notice' || $id == 'cards' || $id == 'regulars' || $id == 'cal' || $id == 'work' || $id == 'debate' || $id == 'todo' || $id == 'poll' || $id == 'sticker' || $id == 'today' || $id == 'duty'))"
+            }
+          },
+          "숨김": {
+            "$id": {
+              ".validate": "newData.val() == null || (newData.val() == true && ($id == 'notice' || $id == 'cards' || $id == 'regulars' || $id == 'cal' || $id == 'work' || $id == 'debate' || $id == 'todo' || $id == 'poll' || $id == 'sticker' || $id == 'today' || $id == 'duty'))"
+            }
+          },
+          "이름": {
+            "$id": {
+              ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 20 && ($id == 'notice' || $id == 'cards' || $id == 'regulars' || $id == 'cal' || $id == 'work' || $id == 'debate' || $id == 'todo' || $id == 'poll' || $id == 'sticker' || $id == 'today' || $id == 'duty'))"
+            }
+          },
+          "얼굴": {
+            "$name": {
+              ".validate": "newData.val() == null || ($name.length <= 20 && newData.isNumber() && newData.val() >= 0 && newData.val() <= 31)"
+            }
+          },
+          "대시보드": {
+            ".validate": "newData.val() == null || (newData.hasChildren(['ts']) && newData.child('ts').isNumber() && (newData.hasChildren(['html']) || newData.hasChildren(['견본'])) && (!newData.child('html').exists() || (newData.child('html').isString() && newData.child('html').val().length <= 65536)) && (!newData.child('견본').exists() || ((newData.child('견본').isString() && newData.child('견본').val().length <= 40) || newData.child('견본').isNumber())) && (!newData.child('제목').exists() || (newData.child('제목').isString() && newData.child('제목').val().length <= 40)))",
+            "html": {
+              ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 65536)"
+            },
+            "견본": {
+              ".validate": "newData.val() == null || ((newData.isString() && newData.val().length <= 40) || newData.isNumber())"
+            },
+            "제목": {
+              ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 40)"
+            },
+            "ts": {
+              ".validate": "newData.val() == null || newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "by": {
+            ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 20)"
+          },
+          "ts": {
+            ".validate": "newData.val() == null || newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "칠판": {
+          ".write": "$room.length >= 20 && newData.child('by').isString() && newData.child('by').val().length > 0 && !root.child('도장').child($room).child(newData.child('by').val()).exists()",
+          "$id": {
+            ".write": "$room.length >= 20 && newData.child('by').isString() && newData.child('by').val().length > 0 && !root.child('도장').child($room).child(newData.child('by').val()).exists()",
+            ".validate": "newData.val() == null || (newData.hasChildren(['kind','ts']) && newData.child('ts').isNumber() && (!newData.child('s').exists() || (newData.child('s').isString() && newData.child('s').val().length <= 120)) && (!newData.child('text').exists() || (newData.child('text').isString() && newData.child('text').val().length <= 60)) && (!newData.child('n').exists() || (newData.child('n').isString() && newData.child('n').val().length <= 20)) && (!newData.child('by').exists() || (newData.child('by').isString() && newData.child('by').val().length <= 20)))"
+          }
+        },
+        "공지": {
+          ".write": "$room.length >= 20",
+          ".validate": "newData.val() == null || (newData.hasChildren(['text']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && newData.child('by').isString() && newData.child('by').val().length <= 20 && newData.child('ts').isNumber())",
+          "text": {
+            ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 200)"
+          },
+          "by": {
+            ".validate": "newData.val() == null || (newData.isString() && newData.val().length <= 20)"
+          },
+          "ts": {
+            ".validate": "newData.val() == null || newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "목록": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['text']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && (!newData.child('who').exists() || (newData.child('who').isString() && newData.child('who').val().length <= 20)) && (!newData.child('by').exists() || (newData.child('by').isString() && newData.child('by').val().length <= 20)))"
+          }
+        },
+        "투표": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['q']) && newData.child('q').isString() && newData.child('q').val().length <= 60)"
+          }
+        },
+        "스티커": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['from','to']) && newData.child('from').isString() && newData.child('from').val().length <= 20 && newData.child('to').isString() && newData.child('to').val().length <= 20)"
+          }
+        },
+        "일정": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['date','title']) && newData.child('date').isString() && newData.child('date').val().length <= 10 && newData.child('title').isString() && newData.child('title').val().length <= 60 && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 200)) && (!newData.child('who').exists() || (newData.child('who').isString() && newData.child('who').val().length <= 20)))"
+          }
+        },
+        "당번": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['name','start','end']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('start').isNumber() && newData.child('end').isNumber())"
+          }
+        },
+        "초대": {
+          ".write": "$room.length >= 20",
+          "$id": {
+            ".write": "$room.length >= 20",
+            ".validate": "newData.val() == null || (newData.hasChildren(['from']) && newData.child('from').isString() && newData.child('from').val().length <= 20)"
+          }
+        }
+      }
+    },
+    "방주인": {
+      ".read": false,
+      "$room": {
+        "$secret": {
+          ".write": "$secret.length >= 24 && !root.child('rooms').child($room).exists() && !root.child('방주인').child($room).exists()",
+          ".validate": "newData.val() == true"
+        }
+      }
+    },
+    "도장": {
+      ".read": false,
+      "$room": {
+        "$name": {
+          "$secret": {
+            ".write": "$secret.length >= 24 && !root.child('도장').child($room).child($name).exists() && newData.child('t').val() == true && newData.child('op').isString() && ((!root.child('rooms').child($room).child('피클').child($name).exists() && newData.child('op').val() == '')     || (root.child('rooms').child($room).child('피클').child($name).exists()         && newData.child('op').val().length >= 24         && root.child('방주인').child($room).child(newData.child('op').val()).exists()))",
+            ".validate": "newData.hasChildren(['t','op']) && newData.child('t').val() == true"
+          }
+        }
+      }
+    },
+    "증명": {
+      ".read": false,
+      "$room": {
+        "$id": {
+          ".write": "!data.exists() && newData.child('n').isString() && newData.child('s').isString() && newData.child('ts').isNumber() && newData.child('ts').val() <= now + 60000 && root.child('도장').child($room).child(newData.child('n').val()).child(newData.child('s').val()).exists()",
+          ".validate": "newData.hasChildren(['n','s','ts'])"
+        }
+      }
+    },
+    "쓰임": {
+      ".read": false,
+      "$room": {
+        "$id": {
+          ".write": "!data.exists()",
+          ".validate": "newData.val() == true"
+        }
+      }
+    },
+    "옛말": {
+      "$room": {
+        ".read": "$room.length >= 20",
+        ".write": "$room.length >= 20"
+      }
+    },
+    "한도": {
+      "$room": {
+        ".read": "$room.length >= 20",
+        "$day": {
+          ".write": "newData.child('n').isNumber() && newData.child('n').val() <= 300 && (!data.exists() ? true : newData.child('n').val() == data.child('n').val() + 1)",
+          ".validate": "newData.hasChildren(['n'])"
+        }
+      }
+    },
+    "guestbook_rooms": {
+      "$room": {
+        ".read": true,
+        "config": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['title','subtitle','ts']) && newData.child('title').isString() && newData.child('title').val().length <= 80 && newData.child('subtitle').isString() && newData.child('subtitle').val().length <= 80 && newData.child('ts').isNumber()"
+        },
+        "guests": {
+          ".read": true,
+          ".write": true,
+          "$id": {
+            ".write": true,
+            ".validate": "!newData.exists() || (newData.hasChildren(['name','ts']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && newData.child('ts').isNumber() && (!newData.child('msg').exists() || (newData.child('msg').isString() && newData.child('msg').val().length <= 200)) && (!newData.child('head').exists() || (newData.child('head').isString() && newData.child('head').val().length <= 120000)) && (!newData.child('av').exists() || (newData.child('av').isString() && newData.child('av').val().length <= 20)) && (!newData.child('outfit').exists() || (newData.child('outfit').isString() && newData.child('outfit').val().length <= 20)))"
+          }
+        }
+      }
+    },
+    "yeogwang_library": {
+      ".read": true,
+      "$room": {
+        ".read": "true",
+        "config": {
+          "seeded": {
+            ".write": "true",
+            ".validate": "newData.val() == true"
+          }
+        },
+        "books": {
+          ".write": "true",
+          "$id": {
+            ".write": "true",
+            ".validate": "!newData.exists() || (newData.hasChildren(['title','ts']) && newData.child('title').isString() && newData.child('title').val().length <= 60 && newData.child('ts').isNumber() && (!newData.child('author').exists() || (newData.child('author').isString() && newData.child('author').val().length <= 40)) && (!newData.child('code').exists() || (newData.child('code').isString() && newData.child('code').val().length <= 30)) && (!newData.child('emoji').exists() || (newData.child('emoji').isString() && newData.child('emoji').val().length <= 8)) && (!newData.child('color').exists() || newData.child('color').isNumber()))"
+          }
+        },
+        "kids": {
+          ".write": "true",
+          "$id": {
+            ".write": "true",
+            ".validate": "!newData.exists() || (newData.hasChildren(['name','cls','ts']) && newData.child('name').isString() && newData.child('name').val().length <= 10 && newData.child('cls').isString() && newData.child('cls').val().length <= 10 && newData.child('ts').isNumber())"
+          }
+        },
+        "loans": {
+          ".write": "true",
+          "$id": {
+            ".write": "true",
+            ".validate": "!newData.exists() || (newData.hasChildren(['kid','cls','bookId','title','out']) && newData.child('kid').isString() && newData.child('kid').val().length <= 10 && newData.child('cls').isString() && newData.child('cls').val().length <= 10 && newData.child('bookId').isString() && newData.child('bookId').val().length <= 60 && newData.child('title').isString() && newData.child('title').val().length <= 60 && newData.child('out').isNumber() && (!newData.child('back').exists() || newData.child('back').isNumber()))"
+          }
+        },
+        "notes": {
+          ".write": "true",
+          "$id": {
+            ".write": "true",
+            ".validate": "!newData.exists() || (newData.hasChildren(['kid','cls','title','text','ts']) && newData.child('kid').isString() && newData.child('kid').val().length <= 10 && newData.child('cls').isString() && newData.child('cls').val().length <= 10 && newData.child('title').isString() && newData.child('title').val().length <= 60 && newData.child('text').isString() && newData.child('text').val().length <= 200 && newData.child('ts').isNumber() && (!newData.child('star').exists() || (newData.child('star').isNumber() && newData.child('star').val() >= 0 && newData.child('star').val() <= 5)))"
+          }
+        }
+      }
+    }
+  }
+}

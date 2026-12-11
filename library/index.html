@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>여광 스마트 도서관 · 국공립 여성의광장어린이집</title>
+<meta name="theme-color" content="#F7E8CD">
+<meta name="description" content="우리 원 그림책 대출과 우리 아이의 책장. 국공립 여성의광장어린이집 여광 스마트 도서관.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여광 도서관">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ══════════════════════ 태블릿: 대출·반납 ══════════════════════ -->
+<div id="screenTablet" class="screen">
+  <header class="tb-head">
+    <div class="brand">
+      <img src="assets/mark.svg" alt="" class="brand-mark">
+      <div class="brand-text">
+        <b>여광 스마트 도서관</b>
+        <span>국공립 여성의광장어린이집 · 그림책 대출</span>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="conn" id="connBadge"><i></i><em>연결 중</em></span>
+      <span class="today" id="todayLabel"></span>
+      <a class="tbtn" href="?mode=parent">📱 학부모 화면</a>
+      <button class="tbtn" id="btnHelp">❓ 사용법</button>
+      <button class="tbtn" id="btnAdminOpen">🔑 관리</button>
+      <button class="tbtn icon" id="btnFull" title="전체 화면">⛶</button>
+    </div>
+  </header>
+
+  <div class="tb-body">
+    <!-- 1. 아이 -->
+    <section class="panel who">
+      <h2 class="step-title"><em>1</em>누구의 책인가요?</h2>
+      <div class="class-row" id="classRow"></div>
+      <div class="kid-scroll">
+        <div class="kid-grid" id="kidGrid"></div>
+      </div>
+      <button class="add-link" id="btnAddKidOpen">＋ 처음 온 친구 등록</button>
+      <form class="kid-add" id="kidAddForm" hidden>
+        <input id="kidNameInput" type="text" maxlength="10" placeholder="친구 이름 (예: 서준)" autocomplete="off">
+        <div class="row">
+          <button type="submit" class="mini primary">등록</button>
+          <button type="button" class="mini" id="btnAddKidCancel">취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. 책 -->
+    <section class="panel books">
+      <div class="books-head">
+        <h2 class="step-title"><em>2</em>어떤 책을 빌릴까요?</h2>
+        <div class="search-box">
+          <span class="sicon">🔍</span>
+          <input id="bookSearch" type="search" placeholder="제목·도서코드로 찾기 (바코드 스캔도 돼요)" autocomplete="off">
+          <span class="book-count" id="bookCount"></span>
+        </div>
+      </div>
+      <div class="shelf" id="bookShelf"></div>
+      <button class="add-link wide" id="btnAddBookOpen">＋ 목록에 없는 책 직접 입력</button>
+    </section>
+
+    <!-- 3. 대출/반납 -->
+    <aside class="panel action">
+      <h2 class="step-title"><em>3</em>대출 · 반납</h2>
+      <div class="picks">
+        <div class="pick" id="pickKid"><span class="ph">친구를 골라 주세요</span></div>
+        <div class="pick" id="pickBook"><span class="ph">책을 골라 주세요</span></div>
+      </div>
+      <button class="bigbtn" id="btnLoan" disabled>대출하기</button>
+      <p class="action-note" id="actionNote">친구와 책을 고르면 버튼이 열려요.</p>
+      <div class="current" id="kidCurrent" hidden></div>
+      <div class="recent" id="recentBox"></div>
+    </aside>
+  </div>
+
+  <footer class="tb-foot">
+    <span>국공립 여성의광장어린이집 · 여광 스마트 도서관</span>
+    <span id="footStat"></span>
+  </footer>
+</div>
+
+<!-- ══════════════════════ 폰: 우리 아이의 책장 ══════════════════════ -->
+<div id="screenParent" class="screen" hidden>
+  <header class="pm-head">
+    <div class="pm-brand">
+      <img src="assets/mark.svg" alt="">
+      <div><b>여광 스마트 도서관</b><span>우리 아이의 책장</span></div>
+    </div>
+    <button class="tbtn small" id="btnPmSwitch" hidden>아이 바꾸기</button>
+  </header>
+
+  <!-- 아이 고르기 -->
+  <section class="pm-pick" id="pmPick">
+    <div class="pick-hero">
+      <img src="assets/girl.webp" alt="" class="pick-mark">
+      <h1>우리 아이의<br>책장을 열어요</h1>
+      <p>반과 이름을 고르면, 지금까지 함께 읽은<br>그림책이 한 권씩 꽂혀 있어요.</p>
+    </div>
+    <div class="pick-card">
+      <p class="pick-label">반</p>
+      <div class="class-row pm" id="pmClassRow"></div>
+      <p class="pick-label">이름</p>
+      <div class="kid-grid pm" id="pmKidGrid"><p class="muted">반을 먼저 골라 주세요</p></div>
+    </div>
+    <p class="pm-note">한 번 고르면 다음부터는 바로 열려요.</p>
+  </section>
+
+  <!-- 책장 -->
+  <main class="pm-main" id="pmMain" hidden>
+    <section class="pm-hero">
+      <div class="pm-hero-text">
+        <span class="pm-cls" id="pmCls"></span>
+        <h1><span id="pmKidName"></span>의 책장</h1>
+        <p id="pmHeroSub"></p>
+      </div>
+      <div class="pm-hero-art"><img src="assets/yeogwang.webp" alt="여광이"></div>
+    </section>
+
+    <section class="stats" id="pmStats">
+      <div class="stat"><span class="s-ico">📚</span><b id="stRead">0</b><em>권 읽었어요</em></div>
+      <div class="stat"><span class="s-ico">🗓️</span><b id="stMonth">0</b><em>이번 달</em></div>
+      <div class="stat"><span class="s-ico">✏️</span><b id="stNotes">0</b><em>독후감</em></div>
+    </section>
+
+    <section class="shelf-wrap">
+      <div class="shelf-head">
+        <h2>책장</h2>
+        <span id="shelfCount"></span>
+      </div>
+      <div id="pmShelf" class="pm-shelf"></div>
+      <p class="shelf-hint">책등을 누르면 제목과 날짜를 볼 수 있어요.</p>
+    </section>
+
+    <section class="note-card">
+      <div class="note-head">
+        <h2>한 줄 감상 남기기</h2>
+        <p>아이와 이야기 나눈 뒤, 짧게 적어 주세요.</p>
+      </div>
+      <label class="note-label" for="noteBook">어떤 책인가요?</label>
+      <select id="noteBook" class="note-select"></select>
+      <div class="star-row" id="starRow" role="radiogroup" aria-label="별점">
+        <button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button>
+      </div>
+      <label class="note-label" for="noteText">한 줄 감상</label>
+      <textarea id="noteText" maxlength="200" rows="3" placeholder="예) 애벌레가 나비가 되는 게 신기했대요."></textarea>
+      <div class="note-foot">
+        <span id="noteCount">0 / 200</span>
+        <button class="savebtn" id="btnSaveNote">감상 저장</button>
+      </div>
+    </section>
+
+    <section class="our-notes" id="ourNotes"></section>
+
+    <footer class="pm-foot">
+      <p>국공립 여성의광장어린이집 · 여광 스마트 도서관</p>
+      <a href="?mode=tablet">선생님 화면으로</a>
+    </footer>
+  </main>
+</div>
+
+<!-- ══════════════════════ 관리 ══════════════════════ -->
+<div id="screenAdmin" class="screen" hidden>
+  <header class="ad-head">
+    <div class="brand">
+      <img src="assets/mark.svg" alt="" class="brand-mark">
+      <div class="brand-text">
+        <b>여광 스마트 도서관 · 관리</b>
+        <span>도서 · 원아 · 대출 현황 · QR</span>
+      </div>
+    </div>
+    <div class="head-tools">
+      <span class="conn" id="connBadge2"><i></i><em>연결 중</em></span>
+      <button class="tbtn" id="btnAdminClose">← 도서관으로</button>
+    </div>
+  </header>
+
+  <nav class="ad-tabs" id="adTabs">
+    <button class="ad-tab on" data-tab="status">📊 대출 현황</button>
+    <button class="ad-tab" data-tab="books">📚 도서 관리</button>
+    <button class="ad-tab" data-tab="kids">🧒 원아 관리</button>
+    <button class="ad-tab" data-tab="qr">📱 QR 안내</button>
+  </nav>
+
+  <div class="ad-body">
+    <section class="ad-pane on" data-pane="status" id="paneStatus"></section>
+
+    <section class="ad-pane" data-pane="books">
+      <form class="ad-form" id="adBookForm">
+        <h3>도서 추가</h3>
+        <div class="frow">
+          <input id="adBookTitle" placeholder="책 제목" maxlength="60" required>
+          <input id="adBookAuthor" placeholder="지은이 (선택)" maxlength="40">
+        </div>
+        <div class="frow">
+          <input id="adBookCode" placeholder="도서코드·바코드 (선택)" maxlength="30">
+          <input id="adBookEmoji" placeholder="표지 이모지 (선택)" maxlength="4">
+          <button class="mini primary" type="submit">추가</button>
+        </div>
+      </form>
+      <div class="ad-list" id="adBookList"></div>
+    </section>
+
+    <section class="ad-pane" data-pane="kids">
+      <form class="ad-form" id="adKidForm">
+        <h3>원아 추가</h3>
+        <div class="frow">
+          <select id="adKidCls"></select>
+          <input id="adKidName" placeholder="이름" maxlength="10" required>
+          <button class="mini primary" type="submit">추가</button>
+        </div>
+        <p class="form-hint">반별로 이름을 넣어 두면 태블릿에서 바로 고를 수 있어요.</p>
+      </form>
+      <div class="ad-list" id="adKidList"></div>
+    </section>
+
+    <section class="ad-pane" data-pane="qr">
+      <div class="qr-wrap">
+        <div class="qr-preview" id="qrPreview"></div>
+        <div class="qr-text">
+          <h3>학부모님께 이 QR을 보내세요</h3>
+          <p>휴대폰 카메라로 QR을 찍으면 <b>우리 아이의 책장</b>이 열립니다.<br>가정통신문·키즈노트·인쇄물 어디에나 붙일 수 있어요.</p>
+          <p class="qr-url" id="qrUrl"></p>
+          <div class="qr-btns">
+            <button class="mini primary" id="btnQrCard">🖼️ 안내 카드 저장</button>
+            <button class="mini" id="btnQrCopy">링크 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ══════════════════════ 대출 완료 오버레이 ══════════════════════ -->
+<div id="overlay" class="overlay" hidden>
+  <div class="ov-card" id="ovCard">
+    <div class="ov-emoji" id="ovEmoji">📚</div>
+    <div class="ov-img"><img src="assets/yeogwang.webp" alt=""></div>
+    <h2 id="ovTitle">대출 완료!</h2>
+    <p class="ov-sub" id="ovSub">오늘도 책 한 권 📚</p>
+    <p class="ov-book" id="ovBook"></p>
+    <div class="ov-btns">
+      <button class="ov-main" id="ovNext">다음 친구</button>
+      <button class="ov-ghost" id="ovClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ 모달들 ══════════════════════ -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" id="modalCard">
+    <button class="modal-x" id="modalX" aria-label="닫기">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<input id="scanCapture" type="text" inputmode="numeric" autocomplete="off" aria-hidden="true" tabindex="-1" class="sr-only">
+
+<script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-database-compat.js"></script>
+<script src="js/vendor/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/books.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/tablet.js"></script>
+<script src="js/parent.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
