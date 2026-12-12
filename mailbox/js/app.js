@@ -738,7 +738,11 @@
   function applyDeepLink() {
     var p = new URLSearchParams(location.search);
     var to = p.get('to');
-    if (to && RECV[to]) state.to = to;
+    if (to && RECV[to]) {
+      state.to = to;
+      renderReceivers();
+      updatePreview();
+    }
     if (p.get('write')) {
       setTimeout(function () { $('#write').scrollIntoView({ behavior: 'smooth' }); }, 400);
     }
