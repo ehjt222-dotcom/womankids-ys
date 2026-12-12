@@ -208,7 +208,7 @@ svg .fill{fill:currentColor;stroke:none}
   width:16px;height:16px;border-radius:50%;background:#FFE7A6;box-shadow:0 0 0 3px rgba(255,255,255,.25)
 }
 .pb-mark{
-  position:absolute;bottom:36px;right:-26px;width:74px;height:74px;border-radius:50%;
+  position:absolute;bottom:44px;right:-26px;width:74px;height:74px;border-radius:50%;
   background:rgba(255,251,242,.92);border:1.5px dashed var(--terra-l);
   display:grid;place-items:center;text-align:center;font-size:.5rem;color:var(--terra-d);
   line-height:1.25;transform:rotate(-8deg);font-family:'Jua',sans-serif
@@ -234,7 +234,7 @@ svg .fill{fill:currentColor;stroke:none}
   .hero-in{grid-template-columns:1fr;padding:2.4rem 1.15rem 1rem;gap:.4rem}
   .hero-art{height:300px;order:2;margin-top:.5rem}
   .art-char{width:118px;left:-1%;bottom:0}
-  .art-char2{width:70px;right:1%;bottom:2px}
+  .art-char2{width:68px;right:0;bottom:0}
   .postbox{width:150px;height:196px;right:26%;bottom:12px}
   .art-grass{height:10px}
   .pb-roof{height:38px;border-radius:19px 19px 5px 5px}
@@ -242,7 +242,7 @@ svg .fill{fill:currentColor;stroke:none}
   .pb-slot{top:13px;left:22px;right:22px;height:15px}
   .pb-plate{top:34px;font-size:.6rem}
   .pb-door{bottom:12px;left:19px;right:19px;height:60px}
-  .pb-mark{width:52px;height:52px;font-size:.38rem;right:-14px;bottom:24px}
+  .pb-mark{width:44px;height:44px;font-size:.32rem;right:-8px;bottom:34px}
   .pb-mark b{font-size:.62rem}
   .art-sun{width:120px;height:120px}
   .art-card{width:100px;font-size:.5rem;padding:.5rem .6rem}
