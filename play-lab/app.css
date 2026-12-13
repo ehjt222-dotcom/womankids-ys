@@ -467,7 +467,7 @@ input[type=range]::-moz-range-thumb{
 @keyframes pulse{0%{opacity:.7;transform:scale(.8)}70%{opacity:0;transform:scale(1.6)}100%{opacity:0;transform:scale(1.6)}}
 .ripple{animation:ripOut .55s ease-out forwards}
 @keyframes ripOut{from{opacity:.9;transform:scale(.3)}to{opacity:0;transform:scale(3.4)}}
-.hint-pulse{animation:hintPulse 1.5s ease-in-out 2}
+.hint-pulse{animation:hintPulse 1.5s ease-in-out 3 forwards}
 @keyframes hintPulse{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.75;transform:scale(1.15)}}
 
 /* 토스트 */

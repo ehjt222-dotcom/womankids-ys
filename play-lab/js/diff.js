@@ -173,7 +173,7 @@
       g.innerHTML = '<circle cx="' + d.cx + '" cy="' + d.cy + '" r="38" fill="#FFD98E" ' +
         'stroke="#EFA24A" stroke-width="4" stroke-dasharray="6 8" class="hint-pulse"/>';
       svg.appendChild(g);
-      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 3400);
+      setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, 4900);
     });
   }
 
