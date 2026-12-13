@@ -259,7 +259,7 @@
 
     // 사용목적
     y += th;
-    var ph = 132;
+    var ph = 168;
     ctx.strokeRect(M, y, W - 2 * M, ph);
     label(x0, y, colW[0], ph, '사용목적');
     ctx.fillStyle = '#1f2a22';
@@ -278,7 +278,7 @@
     ctx.fillStyle = '#2f4538';
     ctx.font = '600 21px ' + F;
     ctx.fillText('증빙 (영수증 사진)', M, ry);
-    var boxY = ry + 18, boxW = 520, boxH = 420;
+    var boxY = ry + 18, boxW = 560, boxH = 520;
     ctx.strokeStyle = '#c9c2b0';
     ctx.setLineDash([8, 6]);
     ctx.strokeRect(M, boxY, boxW, boxH);
@@ -297,7 +297,7 @@
     }
 
     // 서명부
-    var sy = boxY + 120;
+    var sy = boxY + 170;
     ctx.fillStyle = '#1f2a22';
     ctx.font = '24px ' + F;
     ctx.fillText('위와 같이 지출하고자 품의합니다.', M + boxW + 60, sy);

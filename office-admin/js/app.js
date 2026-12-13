@@ -739,7 +739,7 @@
 
     var html = '' +
       '<div class="datebar">' +
-        '<input type="date" id="safeDate" value="' + esc(UI.safeDate) + '">' +
+        '<input type="date" id="safeDate" aria-label="점검 날짜" value="' + esc(UI.safeDate) + '">' +
         (isToday ? '' : '<button class="btn btn-sm btn-soft" data-act="safe-today">오늘</button>') +
       '</div>' +
 
@@ -778,7 +778,7 @@
         '<ul class="duty-list">' + staff.map(function (s) {
           var cur = (duty[s.id] || {}).s || '출근';
           return '<li class="duty-row">' +
-            '<div class="duty-top"><div class="duty-name">' + esc(s.name) + (s.role ? '<small>' + esc(s.role) + '</small>' : '') + '</div>' +
+            '<div class="duty-top"><div class="duty-name">' + esc(s.name) + (s.role ? '<small>· ' + esc(s.role) + '</small>' : '') + '</div>' +
               '<span class="chip ' + (cur === '출근' ? 'sage' : 'terra') + '">' + esc(cur) + '</span></div>' +
             '<div class="duty-opts">' + CFG.dutyStates.map(function (ds) {
               var on = ds.id === cur;
@@ -848,8 +848,13 @@
     }
   }
 
-  function switchTab(tab) {
+  var TABS = ['home', 'training', 'circular', 'receipt', 'safety', 'contact'];
+  function switchTab(tab, keepHash) {
+    if (TABS.indexOf(tab) < 0) tab = 'home';
     UI.tab = tab;
+    if (!keepHash) {
+      try { history.replaceState(null, '', '#' + tab); } catch (e) {}
+    }
     document.querySelectorAll('.view').forEach(function (v) {
       v.classList.toggle('on', v.dataset.view === tab);
     });
@@ -865,6 +870,10 @@
   var ACTIONS = {
     'go': function (el) { switchTab(el.dataset.go); },
     'modal-close': function () { closeModal(); },
+    'intro-close': function () {
+      try { localStorage.setItem('oa-intro', '1'); } catch (e) {}
+      closeModal();
+    },
     'notice-edit': function () { UI.noticeEdit = true; renderHome(); },
     'notice-save': function () {
       var v = ($('noticeInput') || {}).value || '';
@@ -1153,11 +1162,29 @@
   }
 
   /* ── 시작 ───────────────────────────── */
+  var INTRO = '<h2>여광 모바일 교무실 🌿</h2>' +
+    '<p class="m-sub">폰에서 바로 쓰는 우리 원 교무실이에요.</p>' +
+    '<div class="notice-body">' +
+    '📋 <b>연수</b> — 선생님별 법정의무교육 9개를 눌러서 체크\n' +
+    '✍️ <b>회람</b> — 공문·지침을 올리고 손가락 서명으로 확인\n' +
+    '🧾 <b>품의</b> — 영수증 사진으로 지출품의서 A4 인쇄·PDF·PNG\n' +
+    '🛡️ <b>안전</b> — 일일 안전점검 7항목과 연차·당직 현황\n' +
+    '📞 <b>연락망</b> — 구청·센터·119 번호로 바로 전화' +
+    '</div>' +
+    '<div class="tip" style="margin-top:12px">오른쪽 위 <b>🔒 원장님</b>을 눌러 비밀번호를 넣으면 선생님 명단·회람 등록·연락처 수정을 할 수 있어요. (처음 비밀번호 <b>2026</b>)</div>' +
+    '<div class="modal-actions"><button class="btn btn-main" data-act="intro-close">시작할게요</button></div>';
+
   function init() {
     loadAdmin();
     renderLock();
-    switchTab('home');
+    var startTab = (location.hash || '').replace('#', '');
+    switchTab(TABS.indexOf(startTab) >= 0 ? startTab : 'home', true);
     render();
+    try {
+      if (!localStorage.getItem('oa-intro')) {
+        setTimeout(function () { openModal(INTRO); }, 700);
+      }
+    } catch (e) {}
 
     Store.onConnection(function (on) {
       if (on) {
