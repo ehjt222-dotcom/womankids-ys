@@ -6,20 +6,22 @@
 <title>여광 모바일 교무실 — 폰 화면 확인용</title>
 <style>
   html,body{margin:0;background:#e9e4d8;font-family:system-ui,sans-serif}
-  .row{display:flex;gap:18px;padding:18px;align-items:flex-start;flex-wrap:wrap}
-  .phone{background:#fff;border-radius:30px;box-shadow:0 10px 30px rgba(60,50,30,.18);overflow:hidden}
-  iframe{display:block;border:0;width:390px;height:760px;background:#FBF3E4}
-  h1{font-size:13px;margin:0;padding:6px 20px;color:#6b6557}
+  .row{display:flex;gap:16px;padding:14px;align-items:flex-start;flex-wrap:wrap}
+  .phone{background:#fff;border-radius:26px;box-shadow:0 10px 30px rgba(60,50,30,.18);overflow:hidden}
+  iframe{display:block;border:0;width:380px;height:720px;background:#FBF3E4}
+  h1{font-size:12px;margin:0;padding:6px 16px;color:#6b6557}
 </style>
 <script>try{localStorage.setItem('oa-intro','1')}catch(e){}</script>
 </head>
 <body>
-<h1>폰(390px) 화면 확인용 — 실제 배포본을 iframe으로 불러옵니다</h1>
-<div class="row">
-  <div class="phone"><iframe src="./#home"></iframe></div>
-  <div class="phone"><iframe src="./#training"></iframe></div>
-  <div class="phone"><iframe src="./#circular"></iframe></div>
-  <div class="phone"><iframe src="./#receipt"></iframe></div>
-</div>
+<h1>폰(380px) 화면 확인용 — 실제 배포본을 iframe으로 불러옵니다</h1>
+<div class="row" id="row"></div>
+<script>
+  var tabs = (new URLSearchParams(location.search).get('tabs') || 'home,training,circular,receipt').split(',');
+  var bust = new URLSearchParams(location.search).get('t') || '1';
+  document.getElementById('row').innerHTML = tabs.map(function (t) {
+    return '<div class="phone"><iframe src="./?t=' + encodeURIComponent(bust) + '#' + t + '"></iframe></div>';
+  }).join('');
+</script>
 </body>
 </html>
