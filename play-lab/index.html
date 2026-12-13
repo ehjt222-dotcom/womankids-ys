@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8EF">
+<meta name="description" content="국공립 여성의광장어린이집 교실 놀이판 — 물 탐구 놀이와 틀린그림찾기를 전자칠판·태블릿에서 바로 터치하며 놀아요.">
+<title>여광 교실 놀이판 · 국공립 여성의광장어린이집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌿</span>
+      <div class="brand-txt">
+        <h1>여광 교실 놀이판</h1>
+        <p>국공립 여성의광장어린이집 · 전자칠판 &amp; 태블릿</p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="놀이 고르기">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="water">
+        <span class="tab-ico" aria-hidden="true">💧</span><span>물 탐구 놀이</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="diff">
+        <span class="tab-ico" aria-hidden="true">🎨</span><span>틀린그림찾기</span>
+      </button>
+    </nav>
+
+    <div class="tools">
+      <button class="tool-btn" id="muteBtn" aria-pressed="false" title="소리 켜기/끄기">
+        <span class="on" aria-hidden="true">🔊</span><span class="off" aria-hidden="true">🔇</span>
+        <span class="sr">소리</span>
+      </button>
+      <button class="tool-btn" id="fullBtn" title="크게 보기">
+        <span aria-hidden="true">⛶</span><span class="sr">전체 화면</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- ══════════ 물 탐구 놀이 ══════════ -->
+    <section class="panel is-active" id="panel-water" role="tabpanel" aria-label="물 탐구 놀이">
+
+      <div class="subtabs" role="tablist" aria-label="물 탐구 고르기">
+        <button class="subtab is-active" role="tab" aria-selected="true" data-sub="temp">
+          🌡️ 물의 온도 실험
+        </button>
+        <button class="subtab" role="tab" aria-selected="false" data-sub="sink">
+          🛁 물에 뜰까? 가라앉을까?
+        </button>
+      </div>
+
+      <!-- ── 온도 실험 ── -->
+      <div class="sub is-active" id="sub-temp">
+        <div class="temp-grid">
+          <div class="temp-view">
+            <canvas id="waterCanvas" width="1000" height="600" aria-label="물의 상태 그림"></canvas>
+            <div class="temp-read">
+              <b id="tempNum">20</b><i>℃</i>
+            </div>
+            <div class="temp-tag" id="tempTag">💧 물</div>
+          </div>
+
+          <div class="temp-side">
+            <div class="state-btns" role="group" aria-label="온도 고르기">
+              <button class="state-btn" data-temp="0" aria-pressed="false">
+                <span class="st-ico">❄️</span>
+                <span class="st-name">얼음</span>
+                <span class="st-temp">0℃</span>
+              </button>
+              <button class="state-btn is-active" data-temp="20" aria-pressed="true">
+                <span class="st-ico">💧</span>
+                <span class="st-name">물</span>
+                <span class="st-temp">20℃</span>
+              </button>
+              <button class="state-btn" data-temp="100" aria-pressed="false">
+                <span class="st-ico">♨️</span>
+                <span class="st-name">수증기</span>
+                <span class="st-temp">100℃</span>
+              </button>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <span>온도를 움직여 보세요</span>
+                <span class="slider-hint">❄️ ← → ♨️</span>
+              </div>
+              <input type="range" id="tempSlider" min="0" max="100" value="20" step="1"
+                     aria-label="물의 온도">
+              <div class="slider-ticks"><span>0℃</span><span>50℃</span><span>100℃</span></div>
+            </div>
+
+            <div class="speech">
+              <div class="speech-face" aria-hidden="true">
+                <svg viewBox="0 0 90 90" role="img" aria-label="물방울이">
+                  <defs>
+                    <linearGradient id="dropG" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#BFE8F7"/><stop offset="1" stop-color="#79BFDD"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M45 6C45 6 77 40 77 58a32 32 0 0 1-64 0C13 40 45 6 45 6Z" fill="url(#dropG)"/>
+                  <ellipse cx="33" cy="48" rx="6" ry="7.5" fill="#3A5666"/>
+                  <ellipse cx="57" cy="48" rx="6" ry="7.5" fill="#3A5666"/>
+                  <circle cx="35" cy="45.5" r="2.2" fill="#fff"/>
+                  <circle cx="59" cy="45.5" r="2.2" fill="#fff"/>
+                  <path d="M36 63c4 5 14 5 18 0" stroke="#3A5666" stroke-width="4"
+                        stroke-linecap="round" fill="none"/>
+                  <ellipse cx="25" cy="38" rx="5" ry="3" fill="#fff" opacity=".55"/>
+                </svg>
+              </div>
+              <div class="speech-body">
+                <strong id="tempTitle">보통 온도의 물이에요</strong>
+                <p id="tempDesc">물은 흐르고, 따르고, 마실 수 있어요. 물방울들이 자유롭게 움직여요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot-note">
+          <span>💡 물은 아주 차가우면 <b>얼음</b>, 100℃가 되면 <b>수증기</b>로 변해요.</span>
+          <span class="foot-more">손가락으로 온도를 움직여 보세요.</span>
+        </div>
+      </div>
+
+      <!-- ── 뜰까? 가라앉을까? ── -->
+      <div class="sub" id="sub-sink">
+        <div class="sink-grid">
+
+          <div class="tray">
+            <h2 class="tray-title">물건을 골라 보세요</h2>
+            <div class="items" id="itemTray"></div>
+            <p class="tray-note">고른 물건이 물에 뜰지 가라앉을지 <b>먼저 맞혀</b> 보세요.</p>
+          </div>
+
+          <div class="tank-box">
+            <div class="tank" id="tank">
+              <div class="tank-sky" aria-hidden="true"></div>
+              <div class="tank-water" aria-hidden="true"></div>
+              <div class="tank-floor" aria-hidden="true"></div>
+              <div class="tank-item" id="tankItem" aria-hidden="true">🍃</div>
+              <div class="tank-splash" id="tankSplash" aria-hidden="true"></div>
+              <div class="tank-msg" id="tankMsg">물건을 골라 보세요</div>
+            </div>
+
+            <div class="guess-row">
+              <button class="guess-btn float" id="guessFloat" disabled>
+                <span aria-hidden="true">⭕</span> 뜰 것 같아
+              </button>
+              <button class="guess-btn sink" id="guessSink" disabled>
+                <span aria-hidden="true">❌</span> 가라앉을 것 같아
+              </button>
+            </div>
+          </div>
+
+          <div class="result-col">
+            <div class="star-box">
+              <div class="star-head">
+                <span>별 스티커</span>
+                <b id="starCount">0 / 6</b>
+              </div>
+              <div class="stars" id="stars"></div>
+            </div>
+            <div class="result-card" id="resultCard">
+              <div class="rc-ico" id="rcIco" aria-hidden="true">🧪</div>
+              <strong id="rcTitle">무엇이 뜨고, 무엇이 가라앉을까요?</strong>
+              <p id="rcText">물건을 눌러 물속에 넣어 보면 알 수 있어요.</p>
+            </div>
+            <button class="ghost-btn" id="sinkReset">↺ 처음부터 다시</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 틀린그림찾기 ══════════ -->
+    <section class="panel" id="panel-diff" role="tabpanel" aria-label="틀린그림찾기" hidden>
+
+      <div class="diff-bar">
+        <div class="stage-btns" role="tablist" aria-label="그림 고르기">
+          <button class="stage-btn is-active" data-stage="0" role="tab" aria-selected="true">
+            <span class="sb-no">1단계</span> 까치와 호랑이
+          </button>
+          <button class="stage-btn" data-stage="1" role="tab" aria-selected="false">
+            <span class="sb-no">2단계</span> 숲속 소풍
+          </button>
+        </div>
+
+        <div class="score-box" aria-live="polite">
+          <span class="score-lbl">찾은 곳</span>
+          <b id="diffFound">0</b><span class="score-tot">/ 5</span>
+          <div class="pips" id="diffPips" aria-hidden="true"></div>
+        </div>
+
+        <div class="diff-tools">
+          <button class="pill-btn" id="hintBtn">💡 힌트</button>
+          <button class="pill-btn" id="diffReset">↺ 다시</button>
+        </div>
+      </div>
+
+      <div class="diff-grid">
+        <figure class="art-card">
+          <figcaption><span class="ac-dot"></span>원래 그림</figcaption>
+          <div class="art" id="artA"></div>
+        </figure>
+        <figure class="art-card">
+          <figcaption><span class="ac-dot alt"></span>다른 그림</figcaption>
+          <div class="art" id="artB"></div>
+        </figure>
+      </div>
+
+      <p class="diff-tip" id="diffTip">
+        두 그림을 보며 <b>다른 곳 5군데</b>를 손가락으로 콕 찍어 보세요!
+      </p>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="win-layer" id="winLayer" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="win-card">
+    <div class="win-emoji" aria-hidden="true">🎉</div>
+    <strong>다 찾았어요!</strong>
+    <p id="winMsg">다른 곳 5군데를 모두 찾았어요.</p>
+    <div class="win-btns">
+      <button class="go-btn" id="winNext">다음 그림 →</button>
+      <button class="pill-btn big" id="winAgain">↺ 다시 하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/water.js"></script>
+<script src="js/sink.js"></script>
+<script src="js/diff.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
