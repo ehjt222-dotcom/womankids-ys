@@ -494,11 +494,14 @@ table.matrix tfoot td{font-weight:800;color:var(--sage-d);background:#FAF7EF;fon
   .home-grid .stats,.home-grid .quick{margin-top:12px}
   .modal{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:min(560px,92vw);border-radius:26px;max-height:86vh;padding-bottom:20px;animation:none}
   @keyframes up{from{opacity:0}to{opacity:1}}
-  .receipt-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 }
-@media (min-width:1080px){
-  .receipt-layout{display:grid;grid-template-columns:minmax(320px,420px) minmax(0,1fr);gap:16px;align-items:start}
-  .receipt-preview-col{position:sticky;top:80px}
+.receipt-preview-col,.receipt-saved-col{margin-top:14px}
+@media (min-width:900px){
+  .receipt-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"form preview" "saved preview";gap:16px;align-items:start}
+  .receipt-form-col{grid-area:form;min-width:0}
+  .receipt-saved-col{grid-area:saved;margin-top:0;min-width:0}
+  .receipt-preview-col{grid-area:preview;margin-top:0;position:sticky;top:80px;min-width:0}
 }
 
 /* ── 인쇄 ───────────────────────────── */

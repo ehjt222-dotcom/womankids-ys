@@ -306,6 +306,7 @@
               esc(s.name) + '<small>' + n + '/9</small></button>';
           }).join('') +
         '</div>' +
+        (staff.length > 3 ? '<div class="stat-foot" style="margin:4px 2px 0">← → 옆으로 밀면 선생님이 더 보여요</div>' : '') +
       '</div>';
 
     var sel = staff.filter(function (s) { return s.id === UI.teacher; })[0];
@@ -573,16 +574,18 @@
             '<button class="btn btn-line btn-w" data-act="r-draft">이 품의서 저장해 두기</button>' +
           '</div>' +
         '</div>' +
-        '<div class="sec" style="margin-top:14px">' +
-          '<div class="sec-head"><h2>저장해 둔 품의서</h2><span class="aside" id="savedCount"></span></div>' +
-          '<div class="card flush" id="savedList"><div class="empty">아직 저장한 품의서가 없어요.</div></div>' +
-        '</div>' +
       '</div>' +
       '<div class="receipt-preview-col">' +
         '<div class="card">' +
           '<div class="sec-head" style="margin-bottom:8px"><h2>미리보기</h2><span class="aside">A4</span></div>' +
           '<div class="doc-preview-wrap"><div class="doc-preview" id="docPreview"></div></div>' +
           '<div class="preview-hint">위 내용으로 국공립 여성의광장어린이집 지출품의서가 만들어져요.</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="receipt-saved-col">' +
+        '<div class="sec">' +
+          '<div class="sec-head"><h2>저장해 둔 품의서</h2><span class="aside" id="savedCount"></span></div>' +
+          '<div class="card flush" id="savedList"><div class="empty">아직 저장한 품의서가 없어요.</div></div>' +
         '</div>' +
       '</div>' +
       '</div>';
@@ -627,6 +630,7 @@
     if (!el) return;
     var wrap = el.parentElement;
     var avail = wrap.clientWidth - 20;
+    if (avail < 40) return;
     var docW = el.offsetWidth || 794;
     var scale = Math.min(1, avail / docW);
     el.style.transform = 'scale(' + scale + ')';
@@ -841,7 +845,15 @@
     renderCircular();
     if (!activeIn(['safeMemo', 'checkerSel', 'safeDate'])) renderSafety();
     renderContact();
-    if (UI.receiptInit) renderSaved();
+    if (UI.receiptInit) {
+      if (!UI.receipt.applicant && S.state.staff[0]) {
+        UI.receipt.applicant = S.state.staff[0].name;
+        var ap = $('fApplicant');
+        if (ap && !ap.value) ap.value = UI.receipt.applicant;
+        updatePreview();
+      }
+      renderSaved();
+    }
     if (UI.openCirc && UI.modalKind === 'circ') {
       var c = (S.state.circulars || []).filter(function (x) { return x.id === UI.openCirc; })[0];
       if (c) refreshModal(circDetailHTML(c));
