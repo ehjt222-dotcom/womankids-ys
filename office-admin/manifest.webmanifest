@@ -1,0 +1,16 @@
+{
+  "name": "여광 모바일 교무실",
+  "short_name": "여광 교무실",
+  "description": "국공립 여성의광장어린이집 교직원 교무실 — 의무교육 연수대장, 회람 서명, 지출품의서, 안전점검, 비상연락망",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF3E4",
+  "theme_color": "#45604E",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/yeogwang-face.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

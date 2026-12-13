@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>여광 모바일 교무실 · 국공립 여성의광장어린이집</title>
+<meta name="theme-color" content="#45604E">
+<meta name="description" content="법정의무교육 연수대장, 회람 서명, 영수증 지출품의서, 일일 안전점검, 비상연락망을 폰에서 한 번에. 국공립 여성의광장어린이집 전용 교무실.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여광 교무실">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/yeogwang-face.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar">
+    <div class="tb-brand">
+      <img src="assets/yeogwang-face.png" class="tb-face" alt="">
+      <div class="tb-title">
+        <h1>여광 모바일 교무실</h1>
+        <p>국공립 여성의광장어린이집</p>
+      </div>
+    </div>
+    <button class="tb-lock" id="btnLock" type="button" aria-label="원장님 잠금">
+      <span class="tb-lock-ico">🔒</span>
+      <span class="tb-lock-txt">원장님</span>
+    </button>
+  </header>
+
+  <div class="netbar" id="netBar" hidden>
+    <span class="net-dot"></span>
+    <span id="netText">연결을 확인하는 중…</span>
+  </div>
+
+  <main id="views">
+    <section class="view" id="view-home" data-view="home"></section>
+    <section class="view" id="view-training" data-view="training"></section>
+    <section class="view" id="view-circular" data-view="circular"></section>
+    <section class="view" id="view-receipt" data-view="receipt"></section>
+    <section class="view" id="view-safety" data-view="safety"></section>
+    <section class="view" id="view-contact" data-view="contact"></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button type="button" data-tab="home" class="tab on"><i>🏠</i><b>교무실</b></button>
+    <button type="button" data-tab="training" class="tab"><i>📋</i><b>연수</b></button>
+    <button type="button" data-tab="circular" class="tab"><i>✍️</i><b>회람</b></button>
+    <button type="button" data-tab="receipt" class="tab"><i>🧾</i><b>품의</b></button>
+    <button type="button" data-tab="safety" class="tab"><i>🛡️</i><b>안전</b></button>
+    <button type="button" data-tab="contact" class="tab"><i>📞</i><b>연락망</b></button>
+  </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="printSheet" class="print-sheet"></div>
+
+<script src="js/vendor/firebase-app-compat.js"></script>
+<script src="js/vendor/firebase-database-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/receipt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
