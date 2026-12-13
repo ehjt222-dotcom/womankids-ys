@@ -173,6 +173,12 @@
     }
   }
 
+  function tempColor(t) {
+    if (t <= 20) return mixHex('#5BB6DE', '#4595BF', t / 20);
+    if (t <= 55) return mixHex('#4595BF', '#F0B45B', (t - 20) / 35);
+    return mixHex('#F0B45B', '#E05B3C', (t - 55) / 45);
+  }
+
   function drawThermometer(c, t) {
     var x = 148, top = 176, bot = 470, w = 30;
     /* 관 */
@@ -185,7 +191,7 @@
 
     var frac = Math.max(0.04, Math.min(1, t / 100));
     var fh = (bot - top - 14) * frac;
-    var col = mixHex('#7FC3E4', '#E4603F', Math.min(1, t / 100));
+    var col = tempColor(t);
     c.fillStyle = col;
     roundRect(c, x - w / 2 + 8, bot - 8 - fh, w - 16, fh + 8, 8);
     c.fill();

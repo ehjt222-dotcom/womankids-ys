@@ -183,7 +183,7 @@
     window.YGSound.play('fanfare');
     els.win.hidden = false;
     els.winMsg.textContent = '「' + cur.title + '」의 다른 곳 5군데를 모두 찾았어요.';
-    els.winNext.textContent = si === 0 ? '다음 그림 · 숲속 소풍 →' : '1단계 다시 보기 →';
+    els.winNext.textContent = si === 0 ? '다음 그림 · 숲속 소풍 →' : '1단계 · 까치와 호랑이 →';
     confetti();
   }
 
