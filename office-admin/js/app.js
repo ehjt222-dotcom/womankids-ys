@@ -1193,7 +1193,7 @@
     switchTab(TABS.indexOf(startTab) >= 0 ? startTab : 'home', true);
     render();
     try {
-      if (!localStorage.getItem('oa-intro')) {
+      if (location.search.indexOf('intro=1') >= 0 || !localStorage.getItem('oa-intro')) {
         setTimeout(function () { openModal(INTRO); }, 700);
       }
     } catch (e) {}
