@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>씩씩하게 출발! 초등학교에 가는 여광이 — 인쇄용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;color:#34382e;
+    font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .sheet{
+    position:relative; width:297mm; height:210mm; overflow:hidden;
+    background:#fdf9f0; page-break-after:always; break-after:page;
+    display:grid; grid-template-columns:63% 37%;
+  }
+  .sheet:last-child{page-break-after:auto; break-after:auto}
+  .art{position:relative; overflow:hidden; background:#fdf9f0; display:grid; place-items:center; padding:8mm 6mm}
+  .art img{width:100%; height:100%; object-fit:contain; display:block; border-radius:2.5mm;
+           box-shadow:0 4mm 10mm -5mm rgba(84,63,34,.45)}
+  .panel{padding:16mm 12mm 14mm 10mm; display:flex; flex-direction:column; justify-content:center}
+  .num{font-family:"Jua",sans-serif; font-size:11.5pt; letter-spacing:.2em; color:#c9714e; margin:0 0 4mm}
+  h2{font-family:"Jua",sans-serif; font-weight:400; font-size:27pt; line-height:1.26; color:#2f5138; margin:0 0 8mm}
+  p{font-size:13pt; line-height:1.98; margin:0 0 4.6mm; color:#3d453b; word-break:keep-all}
+  .say{color:#b4562f; font-weight:600; border-left:1.2mm solid #f0c9b4; padding-left:4mm}
+  .sign{font-family:"Jua",sans-serif; font-size:12.5pt; color:#45604e; margin-top:4mm}
+  .foot{position:absolute; bottom:7mm; right:12mm; font-family:"Jua",sans-serif;
+        font-size:8pt; color:#a89c85; letter-spacing:.08em}
+
+  /* cover */
+  .sheet--cover{display:block}
+  .sheet--cover .art{position:absolute; inset:0; padding:0; display:block}
+  .sheet--cover .art img{border-radius:0; box-shadow:none; object-fit:cover; object-position:50% 45%}
+  .sheet--cover .art::after{ content:none; }
+  .cover-card{
+    position:absolute; left:14mm; bottom:14mm; right:auto; max-width:168mm;
+    background:rgba(255,253,247,.95); border:.3mm solid #e9ddc8;
+    border-radius:5mm; padding:8mm 11mm 9mm;
+    box-shadow:0 6mm 16mm -6mm rgba(84,63,34,.55);
+  }
+  .eyebrow{font-family:"Noto Sans KR",sans-serif; font-size:9pt; letter-spacing:.18em; color:#b4562f; margin:0 0 4mm}
+  .cover-card h1{font-family:"Jua",sans-serif; font-weight:400; font-size:34pt; line-height:1.12; color:#2f5138; margin:0}
+  .cover-card h1 span{display:block; font-size:18.5pt; color:#c9714e; margin-top:3mm}
+  .cover-card .lede{font-size:10.5pt; line-height:1.85; color:#566052; margin:5mm 0 0; max-width:140mm}
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="sheet sheet--cover">
+  <div class="art"><img src="images/p01.jpg" alt=""></div>
+  <div class="cover-card">
+    <p class="eyebrow">국공립 여성의광장어린이집 · 열매반 수료 기념</p>
+    <h1>씩씩하게 출발!<span>초등학교에 가는 여광이</span></h1>
+    <p class="lede">다름이 어우러져 함께 자라는 곳,<br>한 아이의 속도를 끝까지 기다린 여광이의 첫 학교 가는 날</p>
+  </div>
+  <p class="foot">국공립 여성의광장어린이집 · 2026</p>
+</section>
+
+<!-- 2 -->
+<section class="sheet">
+  <div class="art"><img src="images/p02.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">2</p>
+    <h2>두근두근, 가방 싸기</h2>
+    <p>내일은 초등학교에 처음 가는 날.</p>
+    <p>여광이는 스스로 가방을 챙겨요.<br>연필, 공책, 물통, 손수건까지 하나, 둘.</p>
+    <p class="say">“내 물건은 내가 챙겨요!”</p>
+    <p>가방은 조금 무거워도 마음은 가볍고 뿌듯해요.</p>
+  </div>
+  <p class="foot">2</p>
+</section>
+
+<!-- 3 -->
+<section class="sheet">
+  <div class="art"><img src="images/p03.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">3</p>
+    <h2>안녕, 나는 여광이야!</h2>
+    <p>새 교실에는 처음 보는 얼굴이 가득해요.</p>
+    <p>여광이는 친구의 눈을 보고 먼저 인사해요.</p>
+    <p class="say">“안녕? 내 이름은 여광이야. 같이 놀래?”</p>
+    <p>한 걸음 다가서는 용기가 짝꿍을 만나요.</p>
+  </div>
+  <p class="foot">3</p>
+</section>
+
+<!-- 4 -->
+<section class="sheet">
+  <div class="art"><img src="images/p04.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">4</p>
+    <h2>화장실도 급식도 척척!</h2>
+    <p>손은 비누로 보글보글, 화장실은 혼자서도 잘 가요.</p>
+    <p>점심시간, 쟁반은 두 손으로 조심조심.</p>
+    <p class="say">“이제 내 일은 내가 해요.”</p>
+    <p>하나씩 해낼 때마다 여광이는 조금씩 자라요.</p>
+  </div>
+  <p class="foot">4</p>
+</section>
+
+<!-- 5 -->
+<section class="sheet">
+  <div class="art"><img src="images/p05.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">5</p>
+    <h2>모르면 손을 번쩍!</h2>
+    <p>어려운 문제를 만나도 괜찮아요.</p>
+    <p>여광이는 손을 번쩍 들고 말해요.</p>
+    <p class="say">“선생님, 여기 잘 모르겠어요.”</p>
+    <p>도와 달라고 말하는 것도 씩씩한 용기예요.</p>
+  </div>
+  <p class="foot">5</p>
+</section>
+
+<!-- 6 -->
+<section class="sheet">
+  <div class="art"><img src="images/p06.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">6</p>
+    <h2>친구 마음에 먼저 다가가요</h2>
+    <p>친구가 시무룩해 보이면 살며시 물어봐요.</p>
+    <p class="say">“괜찮아? 내가 같이 있어 줄까?”</p>
+    <p>손을 잡고 약속해요. “우리는 사이좋은 친구!”</p>
+    <p>함께라서 더 즐거운 학교생활이에요.</p>
+  </div>
+  <p class="foot">6</p>
+</section>
+
+<!-- 7 -->
+<section class="sheet">
+  <div class="art"><img src="images/p07.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">7</p>
+    <h2>여광어린이집에서<br>자란 따뜻한 힘</h2>
+    <p>여광이 마음속엔 따뜻한 힘이 가득해요.</p>
+    <p>스스로 해 보는 힘, 기다려 주는 마음, 함께 웃는 법.</p>
+    <p>그림책을 읽고, 발표하고, 꼬꼬마 농부가 되어<br>하루하루 자라 온 그 힘이 오늘의 여광이를 만들어 주었어요.</p>
+  </div>
+  <p class="foot">7</p>
+</section>
+
+<!-- 8 -->
+<section class="sheet">
+  <div class="art"><img src="images/p08.jpg" alt=""></div>
+  <div class="panel">
+    <p class="num">8</p>
+    <h2>축하해요, 여광이!</h2>
+    <p>열매반 수료를 진심으로 축하해요.</p>
+    <p>새로운 교실에서도 여광이는 여광이답게 빛날 거예요.</p>
+    <p>씩씩하게, 따뜻하게, 한 걸음씩.</p>
+    <p class="sign">— 국공립 여성의광장어린이집 원장 배희정</p>
+  </div>
+  <p class="foot">8</p>
+</section>
+
+</body>
+</html>
