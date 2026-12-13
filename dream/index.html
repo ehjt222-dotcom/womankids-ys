@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>20년 후, 꿈을 이룬 우리 · 국공립 여성의광장어린이집</title>
+<meta name="theme-color" content="#FBF4E6">
+<meta name="description" content="아이의 사진 한 장으로 20년 후의 모습을 담은 수료·졸업 기념 카드를 만들고, 수료식에서 큰 화면으로 함께 봅니다.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#" id="logo">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21v-8" stroke="#B78A4A" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M12 13c-4 .6-6.4-1.6-6.6-5.6 3.8-.5 6.2 1.7 6.6 5.6Z" fill="#8FA98B"/><path d="M12 11.6c2.9.4 4.9-1.4 5.1-4.6-3.1-.4-5 1.4-5.1 4.6Z" fill="#B78A4A"/></svg>
+      </span>
+      <span class="logo-txt"><b>20년 후, 꿈을 이룬 우리</b><em>국공립 여성의광장어린이집</em></span>
+    </a>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-view="make" role="tab">카드 만들기</button>
+      <button class="tab" data-view="class" role="tab">우리 반 <b id="tabCount">0</b></button>
+      <button class="tab" data-view="show" role="tab">상영하기</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ 카드 만들기 ══════════ -->
+<section id="view-make" class="view on">
+
+  <div class="hero">
+    <img src="assets/hero-graduation.jpg" alt="학사모를 쓴 여광이와 포근이" fetchpriority="high">
+    <div class="hero-txt">
+      <p class="eyebrow">2027 수료 · 졸업</p>
+      <h1>20년 후,<br>꿈을 이룬 우리</h1>
+      <p class="lede">사진 한 장이면 충분합니다. 아이의 지금 얼굴에<br class="pc"> 20년 후의 꿈을 얹어, 세상에 하나뿐인 카드를 만듭니다.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"></div>
+  </div>
+
+  <div class="maker">
+    <div class="left-col">
+    <form class="panel form" id="form" autocomplete="off" onsubmit="return false">
+      <p class="panel-title">한 아이씩 <span>차곡차곡</span></p>
+
+      <div class="row2">
+        <div class="field">
+          <label for="fCls">반</label>
+          <input id="fCls" list="clsList" value="열매반" placeholder="열매반">
+          <datalist id="clsList"></datalist>
+        </div>
+        <div class="field">
+          <label for="fName">이름</label>
+          <input id="fName" placeholder="김하늘" maxlength="12">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fDream">20년 후의 꿈</label>
+        <input id="fDream" placeholder="소방관" maxlength="18">
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="field">
+        <label>사진 <span class="opt">정면 얼굴이 잘 보이는 사진</span></label>
+        <div class="photo-in">
+          <input type="file" id="fPhoto" accept="image/*" hidden>
+          <button type="button" class="ghost" id="btnPhoto">사진 올리기</button>
+          <button type="button" class="ghost quiet" id="btnClearPhoto">지우기</button>
+          <span id="photoName" class="hint"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fMsg">한마디 <span class="opt">선택</span></label>
+        <textarea id="fMsg" rows="2" maxlength="60" placeholder="네가 연주하는 첫 음을, 우리는 오래도록 기억할 거야."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="primary wide" id="btnAdd">우리 반에 담기</button>
+        <button type="button" class="ghost" id="btnReset">새로 쓰기</button>
+      </div>
+
+      <details class="fine">
+        <summary>카드에 들어가는 날짜·서명</summary>
+        <div class="row3">
+          <div class="field"><label for="fYear">연도 표시</label><input id="fYear"></div>
+          <div class="field"><label for="fDate">날짜</label><input id="fDate"></div>
+          <div class="field"><label for="fFooter">서명</label><input id="fFooter"></div>
+        </div>
+      </details>
+
+    </form>
+
+    <aside class="tips">
+      <h3>이렇게 쓰세요</h3>
+      <ol class="steps">
+        <li><b>반과 이름</b>을 적고, 20년 후의 꿈을 골라요.</li>
+        <li><b>정면 얼굴 사진</b>을 올리면 카드가 완성돼요.</li>
+        <li><b>우리 반에 담고</b>, 수료식 날 <b>상영하기</b>를 눌러요.</li>
+      </ol>
+      <p class="hint">사진은 이 기기 안에만 저장되고, 어디로도 보내지 않습니다.</p>
+      <button type="button" class="ghost" id="btnFillDemo">예시로 채워 보기</button>
+    </aside>
+    </div>
+
+    <div class="panel preview">
+      <div class="pv-head">
+        <div class="seg" id="segFmt">
+          <button data-fmt="card" class="on">기념 카드 <em>A4</em></button>
+          <button data-fmt="slide">상영 화면 <em>16:9</em></button>
+        </div>
+        <span class="hint pv-hint">입력하면 바로 바뀝니다</span>
+      </div>
+      <div class="stage-wrap" id="stageWrap"><canvas id="pv"></canvas></div>
+      <div class="actions">
+        <button class="primary" id="btnPng">PNG 저장</button>
+        <button class="ghost" id="btnPrint">A4 인쇄</button>
+        <button class="ghost quiet" id="btnFull">전체화면</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="samples">
+    <div class="samples-head">
+      <h2>완성 예시</h2>
+      <p class="hint">우리 원 캐릭터 여광이·포근이가 20년 후의 모습으로 서 봤어요. 사진 자리에 아이 사진을 넣으면 그대로 완성됩니다.</p>
+    </div>
+    <div class="sample-row" id="samples">
+      <figure><canvas></canvas><figcaption><b>김하늘</b> · 피아니스트</figcaption></figure>
+      <figure><canvas></canvas><figcaption><b>이도윤</b> · 소방관</figcaption></figure>
+      <figure><canvas></canvas><figcaption><b>박서윤</b> · 동화작가</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 우리 반 ══════════ -->
+<section id="view-class" class="view">
+  <div class="class-head">
+    <h2>우리 반 <span id="classCount"></span></h2>
+    <div class="tool-row">
+      <button class="ghost" id="btnDemo">예시 3명</button>
+      <button class="ghost" id="btnBulk">명단 한꺼번에</button>
+      <button class="ghost" id="btnAllPng">전체 PNG</button>
+      <button class="ghost" id="btnExport">파일로 저장</button>
+      <button class="ghost" id="btnImportLabel">파일 불러오기</button>
+      <input type="file" id="fileImport" accept="application/json" hidden>
+      <button class="ghost danger" id="btnClearAll">모두 지우기</button>
+    </div>
+  </div>
+
+  <div id="roster" class="roster"></div>
+
+  <div id="rosterEmpty" class="empty">
+    <div class="empty-art">
+      <svg viewBox="0 0 64 64"><path d="M32 54V30" stroke="#B78A4A" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M32 34c-9 1.3-14.6-3.6-15-12.6 8.7-1.2 14.2 3.8 15 12.6Z" fill="#9DB39A"/><path d="M32 30.6c6.6.9 11.1-3.2 11.6-10.5-7-.9-11.3 3.2-11.6 10.5Z" fill="#D2AE75"/></svg>
+    </div>
+    <p>아직 담긴 아이가 없어요.<br>한 명씩 카드를 만들거나, <b>예시 3명</b>을 불러와 먼저 둘러보세요.</p>
+    <button class="primary" id="btnEmptyDemo">예시로 둘러보기</button>
+  </div>
+</section>
+
+<!-- ══════════ 상영하기 ══════════ -->
+<section id="view-show" class="view">
+  <div class="show-set">
+    <p class="eyebrow">수료·졸업 발표회</p>
+    <h2>한 명씩, <span>20년 후</span>로</h2>
+    <p class="lede">아이의 지금 모습이 먼저 서고, 잠시 뒤 20년 후의 꿈이 겹쳐집니다.<br>마지막에는 우리 반 모두가 한 화면에 모입니다.</p>
+
+    <ul class="show-rules">
+      <li><b>전체화면</b>으로 시작합니다. 프로젝터·TV에 그대로 띄우세요.</li>
+      <li>화면을 눌러도 넘어가고, <b>→ ←</b> 방향키로도 넘길 수 있어요.</li>
+      <li><b>스페이스</b>로 잠시 멈추고, <b>Esc</b>로 나옵니다.</li>
+    </ul>
+
+    <label class="switch">
+      <input type="checkbox" id="optMusic" checked>
+      <span class="knob"></span>
+      <span class="switch-txt">우리 원가 「반짝반짝 여광」 피아노 연주를 함께 틀기</span>
+    </label>
+
+    <button class="primary big" id="btnStartShow">상영 시작</button>
+    <p class="hint">담긴 아이 <b id="showCount">0</b>명 · 우리 반에서 순서를 확인할 수 있어요</p>
+  </div>
+</section>
+
+</main>
+
+<!-- 상영 화면 -->
+<div id="show" class="show" hidden>
+  <img id="layerA" class="layer" alt="">
+  <img id="layerB" class="layer" alt="">
+  <div class="hud" id="showHud">
+    <button id="btnPrev" title="이전">‹</button>
+    <button id="btnPlay" title="멈춤">❚❚</button>
+    <button id="btnNext" title="다음">›</button>
+    <span id="showCounter" class="counter"></span>
+    <button id="btnExit" title="나가기">✕</button>
+  </div>
+</div>
+
+<!-- 명단 한꺼번에 -->
+<dialog id="bulkDlg">
+  <h3>명단 한꺼번에 넣기</h3>
+  <p class="hint">한 줄에 한 명씩, <b>이름, 꿈</b> 순서로 적어 주세요. 사진은 나중에 한 명씩 넣으면 됩니다.</p>
+  <label class="dlg-field">반 <input id="bulkCls" value="열매반"></label>
+  <textarea id="bulkText" rows="7" placeholder="김하늘, 소방관&#10;이도윤, 피아니스트&#10;박서윤, 동화작가"></textarea>
+  <div class="dlg-actions">
+    <button class="ghost" onclick="document.getElementById('bulkDlg').close()">닫기</button>
+    <button class="primary" id="bulkOk">담기</button>
+  </div>
+</dialog>
+
+<!-- 인쇄 -->
+<div id="print" aria-hidden="true"><img id="printImg" alt=""></div>
+
+<div class="mobile-bar" id="mobileBar">
+  <button class="ghost" id="mbPreview">미리보기</button>
+  <button class="primary" id="mbAdd">우리 반에 담기</button>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="poster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
