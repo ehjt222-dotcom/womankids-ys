@@ -148,7 +148,7 @@
       alert('이 브라우저에서는 읽어주기가 어려워요. 크롬이나 사파리에서 열어 주세요.');
       return;
     }
-    if (speaking) { stopSpeaking(); return; }
+    if (speaking || (synth && synth.speaking)) { stopSpeaking(); return; }
 
     var text = pageSpeechText(pages[current - 1]);
     var u = new SpeechSynthesisUtterance(text);
