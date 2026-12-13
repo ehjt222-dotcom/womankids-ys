@@ -330,6 +330,95 @@
           }
         }
       }
+    },
+    "yeogwang_radio": {
+      ".read": true,
+      "hearts": {
+        "$track": {
+          "$device": {
+            ".write": "newData.val() == null || newData.val() == true",
+            ".validate": "$device.length <= 40 && (!newData.exists() || newData.val() == true)"
+          }
+        }
+      },
+      "notes": {
+        "$track": {
+          ".indexOn": "ts",
+          "$id": {
+            ".write": "!data.exists() && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 120 && newData.child('ts').isNumber() && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 12))",
+            ".validate": "newData.hasChildren(['text','ts']) && newData.child('text').isString() && newData.child('text').val().length <= 120 && newData.child('ts').isNumber()"
+          }
+        }
+      }
+    },
+    "yeogwang_mailbox": {
+      ".read": true,
+      "$room": {
+        ".read": true,
+        "seeded": {
+          ".write": "newData.val() == true",
+          ".validate": "newData.isBoolean()"
+        },
+        "cards": {
+          ".write": true,
+          "$id": {
+            ".validate": "!newData.exists() || (newData.hasChildren(['to','from','msg','ts']) && newData.child('to').isString() && newData.child('to').val().length <= 24 && newData.child('from').isString() && newData.child('from').val().length <= 20 && newData.child('msg').isString() && newData.child('msg').val().length <= 400 && newData.child('ts').isNumber() && (!newData.child('paper').exists() || (newData.child('paper').isString() && newData.child('paper').val().length <= 10)) && (!newData.child('stamp').exists() || (newData.child('stamp').isString() && newData.child('stamp').val().length <= 10)) && (!newData.child('hearts').exists() || (newData.child('hearts').isNumber() && newData.child('hearts').val() >= 0 && newData.child('hearts').val() <= 99999)) && (!newData.child('hidden').exists() || newData.child('hidden').val() == true) && (!newData.child('seed').exists() || newData.child('seed').val() == true))"
+          }
+        }
+      }
+    },
+    "yeogwang_office_admin": {
+      ".read": true,
+      ".write": true,
+      "seeded": {
+        ".validate": "newData.val() == null || newData.val() == true"
+      },
+      "staff": {
+        "$id": {
+          ".validate": "newData.val() == null || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 20 && (!newData.child('role').exists() || (newData.child('role').isString() && newData.child('role').val().length <= 24)) && (!newData.child('order').exists() || newData.child('order').isNumber()))"
+        }
+      },
+      "training": {
+        "$sid": {
+          "$tid": {
+            ".validate": "newData.val() == null || newData.isBoolean()"
+          }
+        }
+      },
+      "circulars": {
+        "$id": {
+          ".validate": "newData.val() == null || (newData.hasChildren(['title']) && newData.child('title').isString() && newData.child('title').val().length <= 80 && (!newData.child('body').exists() || (newData.child('body').isString() && newData.child('body').val().length <= 1200)) && (!newData.child('ts').exists() || newData.child('ts').isNumber()) && (!newData.child('by').exists() || (newData.child('by').isString() && newData.child('by').val().length <= 20)) && (!newData.child('due').exists() || (newData.child('due').isString() && newData.child('due').val().length <= 10)))"
+        }
+      },
+      "signs": {
+        "$cid": {
+          "$sid": {
+            ".validate": "newData.val() == null || (newData.hasChildren(['ts']) && newData.child('ts').isNumber() && (!newData.child('name').exists() || (newData.child('name').isString() && newData.child('name').val().length <= 20)) && (!newData.child('sig').exists() || (newData.child('sig').isString() && newData.child('sig').val().length <= 40000)))"
+          }
+        }
+      },
+      "safety": {
+        "$date": {
+          "$item": {
+            ".validate": "newData.val() == null || (newData.hasChildren(['ts']) && newData.child('ts').isNumber() && (!newData.child('by').exists() || (newData.child('by').isString() && newData.child('by').val().length <= 20)) && (!newData.child('memo').exists() || (newData.child('memo').isString() && newData.child('memo').val().length <= 60)))"
+          }
+        }
+      },
+      "duty": {
+        "$date": {
+          "$sid": {
+            ".validate": "newData.val() == null || (newData.hasChildren(['s']) && newData.child('s').isString() && newData.child('s').val().length <= 8 && (!newData.child('ts').exists() || newData.child('ts').isNumber()))"
+          }
+        }
+      },
+      "contacts": {
+        "$id": {
+          ".validate": "newData.val() == null || (newData.hasChildren(['name']) && newData.child('name').isString() && newData.child('name').val().length <= 30 && (!newData.child('tel').exists() || (newData.child('tel').isString() && newData.child('tel').val().length <= 24)) && (!newData.child('note').exists() || (newData.child('note').isString() && newData.child('note').val().length <= 60)) && (!newData.child('group').exists() || (newData.child('group').isString() && newData.child('group').val().length <= 12)) && (!newData.child('order').exists() || newData.child('order').isNumber()))"
+        }
+      },
+      "meta": {
+        ".validate": "newData.val() == null || (!newData.child('notice').exists() || (newData.child('notice').isString() && newData.child('notice').val().length <= 300))"
+      }
     }
   }
 }
