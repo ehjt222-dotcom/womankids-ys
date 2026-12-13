@@ -24,7 +24,11 @@
       var props = d.right || {};
       Object.keys(props).forEach(function (k) {
         if (k === 'opacity') node.style.opacity = props[k];
-        else node.setAttribute(k, props[k]);
+        else if (k === '_fillAll') {
+          Array.prototype.forEach.call(node.querySelectorAll('path,ellipse,circle,polygon,rect'), function (s) {
+            s.setAttribute('fill', props[k]);
+          });
+        } else node.setAttribute(k, props[k]);
       });
     });
   }

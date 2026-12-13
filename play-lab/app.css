@@ -216,18 +216,31 @@ input[type=range]::-moz-range-thumb{
 .slider-ticks{display:flex;justify-content:space-between;font-size:clamp(10px,.9vw,13px);color:var(--ink3);font-weight:700;margin-top:4px;padding:0 2px}
 
 .speech{
-  flex:1 1 auto;min-height:0;
+  flex:0 0 auto;
   display:flex;gap:clamp(8px,.9vw,14px);align-items:flex-start;
   background:linear-gradient(180deg,#FFFFFF, #FFFBF3);
   border-radius:24px;padding:clamp(10px,1vw,16px);
   box-shadow:var(--shadow-sm);border:2px solid #FFF1DE;
-  overflow:auto;
 }
 .speech-face{flex:0 0 auto;width:clamp(48px,4.6vw,68px)}
 .speech-face svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 8px rgba(90,150,180,.25))}
 .speech-body{min-width:0}
 .speech-body strong{display:block;font-family:var(--jua);font-size:clamp(15px,1.35vw,21px);color:#2F6C86;margin-bottom:4px}
 .speech-body p{font-size:clamp(12px,1.05vw,16px);line-height:1.55;color:var(--ink2);word-break:keep-all}
+
+.observe{
+  flex:1 1 auto;min-height:0;overflow:auto;
+  background:#fff;border-radius:24px;padding:clamp(10px,1vw,16px);
+  box-shadow:var(--shadow-sm);border:2px solid #FFF1DE;
+  display:flex;flex-direction:column;gap:clamp(5px,.6vw,9px);
+}
+.observe-title{font-family:var(--jua);font-size:clamp(14px,1.25vw,19px);color:var(--ink);margin-bottom:2px}
+.observe-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--cream);border-radius:14px;padding:clamp(6px,.7vw,10px) clamp(10px,1vw,14px);
+}
+.observe-row span{flex:0 0 clamp(56px,5vw,76px);font-size:clamp(11px,.95vw,14px);font-weight:800;color:var(--ink3)}
+.observe-row b{font-family:var(--jua);font-weight:400;font-size:clamp(13px,1.15vw,17px);color:#2F6C86;line-height:1.3}
 
 .foot-note{
   flex:0 0 auto;display:flex;justify-content:space-between;gap:14px;
@@ -252,17 +265,18 @@ input[type=range]::-moz-range-thumb{
 .tray-title{font-family:var(--jua);font-size:clamp(15px,1.3vw,20px);margin-bottom:8px;color:var(--ink)}
 .items{
   display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,.7vw,10px);
-  overflow:auto;flex:1 1 auto;align-content:start;
+  grid-auto-rows:minmax(64px,1fr);
+  overflow:auto;flex:1 1 auto;align-content:stretch;
 }
 .item-btn{
   position:relative;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   padding:clamp(6px,.7vw,10px) 2px;
   background:var(--cream);border-radius:18px;border:2px solid #F7E9D6;
   transition:transform .15s, background .15s;
 }
-.item-btn .it-emoji{font-size:clamp(24px,2.4vw,36px);line-height:1.15}
-.item-btn .it-name{font-size:clamp(10px,.92vw,13px);font-weight:700;color:var(--ink2);white-space:nowrap}
+.item-btn .it-emoji{font-size:clamp(28px,2.8vw,44px);line-height:1.1}
+.item-btn .it-name{font-size:clamp(11px,1vw,15px);font-weight:800;color:var(--ink2);white-space:nowrap}
 .item-btn:active{transform:scale(.95)}
 .item-btn[disabled]{opacity:.5;cursor:default}
 .item-btn.is-picked{background:var(--butter-l);border-color:#F3CE86;box-shadow:0 0 0 3px #FFF2CF inset;transform:translateY(-2px)}
@@ -286,12 +300,10 @@ input[type=range]::-moz-range-thumb{
 }
 .tank-sky{
   position:absolute;inset:0 0 auto;height:78%;
-  background:
-    radial-gradient(120px 60px at 78% 12%, rgba(255,238,196,.85), rgba(255,238,196,0) 70%),
-    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));
 }
 .tank-water{
-  position:absolute;left:0;right:0;top:26%;bottom:0;
+  position:absolute;left:0;right:0;top:22%;bottom:0;
   background:linear-gradient(180deg,rgba(150,210,235,.78) 0%, rgba(88,168,205,.8) 55%, rgba(50,132,176,.86) 100%);
   box-shadow:inset 0 6px 12px rgba(255,255,255,.45);
 }
@@ -315,7 +327,7 @@ input[type=range]::-moz-range-thumb{
 @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0) rotate(-3deg)}50%{transform:translateX(-50%) translateY(-9px) rotate(3deg)}}
 .tank-item.rest{animation:none}
 .tank-splash{
-  position:absolute;left:50%;top:26%;width:20px;height:20px;border-radius:50%;
+  position:absolute;left:50%;top:22%;width:20px;height:20px;border-radius:50%;
   border:3px solid rgba(255,255,255,.9);opacity:0;transform:translate(-50%,-50%);
 }
 .tank-splash.go{animation:splash .7s ease-out}

@@ -85,7 +85,7 @@
     window.YGSound.play('splash');
     splash();
 
-    el.tankItem.style.top = it.floats ? '17%' : 'calc(100% - 88px)';
+    el.tankItem.style.top = it.floats ? '13%' : 'calc(100% - 88px)';
     el.tankItem.classList.add(it.floats ? 'bob' : 'rest');
 
     setTimeout(function () {

@@ -285,10 +285,12 @@
   '<g fill="#8BBD7C"><circle cx="722" cy="330" r="24"/><circle cx="764" cy="356" r="18"/></g>' +
 '</g>' +
 
-/* 나비 두 마리 — 왼쪽 나비 색이 다름(첫 번째) */
-'<g id="dB1">' +
-  '<ellipse cx="608" cy="186" rx="19" ry="13" fill="#F5C64C" transform="rotate(-24 608 186)"/>' +
-  '<ellipse cx="636" cy="186" rx="19" ry="13" fill="#F5C64C" transform="rotate(24 636 186)"/>' +
+/* 나비 두 마리 — 왼쪽 나비 날개 색이 다름(첫 번째) */
+'<g id="dB1" fill="#F5C64C">' +
+  '<ellipse cx="608" cy="186" rx="19" ry="13" transform="rotate(-24 608 186)"/>' +
+  '<ellipse cx="636" cy="186" rx="19" ry="13" transform="rotate(24 636 186)"/>' +
+'</g>' +
+'<g>' +
   '<ellipse cx="612" cy="206" rx="12" ry="9" fill="#FBE29B" transform="rotate(-12 612 206)"/>' +
   '<ellipse cx="632" cy="206" rx="12" ry="9" fill="#FBE29B" transform="rotate(12 632 206)"/>' +
   '<path d="M622 180 v34" stroke="#6B4B37" stroke-width="3.5" stroke-linecap="round"/>' +
@@ -327,12 +329,12 @@
 '</g>' +
 
 /* 여광이 (포니테일) */
-'<g id="mB-girl">' +
-  '<ellipse cx="448" cy="524" rx="40" ry="10" fill="#7FAE70" opacity="0.35"/>' +
-  '<path d="M430 466 q-6 26 4 44" stroke="#F3D6BC" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-  '<path d="M468 466 q6 26 -4 44" stroke="#F3D6BC" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-  '<ellipse cx="432" cy="508" rx="12" ry="7" fill="#E9E2D5"/>' +
-  '<ellipse cx="470" cy="508" rx="12" ry="7" fill="#E9E2D5"/>' +
+'<g id="mB-girl" transform="translate(0,14)">' +
+  '<ellipse cx="448" cy="524" rx="40" ry="10" fill="#7FAE70" opacity="0.3"/>' +
+  '<ellipse cx="430" cy="492" rx="26" ry="13" fill="#F6DCC0" transform="rotate(-10 430 492)"/>' +
+  '<ellipse cx="472" cy="492" rx="26" ry="13" fill="#FBE2CB" transform="rotate(10 472 492)"/>' +
+  '<ellipse cx="412" cy="500" rx="10" ry="6" fill="#E9E2D5"/>' +
+  '<ellipse cx="490" cy="500" rx="10" ry="6" fill="#E9E2D5"/>' +
   '<path d="M424 424 h50 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-50 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14z" fill="#EE8F72"/>' +
   '<path d="M418 440 q-14 16 -10 34" stroke="#EE8F72" stroke-width="14" stroke-linecap="round" fill="none"/>' +
   '<path d="M480 440 q14 16 10 34" stroke="#EE8F72" stroke-width="14" stroke-linecap="round" fill="none"/>' +
@@ -349,12 +351,12 @@
 '</g>' +
 
 /* 포근이 (숏컷) */
-'<g id="mB-boy">' +
-  '<ellipse cx="562" cy="530" rx="40" ry="10" fill="#7FAE70" opacity="0.35"/>' +
-  '<path d="M548 470 q-4 24 4 40" stroke="#F3D6BC" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-  '<path d="M580 470 q4 24 -4 40" stroke="#F3D6BC" stroke-width="13" stroke-linecap="round" fill="none"/>' +
-  '<ellipse cx="548" cy="512" rx="12" ry="7" fill="#5E7F94"/>' +
-  '<ellipse cx="580" cy="512" rx="12" ry="7" fill="#5E7F94"/>' +
+'<g id="mB-boy" transform="translate(0,14)">' +
+  '<ellipse cx="562" cy="530" rx="40" ry="10" fill="#7FAE70" opacity="0.3"/>' +
+  '<ellipse cx="544" cy="496" rx="26" ry="13" fill="#F6DCC0" transform="rotate(-10 544 496)"/>' +
+  '<ellipse cx="584" cy="496" rx="26" ry="13" fill="#FBE2CB" transform="rotate(10 584 496)"/>' +
+  '<ellipse cx="526" cy="504" rx="10" ry="6" fill="#5E7F94"/>' +
+  '<ellipse cx="602" cy="504" rx="10" ry="6" fill="#5E7F94"/>' +
   '<path d="M540 428 h48 a14 14 0 0 1 14 14 v32 a14 14 0 0 1 -14 14 h-48 a14 14 0 0 1 -14 -14 v-32 a14 14 0 0 1 14 -14z" fill="#7FA98C"/>' +
   '<path d="M534 442 q-13 15 -9 32" stroke="#7FA98C" stroke-width="14" stroke-linecap="round" fill="none"/>' +
   '<path d="M594 442 q13 15 9 32" stroke="#7FA98C" stroke-width="14" stroke-linecap="round" fill="none"/>' +

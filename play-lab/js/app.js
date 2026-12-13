@@ -5,15 +5,18 @@
   var INFO = {
     ice: {
       tag: '❄️ 얼음',
-      desc: '물이 아주 차가워지면 얼음이 돼요. 얼음은 딱딱하고, 물방울들이 꼭 붙잡고 서 있어요. 손으로 만지면 차가워요!'
+      desc: '물이 아주 차가워지면 얼음이 돼요. 얼음은 딱딱하고, 물방울들이 꼭 붙잡고 서 있어요. 손으로 만지면 차가워요!',
+      shape: '정해져 있어요', flow: '흐르지 않아요', feel: '딱딱하고 차가워요'
     },
     water: {
       tag: '💧 물',
-      desc: '보통 온도의 물이에요. 물방울들이 자유롭게 움직이며 흐르고, 따르고, 마실 수 있어요.'
+      desc: '보통 온도의 물이에요. 물방울들이 자유롭게 움직이며 흐르고, 따르고, 마실 수 있어요.',
+      shape: '그릇에 따라 달라요', flow: '흐르고 따를 수 있어요', feel: '축축하고 시원해요'
     },
     steam: {
       tag: '♨️ 수증기',
-      desc: '물이 100℃가 되면 수증기가 되어 하늘로 올라가요. 수증기는 눈에 잘 보이지 않고, 아주 뜨거우니 조심해야 해요!'
+      desc: '물이 100℃가 되면 수증기가 되어 하늘로 올라가요. 수증기는 눈에 잘 보이지 않고, 아주 뜨거우니 조심해야 해요!',
+      shape: '정해져 있지 않아요', flow: '하늘로 올라가요', feel: '눈에 잘 안 보이고 뜨거워요'
     }
   };
 
@@ -84,6 +87,10 @@
     $('tempTitle').textContent =
       state === 'ice' ? '얼음이 되었어요' :
       state === 'steam' ? '수증기가 되었어요' : '물이에요';
+
+    $('obsShape').textContent = info.shape;
+    $('obsFlow').textContent = info.flow;
+    $('obsFeel').textContent = info.feel;
 
     Array.prototype.forEach.call(document.querySelectorAll('.state-btn'), function (b) {
       var v = Number(b.dataset.temp);
