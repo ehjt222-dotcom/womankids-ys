@@ -763,7 +763,7 @@
             '</div>';
         }).join('') + '</div>' +
         '<div class="field" style="margin-top:12px"><label>점검자</label>' +
-          '<select id="checkerSel">' + staff.map(function (s) {
+          '<select id="checkerSel" aria-label="점검자">' + staff.map(function (s) {
             return '<option' + (s.name === UI.checker ? ' selected' : '') + '>' + esc(s.name) + '</option>';
           }).join('') + '</select></div>' +
       '</div>' +
