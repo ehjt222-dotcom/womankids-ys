@@ -268,7 +268,7 @@ input[type=range]::-moz-range-thumb{
 .items{
   display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(6px,.7vw,10px);
   grid-auto-rows:minmax(76px,auto);
-  overflow:auto;flex:1 1 auto;align-content:center;
+  overflow-y:auto;overflow-x:hidden;flex:1 1 auto;align-content:center;
 }
 .item-btn{
   position:relative;

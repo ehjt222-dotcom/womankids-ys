@@ -69,6 +69,7 @@
     el.rc.className = 'result-card';
     el.rcIco.textContent = it.emoji;
     el.rcTitle.textContent = it.name + it.josa + ' 어떻게 될까요?';
+    el.rcFlag.textContent = '';
     el.rcText.textContent = '먼저 생각해 보고, 아래 버튼을 눌러 보세요.';
   }
 
