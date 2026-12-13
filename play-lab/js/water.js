@@ -282,6 +282,7 @@
       }
       c.stroke();
     }
+    c.restore();
 
     /* 분자 */
     var pcol = m === 'steam' ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.85)';
@@ -289,10 +290,14 @@
     for (var i = 0; i < part.length; i++) {
       var p = part[i];
       if (p.x == null) continue;
+      if (m === 'steam') {
+        c.globalAlpha = Math.max(0.08, Math.min(0.95, (p.y - 46) / 130));
+      }
       c.beginPath();
       c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       c.fill();
     }
+    c.globalAlpha = 1;
 
     /* 결정 연결선 */
     if (m === 'ice') {
@@ -322,8 +327,6 @@
         c.lineWidth = 2; c.stroke();
       }
     }
-
-    c.restore();
 
     /* 유리 테두리 */
     c.strokeStyle = 'rgba(130,180,205,0.7)';
