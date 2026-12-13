@@ -312,8 +312,8 @@
       }
     }
 
-    /* 기포 */
-    if (m !== 'ice') {
+    /* 기포는 끓는 수증기 상태에서만 */
+    if (m === 'steam') {
       for (var bi = 0; bi < bubbles.length; bi++) {
         var bb = bubbles[bi];
         c.beginPath();
@@ -398,7 +398,7 @@
       }
     }
 
-    if (m !== 'ice') {
+    if (m === 'steam') {
       for (var b = 0; b < bubbles.length; b++) {
         var bb = bubbles[b];
         bb.y -= bb.sp * dt * 0.05;
