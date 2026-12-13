@@ -10,40 +10,16 @@
 
   /* ── 음원 목록 ───────────────────────────── */
   var SONG_LYRICS = [
-    { label: '1절', lines: ['아침 햇살 반짝반짝', '우리 모두 안녕 안녕', '하하호호 웃음 가득', '우리들의 여광!'] },
-    { label: '2절', lines: ['그림책도 쏙쏙 보고', '숲속에서 폴짝폴짝', '조금씩 함께 자라요', '사랑 가득 여광!'] },
-    { label: '후렴', lines: ['반짝반짝 안녕 안녕', '웃음 가득 여광!', '함께 자라요 사랑 가득', '우리들의 여광!'] },
-    { label: '브리지', lines: ['작은 손을 맞잡고 함께 노래 불러요', '오늘도 내일도 사랑 가득 자라요'] },
-    { label: '후렴', lines: ['반짝반짝 안녕 안녕', '웃음 가득 여광!', '함께 자라요 사랑 가득', '우리들의 여광!'] }
+    { label: '1절', lines: ['아침 햇살 반기는 우리 여광 어린이집', '조그만 발걸음이 씩씩하게 모이네', '꽃잎처럼 피어나고 열매처럼 자라며', '서로 다른 빛깔로 예쁜 무지개 되죠'] },
+    { label: '후렴', lines: ['반짝반짝 빛나는 우리 여광 친구들', '마음껏 놀고 웃으며 내일을 그려요', '함께라 더 행복한 우리 여광 어린이집', '사랑의 노래 불러요 영원히 빛나요'] }
   ];
 
   var TRACKS = [
     {
-      id: 'song1', tab: 'song', no: 1, title: '반짝반짝 여광',
+      id: 'song1', tab: 'song', no: 1, title: '우리 여광 친구들',
       kind: '공식 원가', sub: '우리 원의 노래 · 함께 불러요',
-      file: 'audio/song1_main.mp3', dur: 120, lyricsKind: '가사',
-      note: '우리 원 공식 원가입니다. 아침 인사하며, 함께 부르며 불러 보세요.',
-      lyrics: SONG_LYRICS
-    },
-    {
-      id: 'song2', tab: 'song', no: 2, title: '반짝반짝 여광 (신나는 율동)',
-      kind: '율동 버전', sub: '몸을 들썩들썩 · 신나게',
-      file: 'audio/song2_dance.mp3', dur: 120, lyricsKind: '가사',
-      note: '신나는 율동 버전이에요. 손뼉 치며, 폴짝폴짝 뛰며 불러 보세요.',
-      lyrics: SONG_LYRICS
-    },
-    {
-      id: 'song3', tab: 'song', no: 3, title: '반짝반짝 여광 (포근한 어쿠스틱)',
-      kind: '어쿠스틱 버전', sub: '조용한 오후 · 포근하게',
-      file: 'audio/song3_acoustic.mp3', dur: 120, lyricsKind: '가사',
-      note: '포근한 어쿠스틱 버전이에요. 낮잠 전, 조용한 시간에 어울립니다.',
-      lyrics: SONG_LYRICS
-    },
-    {
-      id: 'song4', tab: 'song', no: 4, title: '반짝반짝 여광 (반주 MR)',
-      kind: '함께 부르는 반주', sub: '노래 없이 · 우리 목소리로',
-      file: 'audio/song4_mr.mp3', dur: 99, lyricsKind: '가사',
-      note: '노래가 빠진 반주입니다. 아이들과 함께, 또는 혼자서도 불러 보세요.',
+      file: 'audio/song1_main.mp3', dur: 93, lyricsKind: '가사',
+      note: '우리 원 공식 원가입니다. 아침 인사하며 함께 불러 보세요. 마지막 후렴은 한 번 더 불러요.',
       lyrics: SONG_LYRICS
     },
     {
@@ -99,7 +75,7 @@
     }
   ];
 
-  var ORDER = { song: ['song1', 'song2', 'song3', 'song4'], story: ['story1', 'story2', 'story3'] };
+  var ORDER = { song: ['song1'], story: ['story1', 'story2', 'story3'] };
 
   function byId(id) {
     for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) return TRACKS[i];
