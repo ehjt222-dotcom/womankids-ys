@@ -3,17 +3,17 @@
   'use strict';
 
   var ITEMS = [
-    { id: 'leaf',  name: '나뭇잎',  emoji: '🍃', floats: true,
+    { id: 'leaf',  name: '나뭇잎',  josa: '은', emoji: '🍃', floats: true,
       why: '나뭇잎은 가볍고 넓적해서 물 위에 둥둥 떠요.' },
-    { id: 'duck',  name: '고무오리', emoji: '🦆', floats: true,
+    { id: 'duck',  name: '고무오리', josa: '는', emoji: '🦆', floats: true,
       why: '고무오리는 속이 비어 있고 가벼워서 떠요.' },
-    { id: 'stone', name: '돌멩이',  emoji: '🪨', floats: false,
+    { id: 'stone', name: '돌멩이',  josa: '는', emoji: '🪨', floats: false,
       why: '돌멩이는 물보다 무거워서 가라앉아요.' },
-    { id: 'coin',  name: '동전',    emoji: '🪙', floats: false,
+    { id: 'coin',  name: '동전',    josa: '은', emoji: '🪙', floats: false,
       why: '동전은 쇠로 만들어져 무거워서 가라앉아요.' },
-    { id: 'block', name: '나무블록', emoji: '🪵', floats: true,
+    { id: 'block', name: '나무블록', josa: '은', emoji: '🪵', floats: true,
       why: '나무는 물보다 가벼워서 물 위에 떴어요.' },
-    { id: 'spoon', name: '숟가락',  emoji: '🥄', floats: false,
+    { id: 'spoon', name: '숟가락',  josa: '은', emoji: '🥄', floats: false,
       why: '쇠 숟가락은 무거워서 물 아래로 가라앉아요.' }
   ];
 
@@ -68,7 +68,7 @@
 
     el.rc.className = 'result-card';
     el.rcIco.textContent = it.emoji;
-    el.rcTitle.textContent = it.name + '은(는) 어떻게 될까요?';
+    el.rcTitle.textContent = it.name + it.josa + ' 어떻게 될까요?';
     el.rcText.textContent = '먼저 생각해 보고, 아래 버튼을 눌러 보세요.';
   }
 
@@ -127,7 +127,7 @@
   function showResult(it, correct) {
     el.rc.className = 'result-card ' + (correct ? 'ok' : 'no');
     el.rcIco.textContent = it.floats ? '⭕' : '❌';
-    el.rcTitle.textContent = it.name + '은(는) ' + (it.floats ? '물에 떠요!' : '물에 가라앉아요!');
+    el.rcTitle.textContent = it.name + it.josa + ' ' + (it.floats ? '물에 떠요!' : '물에 가라앉아요!');
     el.rcFlag.textContent = correct ? '정답이에요! 👏' : '아쉬워요! 이제 알았지요?';
     el.rcText.textContent = it.why;
   }
