@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>여광 AI 보육노트</title>
+<meta name="description" content="관찰일지·일일 보육평가·주간보육일지·발달평가·알림장까지, 오늘 있었던 일을 키워드로 담으면 따뜻한 초안을 만들어 주는 교직원 보육기록 도우미예요.">
+<link rel="canonical" href="https://ehjt222-dotcom.github.io/womankids-ys/care-note/">
+<meta name="theme-color" content="#FAF6F0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="국공립 여성의광장어린이집">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여광 AI 보육노트 | 국공립 여성의광장어린이집">
+<meta property="og:description" content="관찰일지·일일 보육평가·주간보육일지·발달평가·알림장까지, 오늘 있었던 일을 키워드로 담으면 따뜻한 초안을 만들어 주는 교직원 보육기록 도우미예요.">
+<meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/care-note/">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/care-note/og-care-note.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="여광 AI 보육노트 — 여광이와 포근이 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여광 AI 보육노트 | 국공립 여성의광장어린이집">
+<meta name="twitter:description" content="관찰일지·일일 보육평가·주간보육일지·발달평가·알림장까지, 오늘 있었던 일을 키워드로 담으면 따뜻한 초안을 만들어 주는 교직원 보육기록 도우미예요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/care-note/og-care-note.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+  :root{
+    --bg:#FAF6F0;
+    --bg-2:#F3ECE1;
+    --paper:#FFFCF6;
+    --paper-2:#FBF5EA;
+    --card:#FFFFFF;
+    --ink:#4A3B32;
+    --ink-2:#7A6A5D;
+    --ink-3:#A2937F;
+    --line:#E8DCC9;
+    --line-2:#DCCEB8;
+    --sage:#6B8E6E;
+    --sage-soft:#E9EFE6;
+    --amber:#D99B4E;
+    --amber-soft:#FBEEDB;
+    --amber-ink:#7A4E12;
+    --rose:#C9714E;
+    --shadow:0 10px 28px rgba(74,59,50,.08);
+    --shadow-sm:0 3px 10px rgba(74,59,50,.06);
+    --r-lg:24px;
+    --r-md:18px;
+    --r-sm:12px;
+    --tape:rgba(217,155,78,.28);
+    --rule:rgba(74,59,50,.055);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#181513;
+      --bg-2:#221D19;
+      --paper:#241F1B;
+      --paper-2:#2A241F;
+      --card:#2B2521;
+      --ink:#F2E9DD;
+      --ink-2:#C4B6A6;
+      --ink-3:#968778;
+      --line:#3B332C;
+      --line-2:#4A4038;
+      --sage:#9DBC9F;
+      --sage-soft:#2C352C;
+      --amber:#E7B269;
+      --amber-soft:#3A2E1F;
+      --amber-ink:#F3D7AE;
+      --rose:#E09577;
+      --shadow:0 10px 28px rgba(0,0,0,.34);
+      --shadow-sm:0 3px 10px rgba(0,0,0,.26);
+      --tape:rgba(231,178,105,.22);
+      --rule:rgba(255,240,220,.055);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:15px;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.jua{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.01em}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+  a{color:var(--sage);text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .brand{
+    display:flex;align-items:center;gap:8px;
+    padding:14px 18px 6px;
+    font-family:Jua,sans-serif;font-size:19px;letter-spacing:-.01em;
+  }
+  .brand .dot{
+    width:30px;height:30px;border-radius:10px;
+    background:linear-gradient(150deg,#EAF0E4,#F7E7CD);
+    display:grid;place-items:center;font-size:16px;
+    box-shadow:inset 0 0 0 1px var(--line);
+  }
+  .brand small{
+    font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--ink-3);
+    font-weight:600;letter-spacing:.02em;margin-left:2px;line-height:1.2;
+  }
+  nav.tabs{display:flex;gap:6px;padding:4px 14px 0;overflow-x:auto;scrollbar-width:none}
+  nav.tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:0;background:none;
+    padding:9px 12px 11px;border-radius:12px 12px 0 0;
+    color:var(--ink-3);font-size:14px;font-weight:700;
+    position:relative;white-space:nowrap;
+  }
+  .tab[aria-selected="true"]{color:var(--ink)}
+  .tab[aria-selected="true"]::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;
+    border-radius:3px;background:var(--amber);
+  }
+
+  main{padding-top:18px}
+  section[hidden]{display:none!important}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    border-radius:var(--r-lg);
+    background:linear-gradient(135deg,#FBF3E6 0%,#F5EEDF 52%,#EDF0E5 100%);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow-sm);
+    padding:22px 20px 0;
+    display:grid;grid-template-columns:1fr;gap:6px;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(135deg,#2C2620 0%,#2A2A21 60%,#262C26 100%)}
+  }
+  .hero::before{ /* masking tape */
+    content:"";position:absolute;top:0;left:34px;width:82px;height:15px;
+    background:var(--tape);transform:rotate(-3.5deg);border-radius:2px;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;color:var(--sage);
+    background:var(--sage-soft);border-radius:999px;padding:4px 10px;
+    width:fit-content;letter-spacing:.01em;
+  }
+  .hero h1{
+    font-size:clamp(23px,6.2vw,31px);line-height:1.34;margin:10px 0 8px;
+    color:var(--ink);
+  }
+  .hero p{font-size:13.5px;color:var(--ink-2);margin:0 0 10px;max-width:19em}
+  .hero .mascots{
+    width:min(88%,330px);height:auto;justify-self:center;
+    margin:2px 0 -6px;display:block;
+    filter:drop-shadow(0 8px 14px rgba(74,59,50,.10));
+  }
+  @media (min-width:620px){
+    .hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:26px 24px 4px}
+    .hero .mascots{grid-column:2;grid-row:1/span 3;width:100%;max-width:340px;margin-bottom:-14px}
+  }
+
+  /* ---------- tool list ---------- */
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:26px 2px 12px}
+  .sec-head h2{font-size:19px;margin:0}
+  .sec-head .hint{font-size:11.5px;color:var(--ink-3);text-align:right;line-height:1.4}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (min-width:600px){.tools{grid-template-columns:repeat(3,1fr)}}
+  .tool{
+    text-align:left;border:1px solid var(--line);background:var(--card);
+    border-radius:var(--r-md);padding:13px 12px 12px;
+    display:flex;flex-direction:column;gap:3px;position:relative;
+    box-shadow:var(--shadow-sm);transition:transform .16s ease, box-shadow .16s ease, border-color .16s;
+    min-width:0;
+  }
+  .tool:active{transform:scale(.975)}
+  @media (hover:hover){.tool:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow)}}
+  .tool .no{
+    position:absolute;top:10px;right:11px;font-size:10px;font-weight:800;
+    color:var(--ink-3);font-family:Pretendard,sans-serif;letter-spacing:.04em;
+  }
+  .tool .ico{font-size:20px;line-height:1.2;margin-bottom:1px}
+  .tool .nm{font-family:Jua,sans-serif;font-size:15.5px;line-height:1.3;color:var(--ink);word-break:keep-all}
+  .tool .ds{font-size:11.5px;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+
+  /* ---------- form ---------- */
+  .backline{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .btn-ghost{
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+    border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;
+  }
+  .form-card{
+    border:1px solid var(--line);background:var(--paper);border-radius:var(--r-lg);
+    padding:18px 16px 16px;box-shadow:var(--shadow-sm);
+  }
+  .form-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .form-top .ico{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;
+    font-size:22px;background:var(--amber-soft);box-shadow:inset 0 0 0 1px var(--line);
+  }
+  .form-top h2{margin:0;font-size:20px;line-height:1.3}
+  .form-top p{margin:2px 0 0;font-size:12px;color:var(--ink-2);line-height:1.45;word-break:keep-all}
+  .field{margin-bottom:15px}
+  .field > .lb{
+    display:block;font-size:11.5px;font-weight:800;color:var(--ink-2);
+    letter-spacing:.02em;margin-bottom:7px;
+  }
+  .field > .lb .opt{font-weight:600;color:var(--ink-3);font-size:10.5px;margin-left:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink-2);
+    border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:600;
+    line-height:1.3;transition:.14s;white-space:nowrap;
+  }
+  .chip small{font-size:10px;font-weight:700;color:var(--ink-3);margin-left:3px}
+  .chip[aria-pressed="true"]{
+    background:var(--sage);border-color:var(--sage);color:#fff;
+    box-shadow:0 2px 8px rgba(107,142,110,.34);
+  }
+  .chip[aria-pressed="true"] small{color:rgba(255,255,255,.8)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:430px){.row2{grid-template-columns:1fr}}
+  .inp,textarea{
+    width:100%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    border-radius:var(--r-sm);padding:10px 12px;font-size:14px;font-family:inherit;
+    -webkit-appearance:none;appearance:none;
+  }
+  textarea{min-height:90px;resize:vertical;line-height:1.6}
+  .inp:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:-1px;border-color:var(--sage)}
+  .btn-main{
+    width:100%;border:0;border-radius:16px;padding:15px 16px;
+    background:linear-gradient(160deg,#E5AC5F,#D08F3F);
+    color:#3A2A14;font-family:Jua,sans-serif;font-size:16.5px;letter-spacing:.01em;
+    box-shadow:0 8px 18px rgba(208,143,63,.30);
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .btn-main:active{transform:translateY(1px)}
+
+  /* ---------- draft ---------- */
+  .draft-wrap{margin-top:18px}
+  .paper{
+    -webkit-user-select:text;user-select:text;
+    border:1px solid var(--line);border-radius:var(--r-lg);
+    background-color:var(--paper);
+    background-image:
+      repeating-linear-gradient(to bottom, transparent 0 24px, var(--rule) 24px 25px);
+    box-shadow:var(--shadow);
+    padding:18px 16px 20px 26px;
+    position:relative;overflow:hidden;
+  }
+  .paper::before{
+    content:"";position:absolute;top:0;bottom:0;left:15px;width:1px;
+    background:rgba(201,113,78,.32);
+  }
+  .paper-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding-bottom:10px;border-bottom:1px dashed var(--line-2);margin-bottom:12px;
+  }
+  .paper-top h3{margin:0;font-size:18px}
+  .paper-top .stamp{
+    font-size:10.5px;font-weight:800;color:var(--sage);
+    border:1px dashed var(--sage);border-radius:8px;padding:3px 8px;transform:rotate(-1.5deg);
+    white-space:nowrap;
+  }
+  .meta{display:grid;gap:3px;margin:0 0 14px;font-size:12.5px}
+  .meta div{display:flex;gap:6px}
+  .meta dt{color:var(--ink-3);font-weight:700;flex:0 0 62px}
+  .meta dd{margin:0;color:var(--ink-2);flex:1;min-width:0}
+  .sec{margin:0 0 16px}
+  .sec h4{
+    margin:0 0 5px;font-size:13px;color:var(--sage);font-weight:800;
+    letter-spacing:.01em;display:flex;align-items:center;gap:6px;
+  }
+  .sec h4::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);flex:0 0 5px}
+  .sec p{margin:0 0 5px;font-size:14px;line-height:1.8;color:var(--ink);word-break:keep-all}
+  .sec p.bul{padding-left:11px;text-indent:-11px}
+  .sec p.sub{padding-left:16px;font-size:13.5px;color:var(--ink-2)}
+  .sec p.big{font-family:Jua,sans-serif;font-size:19px;color:var(--ink)}
+  .draft-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn-act{
+    flex:1 1 auto;min-width:calc(50% - 4px);
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    border-radius:14px;padding:12px 10px;font-size:13.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn-act.save{background:var(--sage);border-color:var(--sage);color:#fff}
+  .btn-act.save.on{background:var(--sage);opacity:.85}
+  .btn-act.copy{background:var(--amber-soft);border-color:var(--amber);color:var(--amber-ink)}
+  .refine{
+    display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    margin-top:8px;padding:12px;border-radius:14px;
+    background:var(--sage-soft);color:var(--sage);font-size:13px;font-weight:800;
+    border:1px dashed rgba(107,142,110,.45);
+  }
+
+  /* ---------- saved ---------- */
+  .saved-item{
+    border:1px solid var(--line);background:var(--card);border-radius:var(--r-md);
+    padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow-sm);
+  }
+  .saved-head{display:flex;gap:9px;align-items:flex-start}
+  .saved-head .ico{font-size:17px;line-height:1.5}
+  .saved-head .t{flex:1;min-width:0}
+  .saved-head .t b{font-family:Jua,sans-serif;font-weight:400;font-size:15px;display:block}
+  .saved-head .t span{font-size:11.5px;color:var(--ink-3);display:block;line-height:1.5}
+  .saved-body{
+    -webkit-user-select:text;user-select:text;
+    margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);
+    font-size:13px;color:var(--ink-2);white-space:pre-wrap;line-height:1.75;
+    max-height:52vh;overflow:auto;word-break:keep-all;
+  }
+  .saved-acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .mini{
+    border:1px solid var(--line-2);background:var(--paper-2);color:var(--ink-2);
+    border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;
+  }
+  .mini.del{color:var(--rose);border-color:rgba(201,113,78,.42)}
+  .mini.ok{background:var(--rose);border-color:var(--rose);color:#fff}
+  .confirm-row{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--rose);font-weight:700}
+  .empty{
+    text-align:center;color:var(--ink-3);font-size:13px;padding:34px 18px;
+    border:1px dashed var(--line-2);border-radius:var(--r-md);background:var(--paper-2);
+  }
+
+  /* ---------- guide ---------- */
+  .guide-card{
+    border:1px solid var(--line);background:var(--paper);border-radius:var(--r-lg);
+    padding:18px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+  }
+  .guide-card h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:7px}
+  .guide-card p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2)}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{
+    counter-increment:s;position:relative;padding:0 0 12px 30px;font-size:13.5px;color:var(--ink-2);
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:21px;height:21px;border-radius:50%;background:var(--sage-soft);color:var(--sage);
+    font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  }
+  .steps li b{color:var(--ink);display:block;font-size:13.5px;margin-bottom:1px}
+  .tip{
+    background:var(--amber-soft);border-radius:14px;padding:12px 13px;margin:10px 0 0;
+    font-size:12.8px;color:var(--amber-ink);line-height:1.65;
+  }
+  .tip b{display:block;margin-bottom:2px}
+  .tiny{font-size:11.5px;color:var(--ink-3);line-height:1.6}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:var(--ink);color:var(--bg);
+    padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;
+    box-shadow:0 10px 24px rgba(0,0,0,.24);z-index:60;transition:.24s;
+    max-width:86vw;text-align:center;
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+  footer{text-align:center;font-size:11px;color:var(--ink-3);padding:26px 16px 8px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot">🌱</span>
+    여광 AI 보육노트
+    <small>국공립 여성의광장어린이집</small>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="화면 이동">
+    <button class="tab" role="tab" data-tab="tools" aria-selected="true">기록 도구</button>
+    <button class="tab" role="tab" data-tab="saved" aria-selected="false">내 기록함</button>
+    <button class="tab" role="tab" data-tab="guide" aria-selected="false">이용 안내</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 기록 도구 ===== -->
+  <section id="viewTools" role="tabpanel">
+    <div class="hero">
+      <span class="hero-eyebrow">선생님을 위한 기록 도우미</span>
+      <h1>선생님의 하루를,<br>따뜻한 기록으로.</h1>
+      <p>아이들과 함께한 소중한 순간, 여광이와 포근이가 기록을 도와드려요.</p>
+      <img class="mascots" src="mascots.png" alt="여광이와 포근이">
+    </div>
+
+    <div class="sec-head">
+      <h2>어떤 기록을 작성할까요?</h2>
+      <div class="hint">11가지 서류 ·<br>초안은 3초면 돼요</div>
+    </div>
+    <div class="tools" id="toolsGrid"></div>
+    <footer>초안은 선생님의 관찰을 돕는 씨앗이에요. 꼭 한 번 읽어 다듬어 주세요.</footer>
+  </section>
+
+  <!-- ===== 작성 화면 ===== -->
+  <section id="viewForm" role="tabpanel" hidden>
+    <div class="backline">
+      <button class="btn-ghost" id="backBtn">← 기록 도구</button>
+      <span class="tiny" id="formCrumb"></span>
+    </div>
+
+    <div class="form-card">
+      <div class="form-top">
+        <div class="ico" id="fnIco">🔍</div>
+        <div>
+          <h2 id="fnName">관찰일지</h2>
+          <p id="fnDesc"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lb">반 선택</span>
+        <div class="chips" id="banChips"></div>
+      </div>
+
+      <div class="field" id="extraField" hidden></div>
+
+      <div class="field row2">
+        <div>
+          <label class="lb" for="kidInput">원아명 <span class="opt">비우면 OO</span></label>
+          <input class="inp" id="kidInput" type="text" placeholder="예: 하늘" autocomplete="off">
+        </div>
+        <div>
+          <label class="lb" for="dateInput">날짜</label>
+          <input class="inp" id="dateInput" type="date">
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lb">오늘의 키워드 <span class="opt">눌러서 담기 · 여러 개 가능</span></span>
+        <div class="chips" id="kwChips"></div>
+      </div>
+
+      <div class="field">
+        <label class="lb" for="memoInput">메모 <span class="opt">있었던 일·아이의 말·준비물 등</span></label>
+        <textarea id="memoInput" placeholder="예: 블록으로 다리를 만들고 친구에게 '건너와'라고 말함. 오후에 겨울 그림책 읽음."></textarea>
+      </div>
+
+      <button class="btn-main" id="genBtn">✨ 따뜻한 초안 만들기</button>
+    </div>
+
+    <div class="draft-wrap" id="draftWrap" hidden>
+      <div class="paper">
+        <div class="paper-top">
+          <h3 id="draftTitle">관찰일지</h3>
+          <span class="stamp">여광 AI 보육노트</span>
+        </div>
+        <dl class="meta" id="draftMeta"></dl>
+        <div id="draftSections"></div>
+      </div>
+
+      <div class="draft-actions">
+        <button class="btn-act copy" id="copyBtn">📋 복사하기</button>
+        <button class="btn-act save" id="saveBtn">💾 내 기록함에 저장</button>
+      </div>
+      <p class="refine-note" id="refineLink" style="margin:10px 4px 0;padding:0;font-size:12px;line-height:1.6;color:var(--ink-3);text-align:center">💬 더 다듬기는 <b>피클 앱의 들꽃</b>에게 맡겨 주세요 — 초안을 복사해 보내면 자연스럽게 고쳐 드려요.</p>
+      <button class="btn-ghost" id="regenBtn" style="width:100%;margin-top:8px;padding:11px">🔄 다른 표현으로 다시 쓰기</button>
+    </div>
+  </section>
+
+  <!-- ===== 내 기록함 ===== -->
+  <section id="viewSaved" role="tabpanel" hidden>
+    <div class="sec-head">
+      <h2>내 기록함</h2>
+      <div class="hint" id="savedCount"></div>
+    </div>
+    <div id="savedList"></div>
+    <p class="tiny" style="margin-top:14px">저장한 기록은 이 보육노트 안에만 남아요. 필요 없는 기록은 [삭제]로 정리해 주세요.</p>
+  </section>
+
+  <!-- ===== 이용 안내 ===== -->
+  <section id="viewGuide" role="tabpanel" hidden>
+    <div class="guide-card">
+      <h3>🌿 3단계면 기록 끝</h3>
+      <ol class="steps">
+        <li><b>반과 아이를 고르세요</b>반과 원아명, 날짜를 정하면 그 연령에 맞는 문체로 써 드려요.</li>
+        <li><b>오늘 있었던 일을 눌러 담으세요</b>키워드를 누르면 초안에 그대로 반영되고, 메모에 아이의 말이나 특이사항을 적으면 문장에 섞여 들어가요.</li>
+        <li><b>초안을 다듬어 복사하세요</b>[📋 복사하기]로 키즈노트·한글·워드에 그대로 붙여넣으면 됩니다.</li>
+      </ol>
+    </div>
+
+    <div class="guide-card">
+      <h3>🖊️ 서류별로 이렇게 써요</h3>
+      <p><b>관찰일지</b> — 관찰 → 해석 → 지원 계획 순서로 나옵니다. 아이의 말이나 표정을 하나만 더 넣으면 훨씬 살아납니다.</p>
+      <p><b>일일 보육평가</b> — 하루의 놀이 흐름과 교사 지원, 다음 놀이 계획까지 한 장에 담깁니다.</p>
+      <p><b>주간보육일지 / 혼합반 주간일지</b> — 월~금 계획과 주간 평가가 함께 나와요. 혼합반은 연령별 기대와 통합 활동을 따로 적어 드립니다.</p>
+      <p><b>영유아 발달평가</b> — 다섯 영역(신체운동·건강, 의사소통, 사회관계, 예술경험, 자연탐구)으로 나누어 씁니다. 키워드를 누르면 그 영역에 반영돼요.</p>
+      <p><b>알림장</b> — 영아반은 인사·하루·먹기와 잠·가정 연계 순서로, 유아반은 놀이와 배움 중심으로 씁니다.</p>
+      <p><b>부모상담</b> — 영역별 질문과 교사 답변, 종합의견, 가정 협력까지 상담지 형식으로 나옵니다.</p>
+      <p><b>신입원아 적응일지</b> — 적응 단계(1~5단계)에 맞춰 오늘 모습과 앞으로의 계획을 적어 드려요.</p>
+      <p><b>보육과정 운영평가</b> — 계획과 실행, 영유아 반응, 개선 방향 순으로 정리합니다.</p>
+      <p><b>놀이패널 문구</b> — 부모님이 복도에서 30초에 읽는 짧은 글로 만들어 드려요. A4 1장 버전도 함께 나옵니다.</p>
+    </div>
+
+    <div class="guide-card">
+      <h3>📎 키즈노트·문서에 붙여넣기</h3>
+      <p>1. 초안 아래 <b>[📋 복사하기]</b>를 누릅니다.<br>
+         2. 키즈노트 알림장, 한글·워드, 노션 중 원하는 곳에 붙여넣습니다.<br>
+         3. 한글에서 줄 간격이 벌어지면 붙여넣기 후 <b>Ctrl+Shift+V</b>(서식 없이 붙여넣기)를 눌러 주세요.</p>
+      <div class="tip"><b>선생님, 이건 꼭 기억해 주세요</b>이 노트는 선생님의 관찰을 문장으로 정리해 주는 도우미예요. 초안만 그대로 내지 마시고, 아이의 실제 모습과 다른 부분은 꼭 고쳐 주세요. 아이의 이름·사진·연락처 같은 개인정보는 꼭 필요한 만큼만 적어 주세요.</div>
+    </div>
+
+    <div class="guide-card">
+      <h3>🌱 자료는 이렇게 쌓여요</h3>
+      <p>[💾 내 기록함에 저장]을 누른 기록은 이 보육노트의 <b>내 기록함</b>에 남습니다. 같은 아이의 지난 기록과 이어 보며 성장을 확인해 보세요.</p>
+      <p class="tiny">모든 초안은 휴대폰 안에서 만들어집니다. 인터넷이 느려도, 비행기 모드에서도 그대로 써요.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>여광 AI 원탁 회의실</title>
+<meta name="description" content="회의 주제를 적으면 창의 기획가·꼼꼼 검토가·학부모 시선·교사 시선이 의견을 모아 최종 기획안까지 정리해 주는 여광 AI 원탁 회의실이에요.">
+<link rel="canonical" href="https://ehjt222-dotcom.github.io/womankids-ys/roundtable/">
+<meta name="theme-color" content="#FAF7F2">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="국공립 여성의광장어린이집">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여광 AI 원탁 회의실 | 국공립 여성의광장어린이집">
+<meta property="og:description" content="회의 주제를 적으면 창의 기획가·꼼꼼 검토가·학부모 시선·교사 시선이 의견을 모아 최종 기획안까지 정리해 주는 여광 AI 원탁 회의실이에요.">
+<meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/roundtable/">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/roundtable/og-roundtable.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="여광 AI 원탁 회의실 — 여광이와 포근이 그림">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여광 AI 원탁 회의실 | 국공립 여성의광장어린이집">
+<meta name="twitter:description" content="회의 주제를 적으면 창의 기획가·꼼꼼 검토가·학부모 시선·교사 시선이 의견을 모아 최종 기획안까지 정리해 주는 여광 AI 원탁 회의실이에요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/roundtable/og-roundtable.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f5efe6;
+      --border: #e8dfd3;
+      --text: #2a2421;
+      --text-muted: #6f655e;
+      --accent: #7c5cbf;
+      --accent-soft: #f0eafb;
+      --accent-strong: #6242a8;
+      --coral: #e5735c;
+      --coral-soft: #fdece8;
+      --mint: #2f8f77;
+      --mint-soft: #e6f6f1;
+      --amber: #c97a16;
+      --amber-soft: #fef4e2;
+      --blue: #3470b8;
+      --blue-soft: #e9f2fc;
+      --shadow: 0 6px 22px rgba(42, 36, 33, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17151c;
+        --surface: #221f29;
+        --surface-soft: #2c2835;
+        --border: #383344;
+        --text: #f3eff8;
+        --text-muted: #ada5ba;
+        --accent: #a78bfa;
+        --accent-soft: #2f2647;
+        --accent-strong: #c4b5fd;
+        --coral: #f28b77;
+        --coral-soft: #3a2320;
+        --mint: #56c2a7;
+        --mint-soft: #1b362f;
+        --amber: #f3ae4b;
+        --amber-soft: #3a2c17;
+        --blue: #6aa6f0;
+        --blue-soft: #1b2c42;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero img {
+      width: 82px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 14px;
+      flex-shrink: 0;
+      background: var(--surface-soft);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-strong);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .layout {
+        grid-template-columns: 380px 1fr;
+      }
+      .composer {
+        position: sticky;
+        top: 16px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.15s ease;
+    }
+
+    .role-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .role-chip .r-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .role-chip .r-desc {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .quick-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 16px;
+    }
+
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .quick-chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(124, 92, 191, 0.28);
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .save-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--mint);
+      background: var(--mint-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .meetings-wrap {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meeting-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .meeting-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .meeting-tab.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .meeting-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meeting-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .meeting-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .view-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .opinions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 620px) {
+      .opinions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .opinion-card {
+      border-radius: 14px;
+      padding: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .opinion-card.creative { background: var(--accent-soft); }
+    .opinion-card.critic { background: var(--amber-soft); }
+    .opinion-card.parent { background: var(--coral-soft); }
+    .opinion-card.teacher { background: var(--mint-soft); }
+
+    .opinion-head {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .opinion-body {
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .review-box, .plan-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-block {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .info-block h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .info-block ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .info-block li + li {
+      margin-top: 5px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-danger {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--coral);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <img src="characters.png" alt="여광이와 포근이" />
+      <div>
+        <span class="hero-badge">국공립 여성의광장어린이집 · 들꽃</span>
+        <h1>🏛️ 여광 AI 원탁 회의실</h1>
+        <p>주제만 적어 보내시면 창의 기획가·꼼꼼 검토가·학부모·교사 시선으로 회의를 열어 최종 기획안을 여기에 담아 드려요.</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card composer">
+        <div class="section-title">
+          <span>새 회의 열기</span>
+          <span class="save-badge" id="draft-status">입력 대기</span>
+        </div>
+
+        <span class="sub-label">1. 회의실 구성</span>
+        <div class="mode-row">
+          <button type="button" class="mode-btn active" id="mode-all">원탁 회의실 (전체)</button>
+          <button type="button" class="mode-btn" id="mode-custom">역할 직접 고르기</button>
+        </div>
+
+        <div class="roles-grid" id="roles-grid">
+          <button type="button" class="role-chip active" data-role="creative">
+            <span class="r-name">💡 창의 기획가</span>
+            <span class="r-desc">새 아이디어 · 홍보 포인트</span>
+          </button>
+          <button type="button" class="role-chip active" data-role="critic">
+            <span class="r-name">🔍 꼼꼼 검토가</span>
+            <span class="r-desc">예산 · 안전 · 규정 체크</span>
+          </button>
+          <button type="button" class="role-chip active" data-role="parent">
+            <span class="r-name">👩‍👧 학부모 시선</span>
+            <span class="r-desc">감동 · 안내 가독성</span>
+          </button>
+          <button type="button" class="role-chip active" data-role="teacher">
+            <span class="r-name">👩‍🏫 교사 시선</span>
+            <span class="r-desc">준비 부담 · 원아 반응</span>
+          </button>
+        </div>
+
+        <span class="sub-label">2. 회의 주제</span>
+        <textarea id="topic-input" placeholder="예: 12월 크리스마스 행사와 연말 학부모 감사 인사 어떻게 하면 좋을까요?"></textarea>
+
+        <div class="quick-topics">
+          <button type="button" class="quick-chip" data-topic="12월 연말·크리스마스 행사 & 포토존 기획">🎄 크리스마스 행사</button>
+          <button type="button" class="quick-chip" data-topic="2026학년도 신입원아 적응 프로그램 & 안내문 개선">🌱 신입 적응 프로그램</button>
+          <button type="button" class="quick-chip" data-topic="12월 인스타그램·블로그 학부모 유입 홍보 전략">📸 인스타·블로그 홍보</button>
+          <button type="button" class="quick-chip" data-topic="12월 10일 SEL 부모교육 강의 구성 및 질의응답 준비">💬 부모교육 강의안</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="start-btn" style="font-family:inherit">📋 주제 복사해 들꽃에게 보내기</button>
+
+        <p class="hint">웹에서는 버튼을 눌러 주제와 참여 역할을 복사한 뒤, 피클 앱의 들꽃에게 붙여넣어 보내면 원탁 회의를 열어 회의록을 정리해 드려요. 적은 주제는 이 기기에 자동 저장돼요.</p>
+      </section>
+
+      <section class="meetings-wrap">
+        <div class="meeting-tabs" id="meeting-tabs"></div>
+        <article class="card" id="meeting-detail"></article>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_MEETING = {
+      id: "sample_xmas_2026",
+      title: "12월 크리스마스 행사 & 연말 학부모 감사 인사 기획 (예시)",
+      date: "2026-12-03",
+      roles: ["creative", "critic", "parent", "teacher"],
+      opinions: {
+        creative: "현관에 여광이·포근이 겨울 일러스트 포토존을 두고, 아이들이 직접 고른 그림책 한 권씩을 '산타의 그림책 선물'로 건네면 우리 원 교육철학과 자연스럽게 이어져요.",
+        critic: "12월 11일 신입학부모 상담(4건)과 연수구 연찬회 일정이 겹치므로, 행사 준비는 전날 오후까지 끝내고 당일 오전 30분~40분 내외의 밀도 있는 프로그램으로 잡아야 안전해요.",
+        parent: "부모님들은 거창한 행사보다 아이가 웃는 사진 한 장과 선생님의 짧은 연말 손편지에 가장 큰 감동을 받아요. 등·하원 시 포토존에서 바로 찍어 가실 수 있으면 만족도가 높아요.",
+        teacher: "연습 부담이 큰 발표회 대신 평소 놀이(그림책·요리·캐럴 율동)를 자연스럽게 녹이면 교사 준비 피로도를 줄이면서도 아이들이 즐겁게 참여할 수 있어요."
+      },
+      review: [
+        "포토존은 재활용 가능한 가벼운 배너·소품으로 구성해 예산과 철거 부담을 낮추기로 보완",
+        "12월 11일 오후 상담 및 연찬회 동선과 겹치지 않도록 오전 10:00~10:50에 메인 활동을 마무리",
+        "인스타그램·블로그 연말 후기용 사진 촬영 시 원아 얼굴 가림(모자이크/스티커) 기준을 사전에 통일"
+      ],
+      plan: [
+        "컨셉: 「여광이·포근이와 함께하는 따뜻한 그림책 크리스마스」",
+        "오전 10:00~10:50: 반별 캐럴 율동 놀이 → 산타 그림책 선물 전달 → 포토존 기념촬영",
+        "하원 시: 교사 손글씨 감사 카드 1장 + 원아 개별 사진 1장 가정 전달",
+        "홍보: 당일 오후 여광이·포근이 카드뉴스 형태로 인스타·블로그에 따뜻한 연말 인사 게시"
+      ]
+    };
+
+    const ROLE_META = {
+      creative: { label: "💡 창의 기획가", cls: "creative" },
+      critic: { label: "🔍 꼼꼼 검토가", cls: "critic" },
+      parent: { label: "👩‍👧 학부모 시선", cls: "parent" },
+      teacher: { label: "👩‍🏫 교사 시선", cls: "teacher" }
+    };
+
+    const topicInput = document.getElementById("topic-input");
+    const draftStatus = document.getElementById("draft-status");
+    const modeAllBtn = document.getElementById("mode-all");
+    const modeCustomBtn = document.getElementById("mode-custom");
+    const roleChips = Array.from(document.querySelectorAll(".role-chip"));
+    const meetingTabsEl = document.getElementById("meeting-tabs");
+    const meetingDetailEl = document.getElementById("meeting-detail");
+
+    let activeMeetingId = null;
+    let activeView = "opinions";
+
+    function loadRolesFromStorage() {
+      const raw = localStorage.getItem("yg_draft_roles");
+      if (!raw) return ["creative", "critic", "parent", "teacher"];
+      const list = raw.split(",").filter(r => ROLE_META[r]);
+      return list.length ? list : ["creative", "critic", "parent", "teacher"];
+    }
+
+    function applyRolesUI(roles, persist) {
+      roleChips.forEach(chip => {
+        const r = chip.dataset.role;
+        chip.classList.toggle("active", roles.includes(r));
+      });
+      const isAll = roles.length === 4;
+      modeAllBtn.classList.toggle("active", isAll);
+      modeCustomBtn.classList.toggle("active", !isAll);
+      if (persist) {
+        localStorage.setItem("yg_draft_roles", roles.join(","));
+      }
+    }
+
+    function getSelectedRoles() {
+      const selected = roleChips
+        .filter(c => c.classList.contains("active"))
+        .map(c => c.dataset.role);
+      return selected.length ? selected : ["creative", "critic", "parent", "teacher"];
+    }
+
+    function getMeetings() {
+      const idsRaw = localStorage.getItem("yg_meeting_ids");
+      if (idsRaw === null) {
+        return [SAMPLE_MEETING];
+      }
+      const ids = idsRaw.split(",").map(s => s.trim()).filter(Boolean);
+      const list = [];
+      for (const id of ids) {
+        const raw = localStorage.getItem("yg_meeting_" + id);
+        if (raw) {
+          try { list.push(JSON.parse(raw)); } catch (e) {}
+        }
+      }
+      if (!list.length) return [SAMPLE_MEETING];
+      return list;
+    }
+
+    function renderMeetings() {
+      const meetings = getMeetings();
+      if (!activeMeetingId || !meetings.some(m => m.id === activeMeetingId)) {
+        activeMeetingId = meetings[0].id;
+      }
+
+      meetingTabsEl.innerHTML = "";
+      meetings.forEach(m => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "meeting-tab" + (m.id === activeMeetingId ? " active" : "");
+        btn.textContent = (m.title.length > 18 ? m.title.slice(0, 18) + "…" : m.title);
+        btn.addEventListener("click", () => {
+          activeMeetingId = m.id;
+          renderMeetings();
+        });
+        meetingTabsEl.appendChild(btn);
+      });
+
+      const current = meetings.find(m => m.id === activeMeetingId);
+      const roleBadges = (current.roles || ["creative", "critic", "parent", "teacher"])
+        .map(r => ROLE_META[r]?.label || r)
+        .join(" · ");
+
+      let bodyHtml = "";
+      if (activeView === "opinions") {
+        const cards = (current.roles || ["creative", "critic", "parent", "teacher"]).map(r => {
+          const meta = ROLE_META[r] || { label: r, cls: "creative" };
+          const text = (current.opinions && current.opinions[r]) || "의견이 정리되지 않았어요.";
+          return `
+            <div class="opinion-card ${meta.cls}">
+              <div class="opinion-head">${meta.label}</div>
+              <p class="opinion-body">${escapeHtml(text)}</p>
+            </div>
+          `;
+        }).join("");
+        bodyHtml = `<div class="opinions-grid">${cards}</div>`;
+      } else if (activeView === "review") {
+        const items = (current.review || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+        bodyHtml = `
+          <div class="review-box">
+            <div class="info-block">
+              <h4>🔄 상호 검토 · 보완 포인트</h4>
+              <ul>${items}</ul>
+            </div>
+          </div>
+        `;
+      } else {
+        const items = (current.plan || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
+        bodyHtml = `
+          <div class="plan-box">
+            <div class="info-block">
+              <h4>🎯 최종 기획안 & 실행 체크</h4>
+              <ul>${items}</ul>
+            </div>
+          </div>
+        `;
+      }
+
+      const isSample = current.id === SAMPLE_MEETING.id;
+      meetingDetailEl.innerHTML = `
+        <div class="meeting-header">
+          <div>
+            <h2 class="meeting-title">${escapeHtml(current.title)}</h2>
+            <div class="meeting-meta">
+              <span>📅 ${escapeHtml(current.date || "")}</span>
+              <span>👥 ${escapeHtml(roleBadges)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="view-tabs">
+          <button type="button" class="view-tab ${activeView === "opinions" ? "active" : ""}" data-view="opinions">1. 역할별 의견</button>
+          <button type="button" class="view-tab ${activeView === "review" ? "active" : ""}" data-view="review">2. 상호 보완</button>
+          <button type="button" class="view-tab ${activeView === "plan" ? "active" : ""}" data-view="plan">3. 최종 기획안</button>
+        </div>
+
+        ${bodyHtml}
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="toggle-text-btn">📄 복사할 전체 텍스트 보기</button>
+          ${isSample ? "" : `<button type="button" class="btn-danger" id="delete-btn">🗑️ 이 회의록 지우기</button>`}
+        </div>
+        <pre id="plain-summary" style="display:none; margin-top:12px; padding:12px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-family:inherit; font-size:12.5px; white-space:pre-wrap; user-select:text; -webkit-user-select:text;"></pre>
+      `;
+
+      meetingDetailEl.querySelectorAll(".view-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          activeView = tab.dataset.view;
+          renderMeetings();
+        });
+      });
+
+      const toggleTextBtn = document.getElementById("toggle-text-btn");
+      const plainSummaryEl = document.getElementById("plain-summary");
+      toggleTextBtn.addEventListener("click", () => {
+        const isHidden = plainSummaryEl.style.display === "none";
+        if (isHidden) {
+          plainSummaryEl.textContent = [
+            `[${current.title}] (${current.date || ""})`,
+            "",
+            "1. 역할별 의견",
+            ...(current.roles || []).map(r => `- ${ROLE_META[r]?.label || r}: ${(current.opinions && current.opinions[r]) || ""}`),
+            "",
+            "2. 상호 검토 · 보완",
+            ...(current.review || []).map(x => `- ${x}`),
+            "",
+            "3. 최종 기획안",
+            ...(current.plan || []).map(x => `- ${x}`)
+          ].join("\n");
+          plainSummaryEl.style.display = "block";
+          toggleTextBtn.textContent = "▲ 전체 텍스트 접기";
+        } else {
+          plainSummaryEl.style.display = "none";
+          toggleTextBtn.textContent = "📄 복사할 전체 텍스트 보기";
+        }
+      });
+
+      const delBtn = document.getElementById("delete-btn");
+      if (delBtn) {
+        delBtn.addEventListener("click", () => {
+          const idsRaw = localStorage.getItem("yg_meeting_ids") || "";
+          const nextIds = idsRaw.split(",").map(s => s.trim()).filter(id => id && id !== current.id);
+          localStorage.removeItem("yg_meeting_" + current.id);
+          localStorage.setItem("yg_meeting_ids", nextIds.join(","));
+          activeMeetingId = null;
+          renderMeetings();
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Initialize draft UI from storage without writing on load
+    const savedTopic = localStorage.getItem("yg_draft_topic");
+    if (savedTopic) {
+      topicInput.value = savedTopic;
+      draftStatus.textContent = "주제 저장됨";
+    }
+    applyRolesUI(loadRolesFromStorage(), false);
+    renderMeetings();
+
+    topicInput.addEventListener("input", () => {
+      localStorage.setItem("yg_draft_topic", topicInput.value);
+      draftStatus.textContent = topicInput.value.trim() ? "자동 저장됨" : "입력 대기";
+    });
+
+    modeAllBtn.addEventListener("click", () => {
+      applyRolesUI(["creative", "critic", "parent", "teacher"], true);
+    });
+
+    modeCustomBtn.addEventListener("click", () => {
+      modeAllBtn.classList.remove("active");
+      modeCustomBtn.classList.add("active");
+    });
+
+    roleChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        chip.classList.toggle("active");
+        const selected = getSelectedRoles();
+        applyRolesUI(selected, true);
+      });
+    });
+
+    document.querySelectorAll(".quick-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        topicInput.value = btn.dataset.topic;
+        localStorage.setItem("yg_draft_topic", topicInput.value);
+        draftStatus.textContent = "자동 저장됨";
+      });
+    });
+
+    /* 웹 판: prompt: 링크 대신 주제·역할을 복사해 피클 앱의 들꽃에게 보내도록 안내 */
+    function webCopy(text, done) {
+      var fallback = function () {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+      } catch (e) { fallback(); }
+    }
+
+    document.getElementById("start-btn").addEventListener("click", () => {
+      var topic = topicInput.value.trim();
+      if (!topic) {
+        draftStatus.textContent = "주제를 적어 주세요";
+        topicInput.focus();
+        return;
+      }
+      var roles = getSelectedRoles().join(",");
+      var roleNames = getSelectedRoles().map(r => (ROLE_META[r] ? ROLE_META[r].label : r)).join(", ");
+      var msg = "여광 AI 원탁 회의실에 적은 주제로 원탁 회의를 시작해 주세요.\n"
+        + "· 주제: " + topic + "\n"
+        + "· 참여 역할: " + roleNames;
+      localStorage.setItem("yg_draft_topic", topicInput.value);
+      localStorage.setItem("yg_draft_roles", roles);
+      webCopy(msg, () => {
+        draftStatus.textContent = "주제 복사됨";
+        var hint = document.querySelector(".hint");
+        if (hint) hint.textContent = "주제와 참여 역할을 복사했어요. 피클 앱의 들꽃에게 붙여넣어 보내면 원탁 회의록을 정리해 드려요.";
+      });
+    });
+  </script>
+</body>
+</html>
