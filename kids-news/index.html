@@ -11,17 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="국공립 여성의광장어린이집">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="여광 5분 키즈 뉴스 · 제4회 (12월 19일 토요일)">
-<meta property="og:description" content="쌍둥이 당나귀 · 깔깔 예술 행성 · 지구 작별 사진 · 빛나는 나무 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta property="og:title" content="여광 5분 키즈 뉴스 · 제5회 (12월 20일 일요일)">
+<meta property="og:description" content="카피바라 일곱 마리 · 도심 박쥐 · 우주의 첫 별 · 라면 크리스마스 트리 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
 <meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/">
-<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-19.jpg">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-20.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="여광 5분 키즈 뉴스 — 여광이와 포근이의 아침 방송 그림">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제4회 (12월 19일 토요일)">
-<meta name="twitter:description" content="쌍둥이 당나귀 · 깔깔 예술 행성 · 지구 작별 사진 · 빛나는 나무 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
-<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-19.jpg">
+<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제5회 (12월 20일 일요일)">
+<meta name="twitter:description" content="카피바라 일곱 마리 · 도심 박쥐 · 우주의 첫 별 · 라면 크리스마스 트리 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-20.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -473,6 +473,77 @@
    방송 목록  ← 새 회차는 이 배열 맨 앞에 추가합니다.
    ───────────────────────────────────────────── */
 const EPISODES = [
+  {
+    date: "2026-12-20",
+    weekday: "일요일",
+    no: 5,
+    length: "4분 14초",
+    audio: "ep-2026-12-20.mp3",
+    thumb: "thumb-2026-12-20.jpg",
+    summary: "카피바라 일곱 마리 · 도심 박쥐 · 우주의 첫 별 · 라면 크리스마스 트리",
+    weather: {
+      icon: "🌤️",
+      main: "대체로 맑음 · -5~3℃",
+      tip: "패딩에 목도리·장갑·모자까지 단단히 챙겨요. 미세먼지는 좋음",
+      air: true
+    },
+    items: [
+      { tag: "동물", title: "네덜란드 동물원에 아기 카피바라 일곱 마리가 태어났어요",
+        body: "네덜란드 암스테르담 동물원에서 카피바라 일곱 마리가 태어났어요. 세상에서 가장 큰 설치류인 카피바라는 보통 세 네 마리를 낳는데, 일곱은 아주 큰 무리예요." },
+      { tag: "자연", title: "서울 아파트 방충망에 박쥐가 이틀 동안 매달려 있었어요",
+        body: "서울 한복판 아파트 방충망에 박쥐가 이틀 동안 쉬다가 새벽에 날아갔어요. 박쥐는 하룻밤에 모기와 나방 같은 곤충을 수천 마리 잡아먹는 도심 해충 사냥꾼이에요." },
+      { tag: "우주", title: "제임스웹 망원경이 우주의 첫 번째 별을 찾았어요",
+        body: "미국 항공우주국의 제임스웹 망원경이 우주가 태어나고 사억 사천만 년 뒤의 은하 ‘헤베’를 봤어요. 수소와 헬륨만으로 된 첫 세대 별이 이곳에 가득할 가능성이 크대요." },
+      { tag: "이웃", title: "용인 어린이집 아이들이 라면으로 크리스마스 트리를 만들었어요",
+        body: "용인 수지구 시립어린이집 여섯 곳 아이들이 라면 이천사백 개를 모아 크리스마스 트리처럼 쌓았어요. 사흘 동안 구청 로비에 전시된 라면은 어려운 이웃에게 전달돼요." }
+    ],
+    script: `여광이: 안녕하세요! 여광 어린이집 친구들, 만나서 반가워요. 여광 오 분 키즈 뉴스, 여광이예요.
+포근이: 안녕하세요, 저는 포근이예요. 여광이야, 일요일엔 어떤 신기한 소식이 있어?
+여광이: 오늘은 네 가지 소식이에요. 카피바라 일곱 마리, 도심 속 박쥐, 우주의 첫 번째 별, 라면 크리스마스 트리까지요.
+포근이: 와, 궁금해요. 첫 소식부터 들려주세요!
+여광이: 첫 번째는 동물 소식이에요. 네덜란드 암스테르담 동물원 아르티스에서 카피바라 일곱 마리가 태어났어요. 이번 주 월요일에 태어나서 첫 영상이 공개됐어요.
+포근이: 카피바라는 어떤 동물이에요?
+여광이: 카피바라는 세상에서 가장 큰 설치류예요. 쥐나 다람쥐와 친척인데 몸집이 아주 커요. 보통은 세 네 마리를 낳는데, 일곱 마리는 아주 큰 무리예요. 아빠와 엄마는 지난 여름에 처음 만났대요.
+포근이: 아기들은 벌써 걸을 수 있어요?
+여광이: 네, 태어난 지 며칠 만에 벌써 혼자 달리고 헤엄도 친대요. 아직은 실내에 있어서 구경은 못 하지만, 크리스마스 방학 때쯤 밖으로 나올 것 같아요.
+포근이: 카피바라 가족, 건강하게 자라면 좋겠어요. 두 번째 소식은요?
+여광이: 두 번째는 자연 소식이에요. 서울 한복판 아파트 방충망에 박쥐 한 마리가 이틀 동안 매달려 있었어요. 사진을 본 전문가는 안주애기박쥐일 것으로 추정했어요.
+포근이: 박쥐라니, 무섭지 않아요?
+여광이: 아니요. 박쥐는 하룻밤에 모기나 나방 같은 곤충을 수천 마리씩 잡아먹는 도심 해충 사냥꾼이에요. 낮에는 새가, 밤에는 박쥐가 곤충 수를 조절해 줘요.
+포근이: 그 박쥐는 어떻게 됐어요?
+여광이: 겨울잠을 자듯 꼼짝도 안 하다가, 이틀째 밤에 날개를 다듬고 새벽 두 시 반쯤 스스로 날아갔어요. 올해는 십이월이 따뜻해서 더 자주 보일 수 있어요.
+포근이: 박쥐를 보면 어떻게 해요?
+여광이: 만지지 말고 멀리서 지켜보다가, 오래 꼼짝하지 않으면 야생동물구조센터에 알려 주면 돼요.
+포근이: 재미있는 소식이에요! 세 번째 소식도 들려주세요.
+여광이: 세 번째는 우주예요. 미국 항공우주국의 제임스웹 우주망원경이 ‘헤베’라는 아주 오래된 은하를 봤어요.
+포근이: 헤베가 뭐예요?
+여광이: 우주가 태어나고 사억 사천만 년쯤 뒤에 있던 은하예요. 이름은 그리스 신화에 나오는 젊음의 여신 이름을 땄어요.
+포근이: 거기서 무엇을 찾았어요?
+여광이: 우주에서 처음 태어난 ‘첫 세대 별’이 가득할 가능성이 크대요. 이 별들은 수소와 헬륨만으로 만들어졌어요. 철이나 산소 같은 무거운 원소가 없어요.
+포근이: 별에도 첫째, 둘째가 있어요?
+여광이: 네! 첫 세대 별은 평균이 태양보다 백 배 넘게 무거울 수 있어요. 아주 밝고 강한 빛을 내요. 별들은 두 무리로 모여 있었고, 연구진은 첫 별도 무리 지어 태어났다는 걸 처음으로 본 거예요. 이 별들이 폭발하며 퍼뜨린 무거운 원소는 나중에 태어난 별들의 재료가 됐어요.
+포근이: 대단해요! 마지막 소식은요?
+여광이: 마지막은 우리 어린이집 친구들처럼, 아이들이 만든 따뜻한 소식이에요.
+포근이: 아이들이 뭘 했어요?
+여광이: 경기도 용인 수지구의 시립어린이집 여섯 곳 아이들이 라면을 모았어요. 학부모님과 선생님들도 함께했어요.
+포근이: 라면으로 뭘 했어요?
+여광이: 예순 상자, 약 이천사백 개의 라면을 커다란 크리스마스 트리처럼 쌓았어요. 지난 십육 일부터 사흘 동안 수지구청 로비에 전시됐고, 이 라면은 어려운 이웃에게 전달돼요.
+포근이: 멋지다! 우리 어린이집 친구들도 할 수 있겠어요?
+여광이: 그럼요. 작은 정성도 모이면 큰 사랑이 돼요.
+포근이: 이제 오늘 날씨도 알려 주세요.
+여광이: 오늘 우리 동네 동춘동은 아침에 영하 오 도, 낮에는 삼 도예요. 하늘은 대체로 맑고, 비나 눈은 오지 않아요.
+여광이: 패딩에 목도리, 장갑, 모자까지 단단히 챙겨요. 미세먼지는 좋음이에요.
+포근이: 오늘 네 가지 소식, 기억나요? 카피바라 일곱 마리, 도심 속 박쥐, 우주의 첫 번째 별, 라면 크리스마스 트리였어요.
+여광이: 오늘은 일요일이에요. 한 주 동안 참 잘했어요. 가족과 따뜻하게 보내고, 즐겁게 놀아 봐요.
+포근이: 그럼 내일 만나요. 안녕!
+여광이: 여광 오 분 키즈 뉴스였습니다. 안녕!`,
+    sources: [
+      { name: "AT5 · Eerste beelden van pasgeboren capibara's in Artis(2026.12.19)", url: "https://www.at5.nl/artikelen/241759/eerste-beelden-van-pasgeboren-capibaras-in-artis" },
+      { name: "MBC 뉴스데스크 · [지구한바퀴] 서울 사는 박쥐…하룻밤 벌레 수천 마리 잡는 '도심 해충 사냥꾼'(2026.12.19)", url: "https://imnews.imbc.com/replay/2026/nwdesk/article/10001813_37004.html" },
+      { name: "NASA · Evidence Stacks Up: NASA’s Webb Details Some of First Stars to Form(2026.12.18)", url: "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/" },
+      { name: "아이뉴스24 · 고사리 손으로 쌓아 올린 큰 사랑…수지구에 전해진 ‘사랑의 라면트리’(2026.12.19)", url: "https://www.inews24.com/view/2039279" }
+    ]
+  },
   {
     date: "2026-12-19",
     weekday: "토요일",
