@@ -11,17 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="국공립 여성의광장어린이집">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="여광 5분 키즈 뉴스 · 제6회 (12월 21일 월요일)">
-<meta property="og:description" content="아기 피그미하마 니쿠마루 · 밤하늘 빛 기둥 · 공기로 만든 플라스틱 · 목소리 음악대 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta property="og:title" content="여광 5분 키즈 뉴스 · 제7회 (12월 22일 화요일)">
+<meta property="og:description" content="하얀 아기 원숭이 · 동지 · 별 3억 개 사진 · 4D 영화관 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
 <meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/">
-<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-21.jpg">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-22.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="여광 5분 키즈 뉴스 — 여광이와 포근이의 아침 방송 그림">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제6회 (12월 21일 월요일)">
-<meta name="twitter:description" content="아기 피그미하마 니쿠마루 · 밤하늘 빛 기둥 · 공기로 만든 플라스틱 · 목소리 음악대 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
-<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-21.jpg">
+<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제7회 (12월 22일 화요일)">
+<meta name="twitter:description" content="하얀 아기 원숭이 · 동지 · 별 3억 개 사진 · 4D 영화관 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-22.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -473,6 +473,73 @@
    방송 목록  ← 새 회차는 이 배열 맨 앞에 추가합니다.
    ───────────────────────────────────────────── */
 const EPISODES = [
+  {
+    date: "2026-12-22",
+    weekday: "화요일",
+    no: 7,
+    length: "3분 34초",
+    audio: "ep-2026-12-22.mp3",
+    thumb: "thumb-2026-12-22.jpg",
+    summary: "하얀 아기 원숭이 · 동지 · 별 3억 개 사진 · 4D 영화관",
+    weather: {
+      icon: "🌥️",
+      main: "흐림 · 0~7℃",
+      tip: "패딩에 목도리·장갑까지 챙기고, 낮에는 7도까지 풀려요. 비·눈 소식은 없어요. 미세먼지는 보통",
+      air: true
+    },
+    items: [
+      { tag: "동물", title: "체코 프라하 동물원에 눈처럼 하얀 아기 원숭이 두 마리가 태어났어요",
+        body: "아프리카에 사는 게레자원숭이 아기는 새하얗게 태어나요. 이틀 사이에 태어난 두 아기는 엄마 배에 꼭 붙어 다니고, 한 해쯤 지나면 검고 흰 털이 된대요." },
+      { tag: "자연", title: "오늘은 일 년 중 낮이 가장 짧은 절기 '동지'예요",
+        body: "오늘은 일 년 중 밤이 가장 길고 낮이 가장 짧은 동지예요. 오늘부터 낮이 조금씩 길어져요. 옛사람들은 동지를 '작은 설'이라 부르며 팥죽에 새알심을 넣어 먹었대요." },
+      { tag: "우주", title: "NASA 새 망원경 '로먼'이 별 삼억 개를 한 장의 사진에 담았어요",
+        body: "미국 나사의 로먼 우주망원경이 우리은하 한가운데를 찍었어요. 백억 화소 사진에 별이 삼억 개나 담겼고, 다른 망원경이 한 달 넘게 걸릴 곳을 하루도 안 걸려 찍었어요." },
+      { tag: "전시", title: "인천어린이과학관 4D영상관에 새 영화 세 편이 왔어요",
+        body: "입체 안경을 쓰고 보는 4D영상관에서 의자가 움직이고 바람도 나와요. 새 영화는 '아스트로 키드', '그랑프리 레이서', '카이' 세 편이에요. 겨울 방학에 가족과 가 보기 좋아요." }
+    ],
+    script: `여광이: 안녕하세요! 여광 어린이집 친구들, 만나서 반가워요. 여광 오 분 키즈 뉴스, 여광이예요.
+포근이: 안녕하세요, 저는 포근이예요. 여광이야, 화요일엔 어떤 신기한 소식이 있어?
+여광이: 오늘은 네 가지 소식이에요. 눈처럼 하얀 아기 원숭이, 일 년 중 밤이 가장 긴 날 동지, 별 삼억 개가 담긴 우주 사진, 그리고 우리 인천의 4D 영화관까지요.
+포근이: 와, 궁금해요. 첫 소식부터 들려주세요!
+여광이: 첫 번째는 동물 소식이에요. 체코의 프라하 동물원에서 아기 게레자원숭이 두 마리가 태어났어요.
+포근이: 게레자원숭이가 뭐예요?
+여광이: 아프리카의 숲에 사는 원숭이예요. 어른은 온몸이 검고, 옆구리에 하얀 망토 같은 털이 멋지게 나 있어요. 그런데 아기는 눈처럼 온통 새하얀 털이에요.
+포근이: 아기 털이 정말 하얗네요!
+여광이: 갓 태어난 아기는 피부도 살짝 분홍빛이에요. 이 하얀 털은 몇 주 동안만 남아 있고, 한 해쯤 지나면 어른처럼 검고 흰 털이 된대요.
+포근이: 두 아기는 언제 태어났어요?
+여광이: 큰 아기는 십이 월 구 일에, 작은 아기는 이틀 뒤인 십일 일에 태어났어요. 두 아기의 엄마는 자매고, 아빠는 같아요. 지금은 엄마 배에 꼭 붙어 다닌대요.
+포근이: 귀엽겠어요! 두 번째 소식은요?
+여광이: 두 번째는 자연 소식이에요. 오늘 화요일은 이십사 절기 가운데 '동지'예요.
+포근이: 동지가 뭐예요?
+여광이: 일 년 중에 낮이 가장 짧고 밤이 가장 긴 날이에요. 오늘은 해가 아침 일곱 시 사십삼 분에 떠서, 저녁 다섯 시 십팔 분에 져요. 낮이 아홉 시간 삼십오 분밖에 안 돼요.
+포근이: 밤이 정말 길구나!
+여광이: 오늘을 지나면 낮이 조금씩 다시 길어져요. 그래서 옛사람들은 동지를 '작은 설'이라고 불렀어요. 팥죽을 끓여 먹고, 찹쌀로 동그랗게 빚은 새알심을 가족 수만큼 넣기도 했대요.
+포근이: 따뜻한 팥죽 한 그릇 생각나네요! 세 번째 소식도 들려주세요.
+여광이: 세 번째는 우주 소식이에요. 미국 나사가 새로 쏘아 올린 로먼 우주망원경이 첫 사진 일곱 장을 공개했어요.
+여광이: 우리은하 한가운데를 찍은 사진에 별이 삼억 개나 담겼어요. 사진 크기도 백억 화소나 된대요.
+포근이: 별을 삼억 개나 어떻게 다 찍어요?
+여광이: 로먼은 한 번에 아주 넓은 곳을 찍을 수 있어요. 다른 망원경이라면 한 달 넘게 걸렸을 곳도 하루가 안 걸려 찍었대요. 로먼은 내년 일월부터 본격적으로 우주를 살펴본대요.
+포근이: 신기해요! 마지막 소식은요?
+여광이: 마지막은 우리 인천 소식이에요. 인천어린이과학관 4D영상관에 새 영화 세 편이 왔어요.
+포근이: 4D가 뭐예요?
+여광이: 입체 안경을 쓰고 보는 영화인데, 영화 장면에 맞춰 의자가 움직이고 바람도 나와요. 영화 속에 들어간 것처럼 느껴져요.
+포근이: 어떤 영화예요?
+여광이: 새로운 행성을 탐험하는 '아스트로 키드', 자동차가 달리는 '그랑프리 레이서', 하늘을 나는 '카이'예요. 지난달부터 상영하고 있으니 겨울 방학에 가족과 가 보면 좋겠죠?
+포근이: 이제 오늘 날씨도 알려 주세요.
+여광이: 오늘 동춘동은 아침에 영 도, 낮에는 칠 도예요. 하늘은 구름이 많고, 비나 눈은 오지 않아요.
+여광이: 패딩에 목도리, 장갑까지 챙기고, 낮에는 조금 풀리니까 벗기 편한 옷을 입어요. 미세먼지는 보통이에요.
+포근이: 오늘 네 가지 소식, 기억나요? 하얀 아기 원숭이, 동지, 별 삼억 개 사진, 4D 영화관이었어요.
+여광이: 오늘은 화요일이에요. 선생님이랑 친구들에게 오늘 들은 이야기를 하나씩 말해 봐요.
+포근이: 그럼 내일 만나요. 안녕!
+여광이: 여광 오 분 키즈 뉴스였습니다. 안녕!`,
+    sources: [
+      { name: "Zoo Praha · Just One Week Old: Two Mantled Guereza Infants Can be Seen at Prague Zoo(2026.12.16)", url: "https://www.zoopraha.cz/en/about-zoo/news/16473-just-one-week-old-two-mantled-guereza-infants-can-be-seen-at-prague-zoo" },
+      { name: "AP News · Two baby mantled guereza monkeys steal the show at Prague Zoo(2026.12.21)", url: "https://apnews.com/video/two-baby-mantled-guereza-monkeys-steal-the-show-at-prague-zoo-41332e2cc3204e71a20b910c17225c70" },
+      { name: "이투데이 · 오늘은 중동지, 팥죽·팥떡 먹는 이유(2026.12.22)", url: "https://www.etoday.co.kr/news/view/2663681" },
+      { name: "뉴스인스페이스 · 우주 팽창 속도, 떠돌이행성 관측까지…NASA, 우주 관측 판도 바꾼다(2026.12.21)", url: "https://www.newsinspace.kr/news/articleView.html?idxno=2528" },
+      { name: "데일리인천 · 인천어린이과학관 4D영상관, 12월 1일부터 신규 영상 3종 상영(2026.12.21)", url: "https://www.dailyincheon.com/news/47378" }
+    ]
+  },
   {
     date: "2026-12-21",
     weekday: "월요일",
