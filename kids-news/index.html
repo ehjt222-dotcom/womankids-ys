@@ -11,17 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="국공립 여성의광장어린이집">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="여광 5분 키즈 뉴스 · 제8회 (12월 23일 수요일)">
-<meta property="og:description" content="아기 펭귄 · 양 특별전 · 큰고니 · 다시 잡은 우주선 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta property="og:title" content="여광 5분 키즈 뉴스 · 제9회 (12월 24일 목요일)">
+<meta property="og:description" content="아기 흑비양 · 우주 눈천사 · 안녕! 크리스마스 · 흑두루미 7,480마리 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
 <meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/">
-<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-23.jpg">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-24.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="여광 5분 키즈 뉴스 — 여광이와 포근이의 아침 방송 그림">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제8회 (12월 23일 수요일)">
-<meta name="twitter:description" content="아기 펭귄 · 양 특별전 · 큰고니 · 다시 잡은 우주선 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
-<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-23.jpg">
+<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제9회 (12월 24일 목요일)">
+<meta name="twitter:description" content="아기 흑비양 · 우주 눈천사 · 안녕! 크리스마스 · 흑두루미 7,480마리 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-24.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -473,6 +473,63 @@
    방송 목록  ← 새 회차는 이 배열 맨 앞에 추가합니다.
    ───────────────────────────────────────────── */
 const EPISODES = [
+  {
+    date: "2026-12-24",
+    weekday: "목요일",
+    no: 9,
+    length: "3분 43초",
+    audio: "ep-2026-12-24.mp3",
+    thumb: "thumb-2026-12-24.jpg",
+    summary: "아기 흑비양 · 우주 눈천사 · 안녕! 크리스마스 · 흑두루미 7,480마리",
+    weather: {
+      icon: "☁️",
+      main: "흐림 · -1~6℃",
+      tip: "두꺼운 외투와 목도리 챙기세요. 아침 초미세먼지가 나쁨이라 등원길 마스크 챙기면 좋아요",
+      air: true
+    },
+    items: [
+      { tag: "동물", title: "에버랜드에 '세상에서 가장 귀여운 양' 아기 흑비양 '태양'이가 뛰어놀았어요",
+        body: "스위스 발레 지역이 고향인 흑비양이에요. 검은 얼굴과 몽글몽글한 흰 곱슬털이 매력인데, 엄마 별·아빠 구름 사이에서 태어나 신나게 나들이를 즐겼대요." },
+      { tag: "우주", title: "NASA가 크리스마스트리와 눈천사를 닮은 겨울 우주 사진을 공개했어요",
+        body: "별들이 태어나는 커다란 구름을 여러 망원경으로 찍어 보니 반짝이는 크리스마스트리, 날개를 편 눈천사, 달리는 순록을 꼭 닮은 모습이 담겼대요." },
+      { tag: "전시", title: "경기도어린이박물관에서 25~27일 '안녕! 크리스마스' 행사가 열려요",
+        body: "정문 트리에 소원을 적으면 포춘쿠키를 받고, 25일에는 집에서 계속 기를 수 있는 공기정화 식물 트리를 무료로 만들 수 있어요." },
+      { tag: "자연", title: "순천만 습지에 겨울 손님 흑두루미 7,480마리가 찾아왔어요",
+        body: "전 세계 흑두루미의 절반 가까이가 올겨울 순천만에 모였어요. 따뜻하고 먹이가 넉넉해서 친구들이 편안하게 겨울을 보내고 있대요." }
+    ],
+    script: `여광이: 안녕, 여광 친구들! 오늘은 십이월 이십사일 목요일, 반짝반짝 설레는 크리스마스이브 아침이에요. 여광 오분 키즈 뉴스 아홉 번째 시간, 여광이입니다!
+포근이: 안녕하세요! 포근이예요. <laugh> 내일이 벌써 크리스마스라서 마음이 두근두근해요. 오늘은 어떤 신기한 소식이 기다리고 있을까요?
+여광이: 네 가지 모두 겨울과 크리스마스에 딱 어울리는 소식들이에요! 첫 번째는 동물 소식이에요. 경기도 용인의 에버랜드 동물원에 아주 특별한 아기 양이 신나게 뛰어놀았대요.
+포근이: 우와, 아기 양이요? 이름이 뭐예요?
+여광이: 이름은 바로 태양이에요! 스위스 발레 지역이 고향인 흑비양인데, 얼굴은 까맣고 몸은 몽글몽글 구름처럼 하얀 곱슬털을 가지고 있어서 세상에서 가장 귀여운 양이라는 별명이 있대요. <short pause> 엄마 양 별과 아빠 양 구름 사이에서 태어났는데, 다가오는 양의 해를 앞두고 초원을 껑충껑충 뛰며 나들이를 즐겼대요.
+포근이: 흑비양이라니 이름도 귀엽고, 검은 얼굴에 하얀 곱슬털이라니 꼭 솜사탕 같아요!
+여광이: 맞아요! 자, 두 번째는 저 멀리 밤하늘에서 온 우주 소식이에요. 미국 항공우주국 나사가 겨울에 딱 어울리는 아주 멋진 우주 사진들을 공개했어요.
+포근이: 우주에도 크리스마스 선물이 있나요?
+여광이: 그럼요! 우주 망원경으로 별들이 태어나는 커다란 구름을 찍어 보았더니, 하나는 반짝이는 크리스마스트리를 꼭 닮았고, 또 하나는 양팔을 활짝 편 거대한 눈천사 모양이었대요.
+포근이: 우와, 별빛으로 만든 눈천사랑 크리스마스트리라니요! 정말 마법 같아요.
+여광이: 그리고 구름 먼지가 모여 하늘을 달리는 순록처럼 보이는 곳도 있었대요. <short pause> 우리가 보지 못하는 빛까지 모아서 사진으로 보여 주니까, 겨울 우주가 더 알록달록하고 신비로워졌어요.
+포근이: 오늘 밤 하늘을 올려다보며 우주 눈천사에게 소원을 빌고 싶어지네요! 세 번째는 전시 소식인가요?
+여광이: 네! 경기도어린이박물관에서 이십오일부터 이십칠일까지 사흘 동안 성탄절 특별 행사, 안녕 크리스마스를 연대요.
+포근이: 거기 가면 어떤 재미있는 걸 할 수 있어요?
+여광이: 박물관 정문에 큰 크리스마스트리 사진 찍는 곳이 생기는데, 거기에 소원을 적어서 붙이면 포춘쿠키를 받을 수 있대요. <short pause> 그리고 크리스마스 당일인 이십오일에는 공기를 깨끗하게 해 주는 식물로 나만의 작은 트리를 무료로 만들어서 집으로 가져가 계속 기를 수도 있대요.
+포근이: 트리도 만들고 집에서 쑥쑥 키울 수 있다니 정말 뜻깊은 선물이네요! 그럼 마지막 네 번째는 자연 소식이에요.
+여광이: 전라남도 순천만 습지에 반가운 겨울 손님들이 아주 많이 찾아왔대요. 주인공은 바로 흑두루미예요!
+포근이: 흑두루미가 몇 마리나 왔나요?
+여광이: 무려 칠천사백여든 마리나 보였대요. <short pause> 전 세계에 있는 흑두루미의 절반 가까이가 올겨울 순천만에 모여서 겨울을 보내고 있는 거래요.
+포근이: 와, 지구에 있는 흑두루미 절반이 우리나라에 왔다고요? 하늘을 같이 날면 얼마나 멋질까요!
+여광이: 맞아요, 예년보다 따뜻하고 먹이가 넉넉해서 친구들이 편안하게 쉬고 있대요. <short pause> 그럼 오늘 동춘동 날씨도 알아볼까요?
+포근이: 네! 오늘 동춘동은 대체로 흐리고, 기온은 영하 일 도에서 영상 육 도 사이예요. 비나 눈 소식은 없지만 아침 바람이 쌀쌀하니까 두꺼운 외투와 목도리를 따뜻하게 챙겨 입으세요!
+여광이: 그리고 오늘 아침 우리 동네 초미세먼지가 나쁨 단계라서, 등원길에는 마스크도 꼭 챙기면 더 안전하고 건강하게 다녀올 수 있어요.
+포근이: 좋아요! 따뜻한 옷에 마스크까지 챙기면 준비 끝!
+여광이: 오늘도 우리 여광 친구들, 즐겁고 따뜻한 크리스마스이브 보내요. 내일 또 만나요, 안녕!
+포근이: 메리 크리스마스! 안녕!`,
+    sources: [
+      { name: "뉴시스 · 새해 희망 전하는 '아기 흑비양'(2026.12.23)", url: "https://www.newsis.com/view/NISI20261223_0021578403" },
+      { name: "NASA HEASARC · Cosmic Scenes of the Season(2026.12.21)", url: "https://heasarc.gsfc.nasa.gov/docs/objects/heapow/archive/nebulae/winter26_chandra.html" },
+      { name: "연합뉴스 · 경기도어린이박물관, 25~27일 성탄절 특별 행사(2026.12.21)", url: "https://www.yna.co.kr/view/AKR20261221141800061" },
+      { name: "TV조선 · [아침에 한 장] 겨울 철새의 군무(2026.12.22)", url: "https://news.tvchosun.com/site/data/html_dir/2026/12/22/2026122290059.html" }
+    ]
+  },
   {
     date: "2026-12-23",
     weekday: "수요일",
