@@ -11,17 +11,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="국공립 여성의광장어린이집">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="여광 5분 키즈 뉴스 · 제10회 (12월 25일 금요일)">
-<meta property="og:description" content="아기 펭귄 머라이어·캐리 · 작은흰기러기 · 로만 우주망원경 · 양심 특별전 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta property="og:title" content="여광 5분 키즈 뉴스 · 제11회 (12월 26일 토요일)">
+<meta property="og:description" content="아기 수달 삼남매 · 태화강 떼까마귀 · 제임스웹 5살 · 포켓몬 화석 박물관 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
 <meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/">
-<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-25.jpg">
+<meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-26.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="여광 5분 키즈 뉴스 — 여광이와 포근이의 아침 방송 그림">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제10회 (12월 25일 금요일)">
-<meta name="twitter:description" content="아기 펭귄 머라이어·캐리 · 작은흰기러기 · 로만 우주망원경 · 양심 특별전 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
-<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-25.jpg">
+<meta name="twitter:title" content="여광 5분 키즈 뉴스 · 제11회 (12월 26일 토요일)">
+<meta name="twitter:description" content="아기 수달 삼남매 · 태화강 떼까마귀 · 제임스웹 5살 · 포켓몬 화석 박물관 — 여광이·포근이가 읽어 주는 오늘의 어린이 뉴스와 동춘동 날씨. 매일 아침 7시 30분 새 방송이 올라와요.">
+<meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/kids-news/og-2026-12-26.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -473,6 +473,76 @@
    방송 목록  ← 새 회차는 이 배열 맨 앞에 추가합니다.
    ───────────────────────────────────────────── */
 const EPISODES = [
+  {
+    date: "2026-12-26",
+    weekday: "토요일",
+    no: 11,
+    length: "3분 16초",
+    audio: "ep-2026-12-26.mp3",
+    thumb: "thumb-2026-12-26.jpg",
+    summary: "아기 수달 삼남매 · 태화강 떼까마귀 · 제임스웹 5살 · 포켓몬 화석 박물관",
+    weather: {
+      icon: "☀️",
+      main: "맑음 · -11~-5℃",
+      tip: "바람이 매섭고 아주 추워요. 두꺼운 패딩·목도리·장갑·모자를 꼭 챙겨요. 미세먼지는 좋음",
+      air: true
+    },
+    items: [
+      { tag: "동물", title: "스스로 이름을 고르는 아기 수달 삼남매가 오늘 첫 공개돼요",
+        body: "일본 도부동물공원에서 10월 태어난 작은발톱수달 삼남매예요. 내년 1월 11일 먹이를 먹으며 직접 이름을 고르는 행사를 연대요." },
+      { tag: "자연", title: "울산 태화강 하늘을 10만 마리 떼까마귀가 물결처럼 수놓아요",
+        body: "깨끗해진 강으로 해 질 녘마다 떼까마귀 약 10만 5,000마리가 모여들어요. 체험장에서 망원경 관찰과 철새 배지 만들기를 무료로 해요." },
+      { tag: "우주", title: "제임스웹 우주망원경이 발사 다섯 살 생일을 맞았어요",
+        body: "2021년 크리스마스에 우주로 떠난 망원경이에요. 모래알만 한 하늘에서 수천 개 은하와 135억 년 전 별빛을 찍어 보여 줬어요." },
+      { tag: "전시", title: "공룡 화석과 포켓몬이 한자리에! 국립광주과학관 특별전이 북적여요",
+        body: "《포켓몬 화석 박물관》에 첫 주말에만 1만 9천 명이 넘게 찾았어요. 진짜 타르보사우루스 뼈와 한국 공룡 화석을 나란히 볼 수 있어요." }
+    ],
+    script: `여광이: 안녕하세요, 여광 친구들! 토요일 아침 여광 오 분 키즈 뉴스입니다.
+포근이: 안녕하세요! 주말 아침에도 저 포근이와 여광이가 신나고 신기한 소식 네 가지를 들고 왔어요.
+여광이: 오늘 동춘동 아침은 맑지만 바람이 아주 차갑대요. 따뜻한 이불 속에서 귀를 쫑긋 세우고 들어 볼까요?
+포근이: 네, 첫 번째 동물 소식부터 알려 주세요!
+
+여광이: 첫 번째 소식은 아기 수달 삼남매 이야기예요.
+포근이: 아기 수달이 세 마리나 태어났어요?
+여광이: 맞아요. 일본 도부동물공원에서 지난 시월 십팔일에 작은발톱수달 삼남매가 태어났대요. 남자 한 마리, 여자 두 마리랍니다.
+포근이: 우와, 정말 귀엽겠어요! 아기 수달들은 이름이 뭐예요?
+여광이: 그게 제일 재미있는 부분이에요! 아직 이름이 없어서 내년 일월 십일일에 아기 수달들이 먹이를 먹으면서 스스로 이름을 고르는 특별한 행사를 한대요.
+포근이: <laugh> 스스로 이름을 고른다고요? 오늘부터 조금씩 공개된다니까 무럭무럭 잘 자랐으면 좋겠어요!
+
+여광이: 두 번째는 우리 하늘을 가득 채우는 겨울 철새 소식이에요.
+포근이: 하늘을 가득 채운다니, 어떤 새예요?
+여광이: 울산 태화강에는 겨울이면 떼까마귀들이 모여든대요. 올해는 무려 십만 오천 마리나 찾아왔다고 해요.
+포근이: 십만 마리가 넘으면 하늘이 까맣겠는데요?
+여광이: 맞아요. 해 질 녘이면 까마귀 떼가 커다란 물결처럼 함께 날다가 십리대숲으로 들어가 잠을 잔대요. 태화강 체험장에서는 망원경으로 새도 보고 철새 배지도 무료로 만들 수 있답니다.
+포근이: 와, 예전에 깨끗하게 가꿔 둔 강이라서 이렇게 많은 새들이 다시 찾아오는 거군요!
+
+여광이: 세 번째는 반짝반짝 우주 소식이에요.
+포근이: 이번엔 우주로 가 보네요!
+여광이: 지난 이천이십일년 크리스마스에 우주로 떠난 제임스웹 우주망원경이 어제로 다섯 살 생일을 맞았어요!
+포근이: 벌써 다섯 살이나 됐군요. 그동안 어떤 사진을 찍어 보내 줬어요?
+여광이: 팔을 쭉 뻗었을 때 보이는 모래알만 한 작은 하늘에서 수천 개의 은하를 찾아냈고, 무려 백삼십오억 년 전의 아주 옛날 별빛까지 찍어 보여 줬대요.
+포근이: 와, 우주에는 정말 상상을 초월하는 보물이 가득하네요!
+
+여광이: 마지막 네 번째는 신나는 전시 소식이에요.
+포근이: 어떤 재미있는 전시가 열렸나요?
+여광이: 국립광주과학관에서 포켓몬 화석 박물관 특별전이 열렸는데, 문을 연 첫 주말에만 만 구천 명이 넘는 사람들이 찾아갔대요!
+포근이: 포켓몬이랑 진짜 공룡 화석을 같이 볼 수 있나요?
+여광이: 네! 진짜 육식공룡 타르보사우루스의 커다란 뼈와 닮은 포켓몬 모형을 나란히 놓아 비교해 볼 수 있고, 우리나라 전남에서 찾은 공룡 화석도 함께 볼 수 있어요.
+포근이: 우와, 공룡 좋아하는 친구들 눈이 반짝반짝하겠어요!
+
+여광이: 이제 오늘 동춘동 날씨를 알아볼까요?
+포근이: 오늘 아침은 맑지만 영하 십일 도로 아주 춥고, 바람 때문에 체감온도는 더 낮아요.
+여광이: 낮에도 최고 영하 오 도라 종일 춥답니다. 밖에 나갈 때는 두꺼운 패딩과 목도리, 장갑, 모자를 꼭 챙겨 주세요.
+포근이: 다행히 비나 눈 소식은 없고, 미세먼지와 초미세먼지 모두 좋음이라 공기는 아주 상쾌해요!
+여광이: 따뜻하게 입고 즐거운 토요일 보내세요. 지금까지 여광이와 포근이였습니다!
+포근이: 여광 친구들, 안녕! <short pause>`,
+    sources: [
+      { name: "애니멀플래닛 · 직접 이름을 고르는 아기 수달 3마리 (2026-12-24)", url: "https://www.animalplanet.co.kr/contents/?artNo=63082" },
+      { name: "울산진 · 태화강 하늘 덮는 군무 (2026-12-24)", url: "https://ulsanzine.com/6590" },
+      { name: "뉴스1 · 제임스웹이 바꾼 우주 5년 (2026-12-25)", url: "https://www.news1.kr/it-science/general-science/6398348" },
+      { name: "아시아경제 · 국립광주과학관 포켓몬 화석 박물관 (2026-12-23)", url: "https://news.nate.com/view/20261223n18913" }
+    ]
+  },
   {
     date: "2026-12-25",
     weekday: "금요일",
