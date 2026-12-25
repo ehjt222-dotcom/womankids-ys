@@ -4529,3 +4529,653 @@ h2.phil-title span { color: var(--terra); }
 
   .nav-toggle { display: grid; }
 }
+
+/* ============================================================
+   v2 추가 섹션 (2026-12-25)
+   하루 일과 #routine · 사계절 #seasons · 디지털 소통 #digital
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   하루 일과 (#routine)
+   ------------------------------------------------------------ */
+.routine {
+  background:
+    radial-gradient(720px 440px at 100% 0%, rgba(255, 224, 172, 0.4), rgba(255, 224, 172, 0) 68%),
+    linear-gradient(180deg, #fdf7ec 0%, #fbf8f2 100%);
+  border-top: 1px solid #f7edda;
+}
+
+.routine-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: clamp(22px, 2.8vw, 30px);
+}
+
+.routine-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid #efe3cf;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-2);
+  font-size: 0.855rem;
+  line-height: 1.4;
+}
+
+.routine-chips b {
+  color: var(--sage-d);
+  font-weight: 700;
+}
+
+.routine-list {
+  position: relative;
+  display: grid;
+  gap: 13px;
+  margin-top: 26px;
+}
+
+.routine-list::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: 132px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #ecd9b6 0%, #cfdccb 38%, #c7d7e4 58%, #b9cdb9 100%);
+  pointer-events: none;
+}
+
+.rt-item {
+  --rt: var(--sage);
+  --rt-bg: var(--sage-l);
+  --rt-ink: var(--sage-d);
+  display: grid;
+  grid-template-columns: 112px 40px minmax(0, 1fr);
+  align-items: center;
+}
+
+.rt-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  padding-right: 6px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-start {
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.rt-end {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.rt-dot {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0 auto;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--rt);
+  box-shadow: 0 0 0 4px #fdf8ee;
+}
+
+.rt-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 17px 22px 16px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--rt);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(44, 53, 47, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.rt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -26px rgba(44, 53, 47, 0.55);
+  border-color: #e3d9c7;
+  border-left-color: var(--rt);
+}
+
+.rt-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--rt-bg);
+  font-size: 1.28rem;
+  line-height: 1;
+}
+
+.rt-body { min-width: 0; }
+
+.rt-label {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: var(--rt-ink);
+  font-size: 0.735rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.rt-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.rt-desc {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 0.885rem;
+  line-height: 1.72;
+}
+
+.rt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.rt-tags li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--rt-bg);
+  color: var(--rt-ink);
+  font-size: 0.735rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.routine-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 22px;
+  padding: 14px 18px;
+  border: 1px dashed #e4d8c2;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.routine-note a {
+  margin-left: auto;
+  color: var(--sage-d);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(69, 96, 78, 0.35);
+  white-space: nowrap;
+}
+
+.routine-note a:hover { border-bottom-color: var(--sage-d); }
+
+/* ------------------------------------------------------------
+   사계절 (#seasons) — 탭 전환형
+   ------------------------------------------------------------ */
+.seasons { background: var(--white); }
+
+.season-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: clamp(22px, 2.8vw, 30px);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+.season-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.season-tab span { font-size: 1.02rem; line-height: 1; }
+.season-tab:hover { background: rgba(255, 255, 255, 0.85); color: var(--ink); }
+.season-tab:focus-visible { outline: 3px solid rgba(69, 96, 78, 0.4); outline-offset: 2px; }
+
+.season-tab[aria-selected="true"][data-season="spring"] { background: #a8546b; color: #fff; box-shadow: 0 10px 20px -14px rgba(168, 84, 107, 0.9); }
+.season-tab[aria-selected="true"][data-season="summer"] { background: #2f6f7c; color: #fff; box-shadow: 0 10px 20px -14px rgba(47, 111, 124, 0.9); }
+.season-tab[aria-selected="true"][data-season="autumn"] { background: #b3552f; color: #fff; box-shadow: 0 10px 20px -14px rgba(179, 85, 47, 0.9); }
+.season-tab[aria-selected="true"][data-season="winter"] { background: #3f5d7c; color: #fff; box-shadow: 0 10px 20px -14px rgba(63, 93, 124, 0.9); }
+
+.season-panels { margin-top: 20px; }
+
+.season-panel {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--line-2);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #fffdf8 0%, #ffffff 100%);
+  box-shadow: 0 22px 46px -38px rgba(44, 53, 47, 0.6);
+}
+
+.season-panel[hidden] { display: none; }
+
+.season-panel.is-active { animation: seasonIn 0.32s ease; }
+
+@keyframes seasonIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-panel.is-active { animation: none; }
+}
+
+.season-panel[data-season="spring"] { --sc: #a8546b; --sc-bg: #fdf0f3; }
+.season-panel[data-season="summer"] { --sc: #2f6f7c; --sc-bg: #edf6f7; }
+.season-panel[data-season="autumn"] { --sc: #b3552f; --sc-bg: #fdf3e8; }
+.season-panel[data-season="winter"] { --sc: #3f5d7c; --sc-bg: #eff4fa; }
+
+.season-art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+}
+
+.season-art svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.season-panel[data-season="spring"] .season-art { background: linear-gradient(160deg, #fdf1ef 0%, #fbe4e3 48%, #edf5e5 100%); }
+.season-panel[data-season="summer"] .season-art { background: linear-gradient(160deg, #eaf5f6 0%, #d8eef0 52%, #e9f4e5 100%); }
+.season-panel[data-season="autumn"] .season-art { background: linear-gradient(160deg, #fdf4e4 0%, #f9e6cd 55%, #f4e4d3 100%); }
+.season-panel[data-season="winter"] .season-art { background: linear-gradient(160deg, #eef3f9 0%, #e1ebf4 55%, #f5f8fb 100%); }
+
+.season-art-cap {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 22px -16px rgba(44, 53, 47, 0.7);
+  line-height: 1.2;
+}
+
+.season-art-en {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+}
+
+.season-art-cap strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sc);
+}
+
+.season-body { min-width: 0; }
+
+.season-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--sc);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.season-title {
+  font-size: clamp(1.22rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.season-desc {
+  margin-top: 8px;
+  color: var(--ink-2);
+  font-size: 0.92rem;
+  line-height: 1.78;
+}
+
+.season-acts {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.season-acts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 15px;
+  background: var(--sc-bg);
+}
+
+.season-act-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.season-acts h4 {
+  font-size: 0.945rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.season-acts p {
+  margin-top: 2px;
+  color: var(--ink-2);
+  font-size: 0.825rem;
+  line-height: 1.65;
+}
+
+.season-note {
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-align: right;
+}
+
+/* ------------------------------------------------------------
+   디지털 소통 (#digital)
+   ------------------------------------------------------------ */
+.digital {
+  background:
+    radial-gradient(640px 420px at 6% 0%, rgba(233, 240, 231, 0.95), rgba(233, 240, 231, 0) 70%),
+    radial-gradient(560px 380px at 98% 100%, rgba(253, 243, 224, 0.9), rgba(253, 243, 224, 0) 70%),
+    linear-gradient(180deg, #f4f8f1 0%, #f7f9f3 100%);
+  border-top: 1px solid var(--line-2);
+}
+
+.dg-kidsnote {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  margin-top: clamp(26px, 3.2vw, 38px);
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 26px;
+  background:
+    radial-gradient(420px 240px at 100% 0%, rgba(226, 165, 78, 0.25), rgba(226, 165, 78, 0) 70%),
+    linear-gradient(135deg, #364c3e 0%, #45604e 58%, #4f6b58 100%);
+  color: #fff;
+  box-shadow: 0 26px 48px -34px rgba(54, 76, 62, 0.8);
+}
+
+.dg-kn-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.dg-kn-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.dg-kn-kicker {
+  display: block;
+  color: #f3d9a4;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.dg-kn-head h3 {
+  margin-top: 4px;
+  font-size: clamp(1.15rem, 1.9vw, 1.42rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.dg-kn-head p {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.88rem;
+  line-height: 1.72;
+}
+
+.dg-kn-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.dg-kn-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.dg-kn-list b {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dg-kn-list span {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.79rem;
+  line-height: 1.55;
+}
+
+.dg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.dg-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.6vw, 28px);
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 2px 10px rgba(44, 53, 47, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dg-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 40px -30px rgba(44, 53, 47, 0.6);
+}
+
+.dg-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dg-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--dg-bg);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.dg-badge {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--dg-bg);
+  color: var(--dg);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dg-card h3 {
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.025em;
+}
+
+.dg-card p {
+  margin-top: 7px;
+  color: var(--ink-2);
+  font-size: 0.885rem;
+  line-height: 1.75;
+}
+
+.dg-card p b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dg-card-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.dg-card-foot .btn {
+  padding: 10px 18px;
+  font-size: 0.86rem;
+}
+
+.dg-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 18px;
+  color: var(--ink-3);
+  font-size: 0.81rem;
+  line-height: 1.65;
+}
+
+.dg-note a {
+  color: var(--sage-d);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(69, 96, 78, 0.3);
+}
+
+/* ------------------------------------------------------------
+   반응형
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .dg-kidsnote { grid-template-columns: 1fr; }
+  .season-panel { grid-template-columns: 1fr; }
+  .season-art { aspect-ratio: 16 / 9; }
+  .season-note { text-align: left; }
+}
+
+@media (max-width: 820px) {
+  .routine-list::before { display: none; }
+  .routine-list { gap: 16px; }
+  .rt-item { grid-template-columns: 1fr; gap: 7px; align-items: stretch; }
+  .rt-time {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0 4px;
+  }
+  .rt-start { font-size: 1.04rem; }
+  .rt-end { font-size: 0.88rem; }
+  .rt-dot { display: none; }
+  .rt-card { gap: 12px; padding: 15px 16px 15px 15px; }
+  .rt-ico { width: 38px; height: 38px; border-radius: 12px; font-size: 1.15rem; }
+  .routine-note a { margin-left: 0; }
+}
+
+@media (max-width: 720px) {
+  .dg-grid { grid-template-columns: 1fr; }
+  .dg-kn-list { grid-template-columns: 1fr; }
+  .season-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 20px;
+  }
+  .season-tab { padding: 10px 4px; font-size: 0.9rem; }
+  .season-panel { padding: 14px; border-radius: 22px; }
+  .season-art { border-radius: 16px; }
+  .season-act-ico { width: 32px; height: 32px; }
+  .season-acts li { padding: 10px 12px; }
+}
+
+/* 헤더 내비게이션 — 하루 일과·사계절·디지털 소통 추가에 맞춘 폭 조정 */
+@media (min-width: 1161px) {
+  .site-header .header-inner { gap: 12px; }
+  .site-header .nav a { padding: 9px 6px; font-size: 0.875rem; }
+}
