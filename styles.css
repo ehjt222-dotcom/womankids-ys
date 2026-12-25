@@ -4163,3 +4163,369 @@ h2.phil-title span { color: var(--terra); }
 @media (prefers-reduced-motion: reduce) {
   .phil-card { transition: none; }
 }
+
+/* ============================================================
+   보육료 · 공간 둘러보기 · FAQ 핵심 5 (2026-12-25 추가)
+   ============================================================ */
+
+/* 보육료 지원 · 출석일수 기준 */
+.fee-modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: clamp(26px, 3.2vw, 36px);
+}
+
+.fee-mode {
+  padding: 20px 22px;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  background: var(--white);
+}
+
+.fee-mode--terra {
+  background: linear-gradient(150deg, #fffdf9 0%, #fdf4ea 100%);
+  border-color: #f1e2d1;
+}
+
+.fee-mode-kicker {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--sage-l);
+  color: var(--sage-d);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.fee-mode-kicker--terra { background: var(--terra-l); color: #9c5233; }
+
+.fee-mode-time {
+  display: block;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.8vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.fee-mode p {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.78;
+  word-break: keep-all;
+}
+
+.fee {
+  margin-top: 14px;
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid var(--line-2);
+  border-radius: 26px;
+  background: var(--white);
+}
+
+.fee-head { max-width: 64em; }
+
+.fee-head h3 {
+  margin-top: 13px;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.45;
+}
+
+.fee-head p {
+  margin-top: 10px;
+  color: var(--ink-2);
+  font-size: 0.895rem;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.fee-wrap {
+  margin-top: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+}
+
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.fee-table th,
+.fee-table td {
+  padding: 13px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--line-2);
+  line-height: 1.5;
+}
+
+.fee-table thead th {
+  background: #f3f7f2;
+  color: var(--sage-d);
+  font-size: 0.785rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.fee-table thead th:first-child {
+  text-align: left;
+  padding-left: 22px;
+  width: 30%;
+}
+
+.fee-table tbody th {
+  text-align: left;
+  padding-left: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fee-table tbody td { color: var(--ink-2); }
+
+.fee-table tbody tr:last-child th,
+.fee-table tbody tr:last-child td { border-bottom: 0; }
+
+.fee-table tbody tr:hover { background: #fcfaf5; }
+
+.fee-table .is-ours {
+  background: rgba(233, 240, 231, 0.55);
+  color: var(--sage-dd);
+}
+
+.fee-table thead .is-ours { background: var(--sage-l); }
+
+.fee-table .is-ours strong {
+  font-size: 1.04rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.fee-table tbody td.is-ours { min-width: 150px; }
+
+.fee-bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--ivory-2);
+  overflow: hidden;
+}
+
+.fee-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sage);
+}
+
+.fee-bar--zero i { background: var(--line); }
+
+.fee-cards { display: none; }
+
+.fc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fc-head strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.fc-head span {
+  color: var(--sage-d);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.fee-note {
+  margin-top: 15px;
+  color: var(--ink-3);
+  font-size: 0.785rem;
+  line-height: 1.78;
+  word-break: keep-all;
+}
+
+.fee-note strong { color: var(--ink-2); font-weight: 600; }
+
+.fee-parent {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 20px 22px;
+  border: 1px solid #f0e0c8;
+  border-radius: 22px;
+  background: linear-gradient(118deg, #fdf6e9 0%, #fdf8ee 58%, #f3f8ef 100%);
+}
+
+.fee-parent-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--sun-l);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.fee-parent h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.fee-parent p {
+  margin-top: 5px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.fee-parent strong { color: var(--sage-dd); font-weight: 700; }
+
+/* 공간 둘러보기 영상 */
+.tour-video {
+  margin: clamp(26px, 3.4vw, 38px) 0 0;
+  padding: clamp(10px, 1.4vw, 14px);
+  border: 1px solid var(--line-2);
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fdf7ec 0%, #fbf8f2 70%, #f4f8ef 100%);
+  box-shadow: var(--shadow-s);
+}
+
+.tour-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: #202720;
+  object-fit: cover;
+}
+
+.tour-video figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 13px 8px 3px;
+}
+
+.tour-caption {
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tour-link {
+  color: var(--sage-d);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(69, 96, 78, 0.3);
+  padding-bottom: 1px;
+}
+
+.tour-link:hover { border-bottom-color: var(--sage-d); }
+
+/* FAQ — 핵심 5 + 그 밖의 질문 */
+.faq-sub {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 900px;
+  margin: clamp(30px, 3.6vw, 42px) 0 0;
+  color: var(--ink-3);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.faq-sub::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-2);
+}
+
+.faq-list--more { margin-top: 14px; }
+
+.faq-a a:not(.kakao-link) {
+  color: var(--sage-d);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(69, 96, 78, 0.32);
+}
+
+.faq-a a:not(.kakao-link):hover { border-bottom-color: var(--sage-d); }
+
+@media (max-width: 900px) {
+  .fee-wrap { display: none; }
+  .fee-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 18px;
+  }
+  .fee-cards li {
+    padding: 14px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    background: var(--ivory);
+  }
+  .fee-mode { padding: 18px 18px 16px; }
+}
+
+@media (max-width: 760px) {
+  .fee-modes { grid-template-columns: 1fr; gap: 9px; }
+  .fee { border-radius: 22px; padding: 20px 16px 18px; }
+  .fee-parent { padding: 18px 16px; gap: 12px; border-radius: 18px; }
+  .tour-video { border-radius: 22px; }
+  .tour-video video { border-radius: 14px; }
+  .tour-video figcaption { padding: 12px 4px 2px; }
+}
+
+/* 헤더 내비게이션 — 항목 추가(보육료·공간 둘러보기)에 맞춘 폭 조정 */
+.site-header .header-inner { max-width: 1180px; }
+.nav ul { gap: 0; }
+
+@media (max-width: 1160px) {
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding: 10px clamp(20px, 4vw, 32px) 18px;
+    background: rgba(251, 248, 242, 0.985);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 34px -30px rgba(44, 53, 47, 0.9);
+  }
+
+  .nav.is-open { display: block; }
+
+  .nav ul { flex-direction: column; align-items: stretch; gap: 2px; }
+
+  .nav a { padding: 13px 14px; border-radius: 12px; font-size: 1rem; }
+
+  .nav-toggle { display: grid; }
+}
