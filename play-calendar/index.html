@@ -977,10 +977,7 @@ function copyToClipboard(text){
       try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
       ta.remove();
     }catch(e){ ok=false; }
-    if(ok){ resolve(true); return; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(false); });
-    } else resolve(false);
+    resolve(ok);
   });
 }
 
