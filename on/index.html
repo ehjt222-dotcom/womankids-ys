@@ -6,13 +6,13 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#1F4A3A">
 <title>여광 ON · 여성의광장어린이집 업무 허브</title>
-<meta name="description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종 등 메뉴 49가지. 국공립 여성의광장어린이집 업무 허브.">
+<meta name="description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종, 계산기·분석 도구 3종 등 메뉴 52가지. 국공립 여성의광장어린이집 업무 허브.">
 <link rel="canonical" href="https://ehjt222-dotcom.github.io/womankids-ys/on/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="국공립 여성의광장어린이집">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="여광 ON · 여성의광장어린이집 업무 허브">
-<meta property="og:description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종 등 메뉴 49가지.">
+<meta property="og:description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종, 계산기·분석 도구 3종 등 메뉴 52가지.">
 <meta property="og:url" content="https://ehjt222-dotcom.github.io/womankids-ys/on/">
 <meta property="og:image" content="https://ehjt222-dotcom.github.io/womankids-ys/on/og-on.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="여광 ON — 여광이와 포근이">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="여광 ON · 여성의광장어린이집 업무 허브">
-<meta name="twitter:description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종 등 메뉴 49가지.">
+<meta name="twitter:description" content="켜는 순간, 우리 원 업무가 한자리에. 실제 앱 23곳과 점검 체크리스트 26종, 계산기·분석 도구 3종 등 메뉴 52가지.">
 <meta name="twitter:image" content="https://ehjt222-dotcom.github.io/womankids-ys/on/og-on.jpg">
 <link rel="icon" href="data:,">
 <style>
@@ -65,6 +65,7 @@
   --tile-ring:rgba(31,74,58,.08);
   --mark-bg:rgba(255,255,255,.86); --mark-ink:#1F4A3A;
   --badge-done-bg:#2C6A4E; --badge-done-ink:#FFFFFF;
+  --warn-bg:#FCE9D8; --warn-ink:#8A4630;
 }
 @media (prefers-color-scheme: dark){
   :root{
@@ -102,6 +103,7 @@
     --tile-ring:rgba(255,255,255,.06);
     --mark-bg:rgba(15,26,21,.72); --mark-ink:#BFE3CC;
     --badge-done-bg:#8FD3AE; --badge-done-ink:#0F1A15;
+    --warn-bg:#3E2E20; --warn-ink:#F3C48C;
   }
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -380,6 +382,115 @@ a{color:inherit}
   box-shadow:0 8px 24px rgba(0,0,0,.22);transition:opacity .16s ease-out,transform .16s ease-out;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 도구형 메뉴 (보수교육 · 연차 · 만족도) ---------- */
+.tool-hint{font-size:12.5px;color:var(--quiet);line-height:1.5;margin:0 0 10px}
+.t-note{font-size:11.5px;color:var(--quiet);line-height:1.5;margin:8px 0 0}
+.t-sum{background:var(--fill);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.t-sum-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.t-sum-big{font-family:Jua,Pretendard,-apple-system,sans-serif;font-weight:400;font-size:32px;line-height:1;color:var(--forest)}
+.t-sum-lbl{font-size:12px;font-weight:700;color:var(--quiet);margin-bottom:3px}
+.t-sum-side{font-size:12.5px;color:var(--quiet);text-align:right;line-height:1.45}
+.t-meter{height:10px;border-radius:999px;background:var(--fill-2);overflow:hidden;margin:10px 0}
+.t-meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--forest),var(--gold));transition:width .2s ease-out}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-ink)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.pill.bad{background:var(--danger-soft);color:var(--danger)}
+.t-card{background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow-soft);border:1px solid var(--tile-ring)}
+.t-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.t-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:340px){.t-grid2{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld > span{font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3}
+.fld input,.fld select{
+  width:100%;height:42px;border:0;border-radius:11px;background:var(--fill);color:var(--text);
+  padding:0 10px;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--fill-2);
+  -webkit-appearance:none;appearance:none;min-width:0;
+}
+.fld select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--quiet) 50%),linear-gradient(135deg,var(--quiet) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 18px,calc(100% - 10px) 18px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px;
+}
+.fld input:focus,.fld select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--key)}
+.t-in{flex:1;min-width:0;height:42px;border:0;border-radius:11px;background:var(--fill);color:var(--text);padding:0 10px;font-size:15px;font-weight:800;box-shadow:inset 0 0 0 1.5px var(--fill-2)}
+.t-in::placeholder{font-weight:500;color:var(--quiet);opacity:.85}
+.t-in:focus{outline:none;box-shadow:inset 0 0 0 2px var(--key)}
+.xbtn{flex:none;width:44px;height:44px;border-radius:12px;background:var(--fill);color:var(--danger);display:grid;place-items:center;font-size:15px;font-weight:800;transition:transform .12s ease-out}
+.xbtn:active{transform:scale(.94)}
+.xbtn.armed{width:auto;padding:0 12px;background:var(--danger-soft);box-shadow:inset 0 0 0 1.5px var(--danger);font-size:12.5px}
+.addbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:46px;border-radius:14px;background:var(--fill);color:var(--forest);font-size:14px;font-weight:800;box-shadow:inset 0 0 0 1.5px var(--gold);margin-bottom:10px}
+.addbtn:active{transform:scale(.98)}
+.t-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+.t-subhead h3{font-size:14px;font-weight:800;color:var(--text);margin:0}
+.t-subhead span{font-size:11.5px;color:var(--quiet)}
+.t-chiplist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.t-chip{min-height:42px;padding:0 13px;border-radius:999px;background:var(--card);color:var(--text);font-size:13px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--fill-2);display:inline-flex;align-items:center;gap:5px}
+.t-chip:active{transform:scale(.97)}
+.t-chip[aria-pressed="true"]{background:var(--forest);color:var(--on-key);box-shadow:none}
+.t-chip.add{color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.t-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+.t-stat{background:var(--fill);border-radius:14px;padding:10px 6px;text-align:center}
+.t-stat b{display:block;font-size:19px;font-weight:800;line-height:1.25;color:var(--forest)}
+.t-stat span{display:block;font-size:11.5px;font-weight:700;color:var(--quiet);margin-top:2px}
+.t-info{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-size:12.5px;line-height:1.5;margin:10px 0 0}
+.t-info dt{color:var(--quiet);font-weight:700;white-space:nowrap}
+.t-info dd{margin:0;color:var(--text);font-weight:600}
+.t-rec{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;border-radius:12px;background:var(--fill);margin-bottom:6px;font-size:13px}
+.t-rec .r-main{flex:1;min-width:0;line-height:1.4}
+.t-rec .r-main b{font-weight:800}
+.t-rec .r-main small{display:block;font-size:11.5px;color:var(--quiet)}
+.t-rec .rm{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:10px;display:grid;place-items:center;color:var(--danger);font-weight:800;font-size:14px}
+.t-rec .rm.armed{background:var(--danger-soft);box-shadow:inset 0 0 0 1.5px var(--danger);font-size:12px}
+.svy-row{display:grid;grid-template-columns:54px minmax(0,1fr) 78px;align-items:center;gap:8px;width:100%;min-height:44px;padding:2px 0;border-radius:10px;text-align:left}
+.svy-row .b-lbl{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svy-row[aria-pressed="true"] .b-lbl{color:var(--gold-ink);font-weight:800}
+.svy-row[aria-pressed="true"] .b-track{box-shadow:0 0 0 1.5px var(--gold)}
+.svy-row .b-track,.svy-bar .b-track{height:14px;border-radius:999px;background:var(--fill-2);overflow:hidden}
+.svy-row .b-track i,.svy-bar .b-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--forest),var(--gold));transition:width .2s ease-out}
+.svy-row .b-val{font-size:12px;font-weight:800;color:var(--forest);text-align:right;white-space:nowrap}
+.svy-bar{display:grid;grid-template-columns:54px minmax(0,1fr) 78px;align-items:center;gap:8px}
+.svy-bar .b-lbl{font-size:12.5px;font-weight:700}
+.svy-bar .b-val{font-size:12px;font-weight:800;color:var(--forest);text-align:right;white-space:nowrap}
+.svy-item{background:var(--fill);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.svy-item-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.svy-item-head b{font-size:14px;font-weight:800}
+.svy-item-head span{font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap}
+.svy-item .svy-bar{margin-top:5px}
+.steppers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.stp{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.stp .s-lbl{font-size:10.5px;font-weight:700;color:var(--quiet)}
+.stp button{width:100%;height:44px;display:grid;place-items:center;border-radius:9px;background:var(--card);color:var(--forest);font-size:17px;font-weight:800;box-shadow:inset 0 0 0 1px var(--fill-2)}
+.stp button:active{transform:scale(.94);background:var(--gold-soft)}
+.stp .s-val{font-size:14px;font-weight:800;color:var(--text);line-height:1.6;min-height:22px}
+.paste-box{display:block;width:100%;min-height:84px;border:0;border-radius:12px;background:var(--fill);padding:10px 12px;font-size:13px;line-height:1.5;color:var(--text);resize:vertical}
+.paste-box::placeholder{color:var(--quiet);opacity:.85}
+.paste-box:focus{outline:none;box-shadow:0 0 0 2px var(--key)}
+.t-lbl{display:block;font-size:12px;font-weight:700;color:var(--quiet);margin:10px 0 5px}
+.t-comment{background:var(--fill);border-radius:12px;padding:4px 4px 4px 12px;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.4}
+.t-comment .c-txt{flex:1;min-width:0}
+.t-comment .c-txt small{display:block;color:var(--quiet);font-size:11px;font-weight:700}
+.t-comment .rm{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:10px;display:grid;place-items:center;color:var(--danger);font-weight:800;font-size:14px}
+.t-comment .rm.armed{background:var(--danger-soft);box-shadow:inset 0 0 0 1.5px var(--danger);font-size:12px}
+.t-addrow{display:flex;gap:6px;align-items:center}
+.t-addrow .t-in{font-weight:600;font-size:14px}
+.t-addrow .go{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--key);color:var(--on-key);font-size:13.5px;font-weight:800;white-space:nowrap}
+.t-addrow .go:active{transform:scale(.96)}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#111}
+  body > *:not(#printArea){display:none !important}
+  #printArea{display:block;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:#111}
+  #printArea h1{font-size:22px;font-weight:800;margin:0 0 4px}
+  #printArea .p-meta{font-size:12px;color:#555;margin-bottom:14px}
+  #printArea h2{font-size:15px;font-weight:800;margin:18px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #1F4A3A}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}
+  #printArea th,#printArea td{border:1px solid #bbb;padding:6px 8px;text-align:left}
+  #printArea th{background:#F5F0E1}
+  #printArea .p-comment{font-size:12.5px;margin:3px 0;padding-left:10px;text-indent:-10px}
+  @page{size:A4;margin:14mm}
+}
 </style>
 </head>
 <body>
@@ -395,7 +506,7 @@ a{color:inherit}
         <p class="sub">켜는 순간, 우리 원 업무가 한자리에</p>
       </div>
     </div>
-    <div class="count-badge" id="countBadge">메뉴 49가지</div>
+    <div class="count-badge" id="countBadge">메뉴 52가지</div>
   </div>
 </header>
 
@@ -433,7 +544,7 @@ a{color:inherit}
 (function(){
 'use strict';
 
-/* ============ 메뉴 데이터 (총 49가지: 링크 23 + 체크·메모 26) ============ */
+/* ============ 메뉴 데이터 (총 52가지: 링크 23 + 체크·메모 26 + 도구 3) ============ */
 var TONES = ['mint','sky','cream','lav','peach','pink'];
 
 function L(id,label,icon,href,extra){
@@ -451,6 +562,11 @@ function M(id,label,icon,tpl,extra){
   if(extra){ for(var k in extra){ o[k]=extra[k]; } }
   return o;
 }
+function T(id,label,icon,tool,extra){
+  var o = {id:id,type:'tool',label:label,icon:icon,tool:tool};
+  if(extra){ for(var k in extra){ o[k]=extra[k]; } }
+  return o;
+}
 
 var CATS = [
   {
@@ -463,6 +579,8 @@ var CATS = [
       L('office-admin','모바일 교무실','📱','https://ehjt222-dotcom.github.io/womankids-ys/office-admin/',{sub:'비밀번호 입력 후 이용',kw:'교무실 행정 비밀번호'}),
       L('roundtable','AI 원탁 회의실','🏛️','https://ehjt222-dotcom.github.io/womankids-ys/roundtable/',{kw:'회의 회의실 기획 원탁'}),
       L('pickle-office','피클 사무실','🖥️','https://pickle-office-qkzo87.web.app',{kw:'사무실 비서실 대시보드'}),
+      T('leave-calc','연차 계산기','🧮','leave',{sub:'입사일만 넣으면 자동 계산',kw:'연차 계산기 휴가 발생 잔여 소멸 입사일 근로기준법 사용 기록'}),
+      T('edu-status','보수교육 이수 현황','📜','edu',{sub:'다음 대상일·이수율 자동',kw:'보수교육 이수 현황 연수 교육 대상자 주기 일반직무 특별직무 승급교육 장기미종사자 이수율'}),
       C('daily-handover','일일 출근·인수인계','🕘',[
         '오늘 출근·결근·대체 근무 확인',
         '지각·조퇴·외출 인계 완료',
@@ -675,6 +793,7 @@ var CATS = [
       L('guestbook','교실 디지털 방명록','📔','https://ehjt222-dotcom.github.io/womankids-ys/guestbook/',{kw:'방명록 교실 디지털'}),
       L('dream','20년 후 꿈','🌟','https://ehjt222-dotcom.github.io/womankids-ys/dream/',{kw:'20년 꿈 미래'}),
       L('blog','네이버 블로그','📝','https://blog.naver.com/8196077',{kw:'블로그 네이버 소식'}),
+      T('survey-analytics','부모 만족도조사 분석','📊','survey',{sub:'반별·항목별 그래프',kw:'만족도 조사 분석 부모 설문 반별 항목별 평균 만족률 그래프 의견 씨앗 새싹 나무 꽃잎 열매 혼합 인쇄 PDF'}),
       C('satisfaction','만족도조사 체크','📊',[
         '설문지·문항 준비',
         '학부모 안내문 발송',
@@ -1120,6 +1239,8 @@ function E(tag, cls){
 function openSheet(it){
   openItem = it;
   sheetState = loadState(it);
+  toolState = null;
+  toolHost = null;
   resetArmed = false;
   if(resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
   buildSheet();
@@ -1148,6 +1269,8 @@ function closeSheet(){
   document.body.classList.remove('lock');
   openItem = null;
   sheetState = null;
+  toolState = null;
+  toolHost = null;
   if(was){
     var t = document.querySelector('.tile[data-id="' + was.id + '"]');
     if(t){ try{ t.focus({ preventScroll:true }); }catch(e){} }
@@ -1155,6 +1278,7 @@ function closeSheet(){
 }
 
 function buildSheet(){
+  if(openItem && openItem.type === 'tool'){ buildToolSheet(); return; }
   var it = openItem, st = sheetState;
   var sheet = document.getElementById('sheet');
   sheet.textContent = '';
@@ -1385,6 +1509,13 @@ function onResetClick(){
   resetArmed = false;
   if(resetTimer){ clearTimeout(resetTimer); resetTimer = null; }
   lsDel(K(it.id));
+  if(it.type === 'tool'){
+    buildSheet();
+    var tbody = document.getElementById('sheetBody');
+    if(tbody) tbody.scrollTop = 0;
+    toast('샘플 데이터로 되돌렸어요');
+    return;
+  }
   sheetState = defaultState(it);
   buildSheet();
   updateBadge(it.id);
@@ -1395,7 +1526,9 @@ function onResetClick(){
 
 function buildCopyText(){
   var it = openItem, st = sheetState;
-  if(!it || !st) return '';
+  if(!it) return '';
+  if(it.type === 'tool') return toolCopyText();
+  if(!st) return '';
   var date = todayISO();
   var ta = document.getElementById('memo');
   var memoText = it.type === 'memo' ? (st.m || (ta ? ta.value : '') || '') : st.m;
@@ -1443,6 +1576,927 @@ function doCopy(text){
       fb.select();
     }
     toast('복사가 안 되면 보여 드린 내용을 길게 눌러 복사해 주세요');
+  }
+}
+
+/* ============ 도구형 메뉴 (보수교육 · 연차 · 만족도) ============ */
+var toolState = null;
+var toolHost = null;
+var svySel = null;
+var EDU_TYPES = ['일반직무','특별직무','승급교육','장기미종사자'];
+var EDU_CYCLE = 2;
+var SVY_CLASSES = ['씨앗','새싹','나무','꽃잎','열매','혼합'];
+var SVY_ITEMS = ['보육','급식','소통','안전','환경'];
+var SVY_SAMPLE = {
+  '씨앗':{
+    items:{'보육':[0,0,1,5,8],'급식':[0,0,2,5,7],'소통':[0,1,1,4,8],'안전':[0,0,0,6,8],'환경':[0,0,2,6,6]},
+    comments:['선생님이 늘 따뜻하게 맞아 주셔서 감사해요','아침 등원할 때 표정이 밝아졌어요','급식 메뉴를 집에서도 말해요']
+  },
+  '새싹':{
+    items:{'보육':[0,0,1,6,9],'급식':[0,1,1,7,7],'소통':[0,0,2,6,8],'안전':[0,0,1,4,11],'환경':[0,0,3,6,7]},
+    comments:['아이가 집에서 노래를 계속 불러요','소통이 빠르게 되어 좋아요','놀이터 바닥이 조금 미끄럽지 않으면 좋겠어요']
+  },
+  '나무':{
+    items:{'보육':[0,0,1,5,12],'급식':[0,0,2,6,10],'소통':[0,1,1,6,10],'안전':[0,0,0,7,11],'환경':[0,1,2,5,10]},
+    comments:['친구와 사이좋게 지내는 모습이 보여요','가정통신문을 더 미리 받고 싶어요','안전 교육을 자주 해 주셔서 믿음이 가요']
+  },
+  '꽃잎':{
+    items:{'보육':[0,0,2,6,7],'급식':[0,1,2,5,7],'소통':[0,0,1,6,8],'안전':[0,0,1,5,9],'환경':[0,0,2,6,7]},
+    comments:['놀이 기록을 보는 게 즐거워요','급식 양이 조금 더 많았으면 해요','원장님 인사가 늘 반가워요']
+  },
+  '열매':{
+    items:{'보육':[0,0,0,4,9],'급식':[0,0,1,4,8],'소통':[0,0,1,5,7],'안전':[0,0,0,3,10],'환경':[0,0,1,4,8]},
+    comments:['초등학교 준비를 잘 도와주셔서 감사해요','하원 시간 안내가 정확해요','항상 응원할게요']
+  },
+  '혼합':{
+    items:{'보육':[0,0,1,4,5],'급식':[0,1,1,4,4],'소통':[0,0,1,5,4],'안전':[0,0,0,5,5],'환경':[0,0,2,4,4]},
+    comments:['형님들이 동생을 잘 챙겨요','실내 놀이감이 더 다양했으면 좋겠어요']
+  }
+};
+
+function uid(){ return 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function round2(n){ return Math.round(n * 100) / 100; }
+function parseISO(s){
+  var p = String(s || '').split('-');
+  if(p.length !== 3) return null;
+  var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  if(isNaN(d.getTime())) return null;
+  return d;
+}
+function toISO(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDaysISO(iso, n){
+  var d = parseISO(iso); if(!d) return '';
+  d.setDate(d.getDate() + n);
+  return toISO(d);
+}
+function addMonthsISO(iso, n){
+  var d = parseISO(iso); if(!d) return '';
+  var y = d.getFullYear(), m = d.getMonth() + n, dd = d.getDate();
+  var last = new Date(y, m + 1, 0).getDate();
+  return toISO(new Date(y, m, Math.min(dd, last)));
+}
+function addYearsISO(iso, n){ return addMonthsISO(iso, n * 12); }
+function dayDiff(fromISO, toISOv){
+  var a = parseISO(fromISO), b = parseISO(toISOv);
+  if(!a || !b) return null;
+  return Math.round((b.getTime() - a.getTime()) / 86400000);
+}
+function escHTML(s){
+  return String(s).replace(/[&<>"]/g, function(ch){ return ch === '&' ? '&amp;' : (ch === '<' ? '&lt;' : (ch === '>' ? '&gt;' : '&quot;')); });
+}
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  if(/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function armDelete(btn, idleText, armedText, cb){
+  var armed = false, timer = null;
+  btn.addEventListener('click', function(){
+    if(!armed){
+      armed = true; btn.classList.add('armed'); btn.textContent = armedText;
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ armed = false; btn.classList.remove('armed'); btn.textContent = idleText; timer = null; }, 3000);
+      return;
+    }
+    if(timer) clearTimeout(timer);
+    armed = false; btn.classList.remove('armed'); btn.textContent = idleText;
+    cb();
+  });
+}
+function addInfo(dl, k, v){
+  var dt = document.createElement('dt'); dt.textContent = k;
+  var dd = document.createElement('dd'); dd.textContent = v;
+  dl.appendChild(dt); dl.appendChild(dd);
+}
+
+/* ---------- 도구 상태 저장 ---------- */
+function defaultEduState(){
+  function row(name, type, last){
+    return { id:uid(), name:name, type:type, last:last, cycle:EDU_CYCLE, target:addYearsISO(last, EDU_CYCLE) };
+  }
+  return { rows:[
+    row('교사 1','일반직무','2025-11-20'),
+    row('교사 2','특별직무','2025-03-10'),
+    row('교사 3','승급교육','2024-12-05'),
+    row('교사 4','장기미종사자','2025-01-15'),
+    row('교사 5','일반직무','2024-12-31'),
+    row('교사 6','일반직무','2025-08-20')
+  ] };
+}
+function defaultLeaveState(){
+  function rec(date, days, note){ return { id:uid(), date:date, days:days, note:note }; }
+  var p1 = { id:uid(), name:'교사 1', hire:'2024-03-02', used:7.5, records:[rec('2026-08-10',3,'여름 휴가'), rec('2026-11-02',4.5,'개인 사정')] };
+  var p2 = { id:uid(), name:'교사 2', hire:'2021-09-01', used:12, records:[rec('2026-02-09',3,'겨울 휴가'), rec('2026-07-21',5,'여름 휴가'), rec('2026-10-12',4,'개인 사정')] };
+  var p3 = { id:uid(), name:'교사 3', hire:'2026-04-15', used:3, records:[rec('2026-10-05',3,'개인 사정')] };
+  var p4 = { id:uid(), name:'교사 4', hire:'2016-01-04', used:19, records:[rec('2026-02-16',5,'겨울 휴가'), rec('2026-07-20',7,'여름 휴가'), rec('2026-12-24',7,'연말 휴가')] };
+  return { people:[p1, p2, p3, p4], sel:p1.id };
+}
+function defaultSurveyClass(name){
+  var s = SVY_SAMPLE[name] || SVY_SAMPLE['씨앗'];
+  var items = {};
+  SVY_ITEMS.forEach(function(nm){ items[nm] = s.items[nm].slice(); });
+  return { items:items, comments:s.comments.map(function(t){ return { id:uid(), text:t }; }) };
+}
+function defaultSurveyState(){
+  var classes = {};
+  SVY_CLASSES.forEach(function(c){ classes[c] = defaultSurveyClass(c); });
+  return { classes:classes };
+}
+function toolDefault(it){
+  if(it.tool === 'edu') return defaultEduState();
+  if(it.tool === 'leave') return defaultLeaveState();
+  return defaultSurveyState();
+}
+function toolNormalize(it, o){
+  if(it.tool === 'edu'){
+    var rows = Array.isArray(o.rows) ? o.rows : [];
+    rows = rows.filter(function(r){ return r && typeof r === 'object'; }).map(function(r){
+      var cycle = parseInt(r.cycle, 10);
+      if(isNaN(cycle) || cycle < 1) cycle = EDU_CYCLE;
+      if(cycle > 5) cycle = 5;
+      return { id:String(r.id || uid()), name:String(r.name == null ? '' : r.name), type:EDU_TYPES.indexOf(r.type) >= 0 ? r.type : EDU_TYPES[0], last:String(r.last || ''), cycle:cycle, target:String(r.target || '') };
+    });
+    return { rows:rows };
+  }
+  if(it.tool === 'leave'){
+    var people = Array.isArray(o.people) ? o.people.filter(function(p){ return p && typeof p === 'object'; }).map(function(p){
+      var recs = Array.isArray(p.records) ? p.records.filter(function(x){ return x && typeof x === 'object'; }).map(function(x){
+        return { id:String(x.id || uid()), date:String(x.date || ''), days:Math.max(0, round2(parseFloat(x.days) || 0)), note:String(x.note || '') };
+      }) : [];
+      return { id:String(p.id || uid()), name:String(p.name == null ? '' : p.name), hire:String(p.hire || ''), used:Math.max(0, round2(parseFloat(p.used) || 0)), records:recs };
+    }) : [];
+    var sel = o.sel;
+    if(!people.some(function(p){ return p.id === sel; })) sel = people.length ? people[0].id : '';
+    return { people:people, sel:sel };
+  }
+  var src = (o.classes && typeof o.classes === 'object') ? o.classes : {};
+  var classes = {};
+  SVY_CLASSES.forEach(function(c){
+    var def = defaultSurveyClass(c);
+    var sc = (src[c] && typeof src[c] === 'object') ? src[c] : {};
+    var items = {};
+    SVY_ITEMS.forEach(function(nm){
+      var arr = (sc.items && Array.isArray(sc.items[nm])) ? sc.items[nm] : def.items[nm];
+      items[nm] = [0,1,2,3,4].map(function(k){ var v = parseInt(arr[k], 10); return (!isNaN(v) && v > 0) ? Math.min(9999, v) : 0; });
+    });
+    var comments = Array.isArray(sc.comments) ? sc.comments.filter(function(x){ return x && typeof x.text === 'string'; }).map(function(x){ return { id:String(x.id || uid()), text:x.text }; }) : def.comments;
+    classes[c] = { items:items, comments:comments };
+  });
+  return { classes:classes };
+}
+function toolLoad(it){
+  var raw = lsGet(K(it.id));
+  if(raw){
+    try{
+      var o = JSON.parse(raw);
+      if(o && typeof o === 'object') return toolNormalize(it, o);
+    }catch(e){}
+  }
+  return toolDefault(it);
+}
+function saveTool(){ if(openItem && toolState) lsSet(K(openItem.id), JSON.stringify(toolState)); }
+function rerenderTool(){
+  if(!openItem || openItem.type !== 'tool' || !toolHost) return;
+  var body = document.getElementById('sheetBody');
+  var top = body ? body.scrollTop : 0;
+  renderTool();
+  if(body) body.scrollTop = top;
+}
+function renderTool(){
+  if(!toolHost || !openItem) return;
+  if(openItem.tool === 'edu') renderEdu(toolHost);
+  else if(openItem.tool === 'leave') renderLeave(toolHost);
+  else renderSurvey(toolHost);
+}
+function toolCopyText(){
+  if(!openItem) return '';
+  if(openItem.tool === 'edu') return eduCopyText();
+  if(openItem.tool === 'leave') return leaveCopyText();
+  return surveyCopyText();
+}
+function buildToolSheet(){
+  var it = openItem;
+  var sheet = document.getElementById('sheet');
+  sheet.textContent = '';
+
+  var head = E('div', 'sheet-head');
+  var ic = E('div', 'sh-icon tone-' + it.tone);
+  ic.textContent = it.icon;
+  ic.setAttribute('aria-hidden', 'true');
+  var tw = E('div', 'sh-title');
+  var cat = E('p', 'sh-cat');
+  cat.textContent = it.cat.title;
+  var h2 = E('h2', '');
+  h2.id = 'sheetTitle';
+  h2.textContent = it.label;
+  tw.appendChild(cat);
+  tw.appendChild(h2);
+  var close = E('button', 'icon-btn');
+  close.id = 'sheetClose';
+  close.type = 'button';
+  close.setAttribute('aria-label', '닫기');
+  close.innerHTML = svgClose();
+  close.addEventListener('click', closeSheet);
+  head.appendChild(ic);
+  head.appendChild(tw);
+  head.appendChild(close);
+  sheet.appendChild(head);
+
+  var body = E('div', 'sheet-body');
+  body.id = 'sheetBody';
+  var host = E('div', '');
+  host.id = 'toolHost';
+  body.appendChild(host);
+
+  var acts = E('div', 'sheet-actions');
+  var favBtn = E('button', 'act');
+  favBtn.id = 'favBtn';
+  favBtn.type = 'button';
+  favBtn.addEventListener('click', function(){
+    var on = !isFav(it.id);
+    setFav(it.id, on);
+    toast(on ? '즐겨찾기에 고정했어요 ⭐' : '즐겨찾기에서 뺐어요');
+  });
+  var copyBtn = E('button', 'act primary');
+  copyBtn.id = 'copyBtn';
+  copyBtn.type = 'button';
+  copyBtn.textContent = it.tool === 'edu' ? '📋 CSV 복사' : (it.tool === 'leave' ? '📋 요약 복사' : '📋 결과 요약 복사');
+  copyBtn.addEventListener('click', function(){ doCopy(toolCopyText()); });
+  acts.appendChild(favBtn);
+  if(it.tool === 'survey'){
+    var printBtn = E('button', 'act');
+    printBtn.id = 'printBtn';
+    printBtn.type = 'button';
+    printBtn.textContent = '🖨️ A4 인쇄(PDF)';
+    printBtn.addEventListener('click', doSurveyPrint);
+    acts.appendChild(printBtn);
+  }
+  acts.appendChild(copyBtn);
+  var resetBtn = E('button', 'act danger');
+  resetBtn.id = 'resetBtn';
+  resetBtn.type = 'button';
+  resetBtn.textContent = '↺ 샘플로 되돌리기';
+  resetBtn.addEventListener('click', onResetClick);
+  acts.appendChild(resetBtn);
+  body.appendChild(acts);
+
+  var fb = document.createElement('textarea');
+  fb.id = 'copyFallback';
+  fb.className = 'fallback';
+  fb.setAttribute('readonly', '');
+  fb.setAttribute('aria-label', '복사할 문구');
+  fb.hidden = true;
+  body.appendChild(fb);
+
+  sheet.appendChild(body);
+
+  toolState = toolLoad(it);
+  toolHost = host;
+  svySel = svyGetSel();
+  renderTool();
+  refreshFavBtn();
+}
+
+/* ---------- 1) 보수교육 이수 현황 ---------- */
+function eduStatus(row){
+  var today = todayISO();
+  var target = row.target || (row.last ? addYearsISO(row.last, row.cycle || EDU_CYCLE) : '');
+  if(!target) return { key:'none', label:'미이수', pill:'bad', sub:'이수 기록 없음' };
+  var days = dayDiff(today, target);
+  if(days === null) return { key:'none', label:'미이수', pill:'bad', sub:'날짜 확인' };
+  var ty = +target.slice(0, 4), cy = +today.slice(0, 4);
+  if(days < 0) return { key:'bad', label:'미이수', pill:'bad', sub:'기한 지남', days:days, target:target };
+  if(ty === cy) return { key:'thisyear', label:'올해 대상', pill:'gold', sub:'D-' + days, days:days, target:target };
+  if(days <= 90) return { key:'soon', label:'임박', pill:'warn', sub:'D-' + days, days:days, target:target };
+  return { key:'done', label:'이수 완료', pill:'ok', sub:'다음 ' + ty + '년', days:days, target:target };
+}
+function eduStats(rows){
+  var c = { done:0, thisyear:0, soon:0, bad:0, none:0 };
+  rows.forEach(function(r){ c[eduStatus(r).key]++; });
+  var total = rows.length;
+  var valid = c.done + c.thisyear + c.soon;
+  return { c:c, total:total, valid:valid, rate: total ? Math.round(valid / total * 100) : 0 };
+}
+function eduPillText(s){
+  if(s.key === 'soon' || s.key === 'thisyear') return s.label + ' ' + s.sub;
+  if(s.key === 'bad') return '미이수 · 기한 지남';
+  if(s.key === 'none') return '미이수';
+  return '이수 완료';
+}
+function renderEdu(host){
+  var st = toolState;
+  var stats = eduStats(st.rows);
+  host.textContent = '';
+
+  var hint = E('p', 'tool-hint');
+  hint.textContent = '마지막 이수일과 주기를 넣으면 다음 대상일을 자동으로 계산해 기한을 색으로 알려 줘요. 이름은 "교사 1"처럼 가명으로 적어 주세요.';
+  host.appendChild(hint);
+
+  var sum = E('div', 't-sum');
+  var top = E('div', 't-sum-top');
+  var left = E('div', '');
+  var lbl = E('div', 't-sum-lbl'); lbl.textContent = '전체 유효 이수율';
+  var big = E('div', 't-sum-big'); big.id = 'eduRate'; big.textContent = stats.rate + '%';
+  left.appendChild(lbl); left.appendChild(big);
+  var side = E('div', 't-sum-side');
+  side.id = 'eduCounts';
+  side.textContent = '기한 내 ' + stats.valid + ' / ' + stats.total + '명';
+  top.appendChild(left); top.appendChild(side);
+  var meter = E('div', 't-meter');
+  var mi = document.createElement('i'); mi.style.width = stats.rate + '%'; meter.appendChild(mi);
+  var pills = E('div', 't-chiplist');
+  [['ok','이수 완료',stats.c.done],['gold','올해 대상',stats.c.thisyear],['warn','임박',stats.c.soon],['bad','미이수',stats.c.bad + stats.c.none]].forEach(function(a){
+    if(!a[2]) return;
+    var p = E('span', 'pill ' + a[0]); p.textContent = a[1] + ' ' + a[2] + '명'; pills.appendChild(p);
+  });
+  sum.appendChild(top); sum.appendChild(meter); sum.appendChild(pills);
+  host.appendChild(sum);
+
+  st.rows.forEach(function(r){
+    var s = eduStatus(r);
+    var card = E('div', 't-card'); card.dataset.row = r.id;
+    var head = E('div', 't-head');
+    var nameIn = document.createElement('input');
+    nameIn.className = 't-in'; nameIn.type = 'text'; nameIn.value = r.name; nameIn.placeholder = '교사 이름(가명)';
+    nameIn.setAttribute('aria-label', '교사 이름(가명)');
+    var pill = E('span', 'pill ' + s.pill); pill.textContent = eduPillText(s);
+    var del = E('button', 'xbtn'); del.type = 'button'; del.setAttribute('aria-label', (r.name || '교사') + ' 삭제'); del.textContent = '✕';
+    head.appendChild(nameIn); head.appendChild(pill); head.appendChild(del);
+    card.appendChild(head);
+
+    var grid = E('div', 't-grid2');
+    var f1 = E('label', 'fld'); var s1 = document.createElement('span'); s1.textContent = '교육 유형';
+    var sel = document.createElement('select'); sel.setAttribute('aria-label', '교육 유형');
+    EDU_TYPES.forEach(function(t){ var o = document.createElement('option'); o.value = t; o.textContent = t; if(t === r.type) o.selected = true; sel.appendChild(o); });
+    f1.appendChild(s1); f1.appendChild(sel);
+    var f2 = E('label', 'fld'); var s2 = document.createElement('span'); s2.textContent = '마지막 이수일';
+    var lastIn = document.createElement('input'); lastIn.type = 'date'; lastIn.value = r.last; lastIn.setAttribute('aria-label', '마지막 이수일');
+    f2.appendChild(s2); f2.appendChild(lastIn);
+    var f3 = E('label', 'fld'); var s3 = document.createElement('span'); s3.textContent = '주기(년)';
+    var cycIn = document.createElement('input'); cycIn.type = 'number'; cycIn.min = '1'; cycIn.max = '5'; cycIn.step = '1'; cycIn.inputMode = 'numeric'; cycIn.value = r.cycle; cycIn.setAttribute('aria-label', '교육 주기(년)');
+    f3.appendChild(s3); f3.appendChild(cycIn);
+    var f4 = E('label', 'fld'); var s4 = document.createElement('span'); s4.textContent = '다음 대상일 (자동·수정 가능)';
+    var tgtIn = document.createElement('input'); tgtIn.type = 'date'; tgtIn.value = r.target; tgtIn.setAttribute('aria-label', '다음 대상일');
+    f4.appendChild(s4); f4.appendChild(tgtIn);
+    grid.appendChild(f1); grid.appendChild(f2); grid.appendChild(f3); grid.appendChild(f4);
+    card.appendChild(grid);
+
+    nameIn.addEventListener('input', function(){ r.name = nameIn.value; saveTool(); });
+    sel.addEventListener('change', function(){ r.type = sel.value; saveTool(); });
+    lastIn.addEventListener('change', function(){ r.last = lastIn.value; r.target = r.last ? addYearsISO(r.last, r.cycle || EDU_CYCLE) : ''; saveTool(); rerenderTool(); });
+    cycIn.addEventListener('change', function(){
+      var v = parseInt(cycIn.value, 10);
+      if(isNaN(v) || v < 1) v = 1;
+      if(v > 5) v = 5;
+      r.cycle = v;
+      if(r.last) r.target = addYearsISO(r.last, v);
+      saveTool(); rerenderTool();
+    });
+    tgtIn.addEventListener('change', function(){ r.target = tgtIn.value; saveTool(); rerenderTool(); });
+    armDelete(del, '✕', '삭제?', function(){
+      st.rows = st.rows.filter(function(x){ return x.id !== r.id; });
+      saveTool(); rerenderTool(); toast('삭제했어요');
+    });
+    host.appendChild(card);
+  });
+
+  var add = E('button', 'addbtn'); add.type = 'button'; add.id = 'eduAdd'; add.textContent = '＋ 교사 추가';
+  add.addEventListener('click', function(){
+    var n = st.rows.length + 1;
+    var names = st.rows.map(function(x){ return x.name; });
+    while(names.indexOf('교사 ' + n) >= 0) n++;
+    st.rows.push({ id:uid(), name:'교사 ' + n, type:'일반직무', last:'', cycle:EDU_CYCLE, target:'' });
+    saveTool(); rerenderTool();
+  });
+  host.appendChild(add);
+
+  var note = E('p', 't-note');
+  note.textContent = '주기는 보통 만 2년이에요. 유형·기관에 따라 다르면 "주기(년)"를 고쳐 주세요. 색 기준: 기한 지남=미이수, 올해 안 대상=올해 대상, 90일 이내=임박, 그 밖=이수 완료.';
+  host.appendChild(note);
+}
+function eduCopyText(){
+  var st = toolState; var today = todayISO(); var stats = eduStats(st.rows);
+  var lines = ['[여광 ON · 보수교육 이수 현황] ' + today + ' 기준', '전체 유효 이수율: ' + stats.rate + '% (' + stats.valid + '/' + stats.total + '명)', '', '이름,교육 유형,마지막 이수일,주기(년),다음 대상일,상태'];
+  st.rows.forEach(function(r){
+    var s = eduStatus(r);
+    lines.push([r.name, r.type, r.last || '', r.cycle || EDU_CYCLE, r.target || '', eduPillText(s)].map(csvCell).join(','));
+  });
+  return lines.join('\n');
+}
+
+/* ---------- 2) 연차 계산기 ---------- */
+function calcLeave(hire, today){
+  var h = parseISO(hire), t = parseISO(today || todayISO());
+  if(!h || !t) return null;
+  if(t < h) return { future:true, granted:0, years:0, months:0 };
+  var months = (t.getFullYear() - h.getFullYear()) * 12 + (t.getMonth() - h.getMonth());
+  if(t.getDate() < h.getDate()) months--;
+  if(months < 0) months = 0;
+  var years = Math.floor(months / 12);
+  if(years < 1){
+    return {
+      future:false, years:0, months:months, totalMonths:months,
+      granted:Math.min(11, months),
+      yearStart:hire,
+      nextDate:addMonthsISO(hire, months + 1),
+      expire:addDaysISO(addYearsISO(hire, 1), -1),
+      note:'입사 1년 미만: 매월 개근 1일(최대 11일) · ' + addYearsISO(hire, 1) + '에 15일이 새로 발생해요.'
+    };
+  }
+  var extra = years >= 3 ? Math.min(10, Math.floor((years - 1) / 2)) : 0;
+  var nextDate = addYearsISO(hire, years + 1);
+  return {
+    future:false, years:years, months:months % 12, totalMonths:months,
+    granted:Math.min(25, 15 + extra),
+    yearStart:addYearsISO(hire, years),
+    nextDate:nextDate,
+    expire:addDaysISO(nextDate, -1),
+    note: years >= 3 ? ('가산 연차 ' + extra + '일 포함 (' + years + '년 근속)') : '1년 이상(3년 미만) 기본 15일 적용'
+  };
+}
+function updateLeaveNums(p, cal){
+  var granted = cal && !cal.future ? cal.granted : 0;
+  var left = Math.max(0, round2(granted - p.used));
+  var over = Math.max(0, round2(p.used - granted));
+  var e1 = document.getElementById('lvGranted'); if(e1) e1.textContent = (cal && !cal.future) ? granted + '일' : '—';
+  var e2 = document.getElementById('lvUsed'); if(e2) e2.textContent = p.used + '일';
+  var e3 = document.getElementById('lvLeft'); if(e3) e3.textContent = left + '일';
+  var ov = document.getElementById('lvOver');
+  if(ov){
+    if(over > 0){ ov.hidden = false; ov.textContent = '발생 연차보다 ' + over + '일 더 사용했어요'; }
+    else { ov.hidden = true; ov.textContent = ''; }
+  }
+}
+function renderLeave(host){
+  var st = toolState;
+  if(!st.people.length){
+    st.people.push({ id:uid(), name:'교사 1', hire:todayISO(), used:0, records:[] });
+    st.sel = st.people[0].id;
+  }
+  var p = st.people.filter(function(x){ return x.id === st.sel; })[0] || st.people[0];
+  st.sel = p.id;
+  var today = todayISO();
+  var cal = calcLeave(p.hire, today);
+  host.textContent = '';
+
+  var hint = E('p', 'tool-hint');
+  hint.textContent = '입사일을 넣으면 근로기준법 기준으로 발생 연차를 계산해요. 사용 일수나 사용 기록을 넣으면 잔여 연차와 예상 소멸일이 바로 바뀌어요. 이름은 "교사 1"처럼 가명으로 적어 주세요.';
+  host.appendChild(hint);
+
+  var chips = E('div', 't-chiplist');
+  st.people.forEach(function(pp){
+    var b = E('button', 't-chip'); b.type = 'button'; b.dataset.pid = pp.id;
+    b.setAttribute('aria-pressed', pp.id === p.id ? 'true' : 'false');
+    b.textContent = pp.name || '이름 없음';
+    b.addEventListener('click', function(){ st.sel = pp.id; saveTool(); rerenderTool(); });
+    chips.appendChild(b);
+  });
+  var addP = E('button', 't-chip add'); addP.type = 'button'; addP.id = 'leaveAddPerson'; addP.textContent = '＋ 직원 추가';
+  addP.addEventListener('click', function(){
+    var n = st.people.length + 1;
+    var names = st.people.map(function(x){ return x.name; });
+    while(names.indexOf('교사 ' + n) >= 0) n++;
+    var np = { id:uid(), name:'교사 ' + n, hire:todayISO(), used:0, records:[] };
+    st.people.push(np); st.sel = np.id; saveTool(); rerenderTool();
+  });
+  chips.appendChild(addP);
+  host.appendChild(chips);
+
+  var card = E('div', 't-card');
+  var head = E('div', 't-head');
+  var nameIn = document.createElement('input');
+  nameIn.className = 't-in'; nameIn.type = 'text'; nameIn.value = p.name; nameIn.placeholder = '직원 이름(가명)';
+  nameIn.setAttribute('aria-label', '직원 이름(가명)');
+  nameIn.addEventListener('input', function(){
+    p.name = nameIn.value; saveTool();
+    var cs = host.querySelectorAll('.t-chip[data-pid]');
+    for(var i = 0; i < cs.length; i++){ if(cs[i].dataset.pid === p.id) cs[i].textContent = p.name || '이름 없음'; }
+  });
+  head.appendChild(nameIn);
+  if(st.people.length > 1){
+    var delP = E('button', 'xbtn'); delP.type = 'button'; delP.id = 'leaveDelPerson';
+    delP.setAttribute('aria-label', (p.name || '직원') + ' 삭제'); delP.textContent = '✕';
+    armDelete(delP, '✕', '삭제?', function(){
+      st.people = st.people.filter(function(x){ return x.id !== p.id; });
+      st.sel = st.people.length ? st.people[0].id : '';
+      saveTool(); rerenderTool(); toast('직원을 삭제했어요');
+    });
+    head.appendChild(delP);
+  }
+  card.appendChild(head);
+
+  var grid = E('div', 't-grid2');
+  var f1 = E('label', 'fld'); var s1 = document.createElement('span'); s1.textContent = '입사일';
+  var hireIn = document.createElement('input'); hireIn.type = 'date'; hireIn.id = 'lvHire'; hireIn.value = p.hire; hireIn.setAttribute('aria-label', '입사일');
+  hireIn.addEventListener('change', function(){ p.hire = hireIn.value; saveTool(); rerenderTool(); });
+  f1.appendChild(s1); f1.appendChild(hireIn);
+  var f2 = E('label', 'fld'); var s2 = document.createElement('span'); s2.textContent = '사용 일수 (일)';
+  var usedIn = document.createElement('input'); usedIn.type = 'number'; usedIn.id = 'lvUsedIn'; usedIn.min = '0'; usedIn.step = '0.5'; usedIn.inputMode = 'decimal'; usedIn.value = p.used; usedIn.setAttribute('aria-label', '사용 일수');
+  usedIn.addEventListener('input', function(){
+    var v = parseFloat(usedIn.value);
+    if(isNaN(v) || v < 0) v = 0;
+    p.used = round2(v); saveTool(); updateLeaveNums(p, cal);
+  });
+  f2.appendChild(s2); f2.appendChild(usedIn);
+  grid.appendChild(f1); grid.appendChild(f2);
+  card.appendChild(grid);
+
+  var granted = cal && !cal.future ? cal.granted : 0;
+  var stats = E('div', 't-stats');
+  [['lvGranted', (cal && !cal.future) ? granted + '일' : '—', '발생 연차'], ['lvUsed', p.used + '일', '사용'], ['lvLeft', Math.max(0, round2(granted - p.used)) + '일', '잔여']].forEach(function(a){
+    var box = E('div', 't-stat');
+    var b = document.createElement('b'); b.id = a[0]; b.textContent = a[1];
+    var sp = document.createElement('span'); sp.textContent = a[2];
+    box.appendChild(b); box.appendChild(sp); stats.appendChild(box);
+  });
+  card.appendChild(stats);
+
+  var over = E('p', 't-note'); over.id = 'lvOver';
+  over.style.color = 'var(--danger)'; over.style.fontWeight = '700';
+  if(cal && !cal.future && p.used > granted){ over.textContent = '발생 연차보다 ' + round2(p.used - granted) + '일 더 사용했어요'; } else { over.hidden = true; }
+  card.appendChild(over);
+
+  var info = E('dl', 't-info');
+  if(cal && !cal.future){
+    addInfo(info, '근속', cal.years + '년 ' + cal.months + '개월');
+    addInfo(info, '계산 기준일', today + ' (오늘)');
+    addInfo(info, '연차 연도', cal.yearStart + ' ~ ' + cal.expire);
+    addInfo(info, '다음 발생일', cal.nextDate);
+    addInfo(info, '예상 소멸일', cal.expire);
+  } else if(cal && cal.future){
+    addInfo(info, '입사일', '오늘보다 뒤의 날짜예요');
+  } else {
+    addInfo(info, '입사일', '입사일을 넣어 주세요');
+  }
+  card.appendChild(info);
+
+  var note = E('p', 't-note');
+  note.textContent = '근로기준법 기준: 1년 미만은 매월 개근 1일(최대 11일), 1년 이상 15일, 3년 이상부터 매 2년마다 1일 가산(최대 25일).' + (cal && !cal.future ? ' ' + cal.note : '');
+  card.appendChild(note);
+  host.appendChild(card);
+
+  var sh = E('div', 't-subhead');
+  var h3 = document.createElement('h3'); h3.textContent = '사용 기록';
+  var cnt = document.createElement('span'); cnt.textContent = p.records.length + '건';
+  sh.appendChild(h3); sh.appendChild(cnt); host.appendChild(sh);
+
+  if(!p.records.length){
+    var none = E('p', 't-note'); none.style.margin = '0 0 10px'; none.textContent = '아직 사용 기록이 없어요. 아래에서 추가해 보세요.'; host.appendChild(none);
+  }
+  p.records.forEach(function(r){
+    var row = E('div', 't-rec');
+    var main = E('span', 'r-main');
+    var b = document.createElement('b'); b.textContent = (r.date || '날짜 없음') + ' · ' + r.days + '일';
+    main.appendChild(b);
+    if(r.note){ var sm = document.createElement('small'); sm.textContent = r.note; main.appendChild(sm); }
+    var rm = E('button', 'rm'); rm.type = 'button'; rm.setAttribute('aria-label', '사용 기록 삭제'); rm.textContent = '✕';
+    armDelete(rm, '✕', '삭제?', function(){
+      p.records = p.records.filter(function(x){ return x.id !== r.id; });
+      p.used = round2(Math.max(0, p.used - r.days));
+      saveTool(); rerenderTool(); toast('기록을 삭제했어요');
+    });
+    row.appendChild(main); row.appendChild(rm);
+    host.appendChild(row);
+  });
+
+  var form = E('div', 't-grid2'); form.style.marginTop = '10px';
+  var fd = E('label', 'fld'); var sd = document.createElement('span'); sd.textContent = '사용 날짜';
+  var recDate = document.createElement('input'); recDate.type = 'date'; recDate.id = 'lvRecDate'; recDate.value = today; recDate.setAttribute('aria-label', '사용 날짜');
+  fd.appendChild(sd); fd.appendChild(recDate);
+  var fdays = E('label', 'fld'); var sdays = document.createElement('span'); sdays.textContent = '사용 일수 (예: 0.5, 1, 3)';
+  var recDays = document.createElement('input'); recDays.type = 'number'; recDays.id = 'lvRecDays'; recDays.min = '0.5'; recDays.step = '0.5'; recDays.inputMode = 'decimal'; recDays.value = '1'; recDays.setAttribute('aria-label', '사용 일수');
+  fdays.appendChild(sdays); fdays.appendChild(recDays);
+  var fnote = E('label', 'fld'); fnote.style.gridColumn = '1 / -1'; var snote = document.createElement('span'); snote.textContent = '사유(선택)';
+  var recNote = document.createElement('input'); recNote.type = 'text'; recNote.id = 'lvRecNote'; recNote.placeholder = '예: 여름 휴가'; recNote.setAttribute('aria-label', '사용 사유');
+  fnote.appendChild(snote); fnote.appendChild(recNote);
+  form.appendChild(fd); form.appendChild(fdays); form.appendChild(fnote);
+  host.appendChild(form);
+
+  var addRec = E('button', 'addbtn'); addRec.type = 'button'; addRec.id = 'lvAddRec'; addRec.textContent = '＋ 사용 기록 추가'; addRec.style.marginTop = '8px';
+  addRec.addEventListener('click', function(){
+    var date = recDate.value || today;
+    var days = parseFloat(recDays.value);
+    var noteV = recNote.value.trim();
+    if(isNaN(days) || days <= 0){ toast('사용 일수를 0.5일 이상으로 넣어 주세요'); return; }
+    days = round2(days);
+    p.records.push({ id:uid(), date:date, days:days, note:noteV });
+    p.used = round2(p.used + days);
+    saveTool(); rerenderTool(); toast(days + '일 사용 기록을 추가했어요');
+  });
+  host.appendChild(addRec);
+}
+function leaveCopyText(){
+  var st = toolState; var today = todayISO();
+  var lines = ['[여광 ON · 연차 계산기] ' + today + ' 기준'];
+  st.people.forEach(function(p){
+    var cal = calcLeave(p.hire, today);
+    lines.push('');
+    lines.push((p.name || '직원') + ' · 입사 ' + (p.hire || '—') + (cal && !cal.future ? ' (' + cal.years + '년 ' + cal.months + '개월)' : ''));
+    if(cal && !cal.future){
+      var granted = cal.granted;
+      lines.push('  발생 ' + granted + '일 / 사용 ' + p.used + '일 / 잔여 ' + Math.max(0, round2(granted - p.used)) + '일');
+      lines.push('  다음 발생일 ' + cal.nextDate + ' · 예상 소멸일 ' + cal.expire);
+    } else {
+      lines.push('  입사일을 확인해 주세요');
+    }
+  });
+  return lines.join('\n');
+}
+
+/* ---------- 3) 부모 만족도조사 분석 ---------- */
+function svyGetSel(){
+  try{
+    var v = sessionStorage.getItem('ygo_svy_sel');
+    if(v === '전체' || SVY_CLASSES.indexOf(v) >= 0) return v;
+  }catch(e){}
+  return SVY_CLASSES[0];
+}
+function svySetSel(v){
+  svySel = v;
+  try{ sessionStorage.setItem('ygo_svy_sel', v); }catch(e){}
+}
+function svyMerged(st){
+  var cls = { items:{}, comments:[] };
+  SVY_ITEMS.forEach(function(nm){ cls.items[nm] = [0,0,0,0,0]; });
+  SVY_CLASSES.forEach(function(c){
+    var cc = st.classes[c];
+    SVY_ITEMS.forEach(function(nm){ for(var i = 0; i < 5; i++){ cls.items[nm][i] += (+cc.items[nm][i] || 0); } });
+    cc.comments.forEach(function(cm){ cls.comments.push({ id:cm.id, text:cm.text, cls:c }); });
+  });
+  return cls;
+}
+function svyItemStats(counts){
+  var t = 0, s = 0, hi = 0;
+  for(var i = 0; i < 5; i++){
+    var c = +counts[i] || 0;
+    t += c; s += c * (i + 1);
+    if(i >= 3) hi += c;
+  }
+  return { total:t, avg: t ? s / t : 0, rate: t ? hi / t * 100 : 0 };
+}
+function svyClassStats(cls){
+  var items = {}, tot = 0, sum = 0, hi = 0;
+  SVY_ITEMS.forEach(function(nm){
+    var stt = svyItemStats(cls.items[nm]);
+    items[nm] = stt;
+    tot += stt.total;
+    sum += stt.avg * stt.total;
+    hi += (+cls.items[nm][3] || 0) + (+cls.items[nm][4] || 0);
+  });
+  return { items:items, total:tot, avg: tot ? sum / tot : 0, rate: tot ? hi / tot * 100 : 0 };
+}
+function fmtAvg(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+function fmtPct(v){
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? String(r) : r.toFixed(1)) + '%';
+}
+function svyParsePaste(text){
+  var lines = String(text || '').split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean);
+  var out = {}, order = 0, ok = 0;
+  lines.forEach(function(line){
+    var parts = line.replace(/,/g, ' ').replace(/\t/g, ' ').split(/\s+/).filter(Boolean);
+    if(!parts.length) return;
+    var name = null, nums = [];
+    if(SVY_ITEMS.indexOf(parts[0]) >= 0){ name = parts[0]; nums = parts.slice(1); }
+    else { name = SVY_ITEMS[order]; nums = parts; }
+    if(!name || nums.length < 5) return;
+    var arr = [];
+    for(var i = 0; i < 5; i++){
+      var v = parseInt(nums[i], 10);
+      if(isNaN(v) || v < 0) return;
+      arr.push(Math.min(9999, v));
+    }
+    out[name] = arr;
+    order++;
+    ok++;
+  });
+  return ok ? out : null;
+}
+function renderSurvey(host){
+  var st = toolState;
+  var sel = svySel || SVY_CLASSES[0];
+  var cls = sel === '전체' ? svyMerged(st) : st.classes[sel];
+  var stats = svyClassStats(cls);
+  host.textContent = '';
+
+  var hint = E('p', 'tool-hint');
+  hint.textContent = '가명 샘플 응답이 들어 있어요. 반을 고르고 5점 척도 응답 수를 고치거나 붙여넣으면 평균·만족률·그래프가 바로 바뀌어요.';
+  host.appendChild(hint);
+
+  var chips = E('div', 't-chiplist');
+  SVY_CLASSES.concat(['전체']).forEach(function(c){
+    var b = E('button', 't-chip'); b.type = 'button'; b.dataset.cls = c;
+    b.setAttribute('aria-pressed', c === sel ? 'true' : 'false');
+    b.textContent = c === '전체' ? '전체 반' : c + '반';
+    b.addEventListener('click', function(){ svySetSel(c); rerenderTool(); });
+    chips.appendChild(b);
+  });
+  host.appendChild(chips);
+
+  var sum = E('div', 't-sum');
+  var top = E('div', 't-sum-top');
+  var left = E('div', '');
+  var lbl = E('div', 't-sum-lbl'); lbl.textContent = (sel === '전체' ? '전체 반 ' : sel + '반 ') + '만족률 (4~5점)';
+  var big = E('div', 't-sum-big'); big.id = 'svyRate'; big.textContent = fmtPct(stats.rate);
+  left.appendChild(lbl); left.appendChild(big);
+  var side = E('div', 't-sum-side'); side.id = 'svySummary';
+  side.textContent = '평균 ' + fmtAvg(stats.avg) + '점 · 응답 ' + stats.total + '건';
+  top.appendChild(left); top.appendChild(side);
+  var meter = E('div', 't-meter'); var mi = document.createElement('i'); mi.style.width = Math.min(100, stats.rate) + '%'; meter.appendChild(mi);
+  sum.appendChild(top); sum.appendChild(meter);
+  host.appendChild(sum);
+
+  var sh1 = E('div', 't-subhead');
+  var h31 = document.createElement('h3'); h31.textContent = '반별 만족률 비교';
+  var sp1 = document.createElement('span'); sp1.textContent = '눌러서 그 반 보기';
+  sh1.appendChild(h31); sh1.appendChild(sp1); host.appendChild(sh1);
+  SVY_CLASSES.forEach(function(c){
+    var cs = svyClassStats(st.classes[c]);
+    var b = E('button', 'svy-row'); b.type = 'button'; b.dataset.cls = c;
+    b.setAttribute('aria-pressed', c === sel ? 'true' : 'false');
+    b.setAttribute('aria-label', c + '반 만족률 ' + fmtPct(cs.rate) + ', 평균 ' + fmtAvg(cs.avg) + '점');
+    var lb = E('span', 'b-lbl'); lb.textContent = c + '반';
+    var tr = E('span', 'b-track'); var fl = document.createElement('i'); fl.style.width = Math.min(100, cs.rate) + '%'; tr.appendChild(fl);
+    var vl = E('span', 'b-val'); vl.textContent = fmtPct(cs.rate);
+    b.appendChild(lb); b.appendChild(tr); b.appendChild(vl);
+    b.addEventListener('click', function(){ svySetSel(c); rerenderTool(); });
+    host.appendChild(b);
+  });
+
+  var sh2 = E('div', 't-subhead');
+  var h32 = document.createElement('h3'); h32.textContent = '항목별 분석 · ' + (sel === '전체' ? '전체 반' : sel + '반');
+  var sp2 = document.createElement('span'); sp2.textContent = '5점 만점';
+  sh2.appendChild(h32); sh2.appendChild(sp2); host.appendChild(sh2);
+  SVY_ITEMS.forEach(function(nm){
+    var ist = stats.items[nm];
+    var box = E('div', 'svy-item');
+    var hd = E('div', 'svy-item-head');
+    var bb = document.createElement('b'); bb.textContent = nm;
+    var sp = document.createElement('span'); sp.textContent = '평균 ' + fmtAvg(ist.avg) + '점 · 만족률 ' + fmtPct(ist.rate) + ' · ' + ist.total + '건';
+    hd.appendChild(bb); hd.appendChild(sp);
+    var bar = E('div', 'svy-bar');
+    var tr = E('span', 'b-track'); tr.style.gridColumn = '1 / -1'; var fl = document.createElement('i'); fl.style.width = Math.min(100, ist.rate) + '%'; tr.appendChild(fl);
+    bar.appendChild(tr);
+    box.appendChild(hd); box.appendChild(bar);
+    host.appendChild(box);
+  });
+
+  if(sel !== '전체'){
+    var sh3 = E('div', 't-subhead');
+    var h33 = document.createElement('h3'); h33.textContent = '응답 수 입력 · ' + sel + '반';
+    var sp3 = document.createElement('span'); sp3.textContent = '5점 척도(1~5점) · −/＋';
+    sh3.appendChild(h33); sh3.appendChild(sp3); host.appendChild(sh3);
+    SVY_ITEMS.forEach(function(nm){
+      var cc = st.classes[sel].items[nm];
+      var ist = svyItemStats(cc);
+      var box = E('div', 'svy-item');
+      var hd = E('div', 'svy-item-head');
+      var bb = document.createElement('b'); bb.textContent = nm;
+      var sp = document.createElement('span'); sp.textContent = '평균 ' + fmtAvg(ist.avg) + '점 · 만족률 ' + fmtPct(ist.rate);
+      hd.appendChild(bb); hd.appendChild(sp);
+      box.appendChild(hd);
+      var steps = E('div', 'steppers');
+      for(var k = 0; k < 5; k++){
+        (function(k){
+          var col = E('div', 'stp');
+          var sl = E('span', 's-lbl'); sl.textContent = (k + 1) + '점';
+          var minus = E('button', ''); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', nm + ' ' + (k + 1) + '점 빼기');
+          var val = E('span', 's-val'); val.textContent = cc[k];
+          var plus = E('button', ''); plus.type = 'button'; plus.textContent = '＋'; plus.setAttribute('aria-label', nm + ' ' + (k + 1) + '점 더하기');
+          minus.addEventListener('click', function(){ if(cc[k] > 0){ cc[k]--; saveTool(); rerenderTool(); } });
+          plus.addEventListener('click', function(){ if(cc[k] < 9999){ cc[k]++; saveTool(); rerenderTool(); } });
+          col.appendChild(sl); col.appendChild(minus); col.appendChild(val); col.appendChild(plus);
+          steps.appendChild(col);
+        })(k);
+      }
+      box.appendChild(steps);
+      host.appendChild(box);
+    });
+
+    var plbl = E('label', 't-lbl'); plbl.htmlFor = 'svyPaste'; plbl.textContent = '응답 수 붙여넣기 (한 줄에 문항 이름 + 1~5점 개수 5개)'; plbl.style.display = 'block';
+    var paste = document.createElement('textarea'); paste.id = 'svyPaste'; paste.className = 'paste-box'; paste.rows = 3;
+    paste.placeholder = '보육 0 1 2 9 14\n급식 1 1 3 10 11\n(문항 이름을 빼고 숫자 5개만 5줄로 넣어도 돼요)';
+    paste.setAttribute('aria-label', '응답 수 붙여넣기');
+    var applyBtn = E('button', 'addbtn'); applyBtn.type = 'button'; applyBtn.id = 'svyPasteApply'; applyBtn.textContent = '붙여넣은 응답 수로 적용'; applyBtn.style.marginTop = '6px';
+    applyBtn.addEventListener('click', function(){
+      var parsed = svyParsePaste(paste.value);
+      if(!parsed){ toast('형식을 확인해 주세요. 예) 보육 0 1 2 9 14'); return; }
+      Object.keys(parsed).forEach(function(nm){ st.classes[sel].items[nm] = parsed[nm]; });
+      saveTool(); rerenderTool(); toast('붙여넣은 응답 수로 바뀌었어요');
+    });
+    host.appendChild(plbl); host.appendChild(paste); host.appendChild(applyBtn);
+  } else {
+    var wholeNote = E('p', 't-note'); wholeNote.style.margin = '0 0 10px';
+    wholeNote.textContent = '응답 수를 고치거나 의견을 추가하려면 위에서 반을 먼저 골라 주세요.';
+    host.appendChild(wholeNote);
+  }
+
+  var sh4 = E('div', 't-subhead');
+  var h34 = document.createElement('h3'); h34.textContent = '한 줄 의견';
+  var sp4 = document.createElement('span'); sp4.id = 'svyCommentCount';
+  var totalComments = 0;
+  if(sel === '전체'){ SVY_CLASSES.forEach(function(c){ totalComments += st.classes[c].comments.length; }); sp4.textContent = totalComments + '건'; }
+  else { sp4.textContent = st.classes[sel].comments.length + '건'; }
+  sh4.appendChild(h34); sh4.appendChild(sp4); host.appendChild(sh4);
+
+  if(sel === '전체'){
+    SVY_CLASSES.forEach(function(c){
+      st.classes[c].comments.forEach(function(cm){
+        var row = E('div', 't-comment');
+        var tx = E('span', 'c-txt'); tx.textContent = cm.text;
+        var sm = document.createElement('small'); sm.textContent = c + '반'; tx.appendChild(sm);
+        var rm = E('button', 'rm'); rm.type = 'button'; rm.setAttribute('aria-label', '의견 삭제'); rm.textContent = '✕';
+        armDelete(rm, '✕', '삭제?', function(){
+          st.classes[c].comments = st.classes[c].comments.filter(function(x){ return x.id !== cm.id; });
+          saveTool(); rerenderTool(); toast('의견을 삭제했어요');
+        });
+        row.appendChild(tx); row.appendChild(rm); host.appendChild(row);
+      });
+    });
+  } else {
+    var cList = st.classes[sel].comments;
+    if(!cList.length){ var cn = E('p', 't-note'); cn.style.margin = '0 0 8px'; cn.textContent = '아직 의견이 없어요. 아래에서 추가해 보세요.'; host.appendChild(cn); }
+    cList.forEach(function(cm){
+      var row = E('div', 't-comment');
+      var tx = E('span', 'c-txt'); tx.textContent = cm.text;
+      var rm = E('button', 'rm'); rm.type = 'button'; rm.setAttribute('aria-label', '의견 삭제'); rm.textContent = '✕';
+      armDelete(rm, '✕', '삭제?', function(){
+        st.classes[sel].comments = st.classes[sel].comments.filter(function(x){ return x.id !== cm.id; });
+        saveTool(); rerenderTool(); toast('의견을 삭제했어요');
+      });
+      row.appendChild(tx); row.appendChild(rm); host.appendChild(row);
+    });
+    var addRow = E('div', 't-addrow'); addRow.style.marginTop = '8px';
+    var cin = document.createElement('input'); cin.type = 'text'; cin.id = 'svyCommentIn'; cin.className = 't-in'; cin.placeholder = '한 줄 의견 (가명·개인정보 없이)'; cin.setAttribute('aria-label', '한 줄 의견');
+    var go = E('button', 'go'); go.type = 'button'; go.id = 'svyCommentAdd'; go.textContent = '＋ 추가';
+    var addComment = function(){
+      var tx = cin.value.trim();
+      if(!tx) return;
+      st.classes[sel].comments.push({ id:uid(), text:tx });
+      saveTool(); rerenderTool(); toast('의견을 추가했어요');
+    };
+    go.addEventListener('click', addComment);
+    cin.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addComment(); } });
+    addRow.appendChild(cin); addRow.appendChild(go);
+    host.appendChild(addRow);
+  }
+}
+function surveyCopyText(){
+  var st = toolState; var today = todayISO(); var sel = svySel || SVY_CLASSES[0];
+  var lines = ['[여광 ON · 부모 만족도조사 분석] ' + today + ' 기준', ''];
+  lines.push('■ 반별 요약');
+  SVY_CLASSES.forEach(function(c){ var cs = svyClassStats(st.classes[c]); lines.push('· ' + c + '반: 평균 ' + fmtAvg(cs.avg) + '점 · 만족률 ' + fmtPct(cs.rate) + ' (' + cs.total + '건)'); });
+  var all = svyClassStats(svyMerged(st));
+  lines.push('· 전체: 평균 ' + fmtAvg(all.avg) + '점 · 만족률 ' + fmtPct(all.rate) + ' (' + all.total + '건)');
+  var targets = sel === '전체' ? SVY_CLASSES : [sel];
+  targets.forEach(function(c){
+    var cs = svyClassStats(st.classes[c]);
+    lines.push('');
+    lines.push('■ ' + c + '반 항목별');
+    SVY_ITEMS.forEach(function(nm){ var it = cs.items[nm]; lines.push('· ' + nm + ': 평균 ' + fmtAvg(it.avg) + '점 · 만족률 ' + fmtPct(it.rate) + ' (' + it.total + '건)'); });
+    if(st.classes[c].comments.length){
+      lines.push('■ ' + c + '반 한 줄 의견');
+      st.classes[c].comments.forEach(function(cm){ lines.push('· ' + cm.text); });
+    }
+  });
+  return lines.join('\n');
+}
+function svyReportHTML(sel){
+  var st = toolState; var today = todayISO();
+  var h = '';
+  h += '<h1>부모 만족도조사 결과</h1>';
+  h += '<div class="p-meta">국공립 여성의광장어린이집 · 여광 ON · ' + today + ' 기준 · 가명 샘플 응답 포함</div>';
+  h += '<h2>반별 요약</h2><table><thead><tr><th>반</th><th>응답</th><th>평균 점수</th><th>만족률(4~5점)</th></tr></thead><tbody>';
+  SVY_CLASSES.forEach(function(c){
+    var cs = svyClassStats(st.classes[c]);
+    h += '<tr><td>' + c + '반</td><td>' + cs.total + '건</td><td>' + fmtAvg(cs.avg) + '점</td><td>' + fmtPct(cs.rate) + '</td></tr>';
+  });
+  var all = svyClassStats(svyMerged(st));
+  h += '<tr><td><b>전체</b></td><td>' + all.total + '건</td><td><b>' + fmtAvg(all.avg) + '점</b></td><td><b>' + fmtPct(all.rate) + '</b></td></tr>';
+  h += '</tbody></table>';
+  var targets = sel === '전체' ? SVY_CLASSES : [sel];
+  targets.forEach(function(c){
+    var cs = svyClassStats(st.classes[c]);
+    h += '<h2>' + c + '반 항목별 결과</h2><table><thead><tr><th>항목</th><th>응답</th><th>평균</th><th>만족률</th></tr></thead><tbody>';
+    SVY_ITEMS.forEach(function(nm){ var it = cs.items[nm]; h += '<tr><td>' + nm + '</td><td>' + it.total + '건</td><td>' + fmtAvg(it.avg) + '점</td><td>' + fmtPct(it.rate) + '</td></tr>'; });
+    h += '</tbody></table>';
+    if(st.classes[c].comments.length){
+      h += '<h2>' + c + '반 한 줄 의견</h2>';
+      st.classes[c].comments.forEach(function(cm){ h += '<p class="p-comment">· ' + escHTML(cm.text) + '</p>'; });
+    }
+  });
+  return h;
+}
+function doSurveyPrint(){
+  if(!openItem || openItem.tool !== 'survey' || !toolState) return;
+  var area = document.getElementById('printArea');
+  if(!area){ area = document.createElement('div'); area.id = 'printArea'; document.body.appendChild(area); }
+  area.innerHTML = svyReportHTML(svySel || SVY_CLASSES[0]);
+  try{
+    window.print();
+    toast('A4 인쇄·PDF 창을 열었어요');
+  }catch(e){
+    toast('인쇄 창을 열 수 없어요. 결과 요약을 복사해 주세요');
   }
 }
 
