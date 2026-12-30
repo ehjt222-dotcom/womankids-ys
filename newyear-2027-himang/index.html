@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B1530">
 <title>새해 복 많이 받으세요 🍊 희망이 오르골 · 2027</title>
-<meta name="description" content="2027년, 희망이처럼 웃음 가득한 한 해 되세요. 유리 스노우볼을 콕 누르면 희망이가 변신하고 오르골 멜로디가 흘러나와요. 희망이 &amp; 배희정 드림.">
+<meta name="description" content="2027년, 희망이처럼 웃음 가득한 한 해 되세요. 유리 스노우볼을 콕 누르면 희망이가 변신하고 오르골 멜로디가 흘러나와요. 희망이 드림.">
 <link rel="canonical" href="https://ehjt222-dotcom.github.io/womankids-ys/newyear-2027-himang/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="희망이 &amp; 배희정">
+<meta property="og:site_name" content="희망이 오르골">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="새해 복 많이 받으세요 🍊 희망이의 2027 새해 인사">
 <meta property="og:description" content="2027년, 희망이처럼 웃음 가득한 한 해 되세요 🍊❄️ 스노우볼을 콕 누르면 희망이가 변신하고, 오르골 멜로디가 흘러나와요.">
@@ -98,50 +98,54 @@ button:focus-visible{outline:2px solid var(--gold-hi); outline-offset:3px}
   max-width:calc(100vw - 40px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .to::before,.to::after{content:'✦'; font-weight:400; font-size:.72em; color:var(--gold); letter-spacing:0}
 
-/* ---------- 스노우볼 오르골 ---------- */
-.globe{position:relative; display:flex; flex-direction:column; align-items:center;
-  width:min(78vw, 330px); margin:16px auto 0; padding:0; border:0; background:none;
+/* ---------- 스노우볼 오르골 (입체 유리구 + 월넛 받침 프레임) ---------- */
+.globe{position:relative; display:block;
+  width:min(94vw, 366px); margin:6px auto 0; padding:0; border:0; background:none;
   cursor:pointer; -webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none; user-select:none; transform-origin:50% 80%}
-.globe-aura{position:absolute; left:50%; top:40%; width:148%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%;
+  -webkit-user-select:none; user-select:none}
+.globe-aura{position:absolute; left:50%; top:42%; width:132%; aspect-ratio:1/1; transform:translate(-50%,-50%); border-radius:50%;
   z-index:0; pointer-events:none;
-  background:radial-gradient(closest-side, rgba(246,214,148,.24) 0%, rgba(96,132,214,.15) 42%, rgba(11,21,48,0) 72%);
+  background:radial-gradient(closest-side, rgba(246,214,148,.22) 0%, rgba(96,132,214,.14) 42%, rgba(11,21,48,0) 72%);
   animation:auraPulse 5.6s ease-in-out infinite}
 @keyframes auraPulse{0%,100%{opacity:.8; transform:translate(-50%,-50%) scale(.97)} 50%{opacity:1; transform:translate(-50%,-50%) scale(1.04)}}
 
-.ball-wrap{position:relative; display:block; width:100%; aspect-ratio:1/1; z-index:1}
-.tap-ring{position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(246,214,148,.55);
+/* 무대: 895 × 1120 한 장면 (프레임 이미지 비율) */
+.stage{position:relative; display:block; width:100%; aspect-ratio:895/1120; z-index:1; transform-origin:50% 78%}
+.stage .frame{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:1;
+  -webkit-user-drag:none; -webkit-user-select:none; user-select:none}
+
+/* 유리구 안쪽 원 — 프레임에서 잰 값: 중심 (447,442) 반지름 296 / 895×1120 */
+.ball{position:absolute; left:16.8715%; top:13.0357%; width:66.1453%; aspect-ratio:1/1; z-index:2}
+.ball-clip{position:absolute; inset:0; border-radius:50%; overflow:hidden; background:#0E1B3A}
+.tap-ring{position:absolute; inset:-5px; border-radius:50%; border:2px solid rgba(246,214,148,.55);
   z-index:6; pointer-events:none; animation:tapPulse 2.8s ease-out infinite}
 @keyframes tapPulse{0%{transform:scale(.96); opacity:.75} 70%{transform:scale(1.12); opacity:0} 100%{transform:scale(1.12); opacity:0}}
 
-.ball{position:absolute; inset:0; display:block; border-radius:50%; overflow:hidden; background:#16284e;
-  box-shadow:
-    0 0 0 3px rgba(246,214,148,.92),
-    0 0 0 5px rgba(13,26,56,.95),
-    0 0 48px rgba(246,214,148,.30),
-    0 24px 44px rgba(0,0,0,.55)}
 .ph{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;
-  transition:opacity .5s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
-.ph-1{object-position:50% 30%}
-.ph-2{object-position:50% 36%; opacity:0; transform:scale(1.08)}
+  transition:opacity .5s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+.ph-1{object-position:50% 13%}
+.ph-2{object-position:47% 4%; opacity:0; transform:scale(1.09)}
 .is-face2 .ph-1{opacity:0; transform:scale(1.06)}
 .is-face2 .ph-2{opacity:1; transform:scale(1)}
 
-/* 유리 안쪽 그늘 + 반사 */
-.ball::after{content:''; position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:4;
-  box-shadow:inset 0 0 34px 10px rgba(7,15,36,.62), inset 0 -4px 14px 2px rgba(7,15,36,.42)}
-.glass{position:absolute; inset:0; border-radius:50%; z-index:5; pointer-events:none; mix-blend-mode:screen;
+/* 유리 안쪽 가장자리 그늘 (사진에 깊이를 넣어 준다) */
+.shade{position:absolute; inset:0; border-radius:50%; pointer-events:none; z-index:4;
   background:
-    radial-gradient(46% 30% at 28% 15%, rgba(255,255,255,.34), rgba(255,255,255,0) 70%),
-    radial-gradient(30% 20% at 72% 85%, rgba(255,220,150,.16), rgba(255,220,150,0) 70%),
-    radial-gradient(120% 120% at 50% 50%, rgba(255,255,255,0) 64%, rgba(255,240,214,.14) 90%, rgba(255,255,255,.34) 100%)}
-.snow{position:absolute; inset:0; width:100%; height:100%; border-radius:50%; pointer-events:none; z-index:3; display:block}
+    radial-gradient(circle closest-side, rgba(5,10,24,0) 61%, rgba(5,10,24,.20) 78%, rgba(5,10,24,.52) 92%, rgba(4,8,20,.78) 100%),
+    radial-gradient(96% 46% at 50% 0%, rgba(5,10,24,.44), rgba(5,10,24,0) 58%)}
+
+.snow{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; display:block}
+/* 유리구 곡면 반사광 — 사진 위에 screen 으로 겹침 */
+.glass-hl{position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:5; mix-blend-mode:screen}
+/* 스노우볼 바닥 눈더미 앞턱 — 사진 하단을 살짝 감싼다 (bbox 198,640–700,779) */
+.snow-front{position:absolute; left:22.1229%; top:57.1429%; width:56.0894%; height:12.4107%; display:block; pointer-events:none; z-index:3}
+
 .puff{position:absolute; inset:0; border-radius:50%; z-index:6; pointer-events:none; opacity:0;
   background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.95) 0%, rgba(255,250,235,.5) 38%, rgba(255,250,235,0) 72%)}
 .is-puff .puff{animation:puff .7s ease-out both}
 @keyframes puff{0%{opacity:0; transform:scale(.35)} 22%{opacity:.95} 100%{opacity:0; transform:scale(1.25)}}
 
-.is-shaking .ball-wrap{animation:globeShake 1.1s cubic-bezier(.36,.07,.19,.97) both}
+.is-shaking .stage{animation:globeShake 1.1s cubic-bezier(.36,.07,.19,.97) both}
 @keyframes globeShake{
   0%{transform:rotate(0deg) translateX(0)}
   10%{transform:rotate(2.8deg) translateX(5px)}
@@ -157,42 +161,32 @@ button:focus-visible{outline:2px solid var(--gold-hi); outline-offset:3px}
 /* 반짝이 */
 .spark{position:absolute; color:var(--gold-hi); pointer-events:none; z-index:7;
   text-shadow:0 0 14px rgba(246,214,150,.85); animation:twinkle 2.8s ease-in-out infinite; line-height:1}
-.spark.s1{left:-2%; top:20%; font-size:18px}
-.spark.s2{right:-2%; top:34%; font-size:13px; animation-delay:-.9s}
-.spark.s3{right:8%; top:-1%; font-size:15px; animation-delay:-1.7s}
-.spark.s4{left:5%; bottom:16%; font-size:12px; animation-delay:-.4s}
+.spark.s1{left:4%; top:12%; font-size:18px}
+.spark.s2{right:2%; top:27%; font-size:13px; animation-delay:-.9s}
+.spark.s3{right:13%; top:2%; font-size:15px; animation-delay:-1.7s}
+.spark.s4{left:2%; top:62%; font-size:12px; animation-delay:-.4s}
 @keyframes twinkle{0%,100%{opacity:.25; transform:scale(.8) rotate(0)} 50%{opacity:1; transform:scale(1.15) rotate(20deg)}}
 
-/* 받침대 */
-.base{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; width:74%; margin-top:-3.5%}
-.base-lip{width:88%; height:11px; border-radius:9px 9px 3px 3px;
-  background:linear-gradient(180deg,#FBE9BE 0%,#E7BD6C 45%,#B8862F 100%);
-  box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.65)}
-.base-body{width:100%; padding:9px 8px 11px; border-radius:4px 4px 20px 20px;
-  background:linear-gradient(180deg,#264473 0%,#152C55 48%,#0B1A36 100%);
-  border:1px solid rgba(235,199,126,.78); border-top:0;
-  box-shadow:0 16px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,244,214,.25), inset 0 -8px 14px rgba(0,0,0,.35);
-  display:flex; justify-content:center}
-.nameplate{display:inline-flex; align-items:center; gap:.5em; padding:5px 15px 6px; border-radius:7px; white-space:nowrap;
-  font-family:var(--serif); font-weight:700; font-size:clamp(11px,3.3vw,14px); letter-spacing:.06em; color:#FBE7B4;
-  background:linear-gradient(180deg,#1B355F,#0E2147); border:1px solid rgba(246,214,148,.85);
-  box-shadow:inset 0 0 0 2px rgba(9,18,40,.6), 0 2px 5px rgba(0,0,0,.4); text-shadow:0 1px 2px rgba(0,0,0,.6)}
-.nameplate::before,.nameplate::after{content:'✦'; font-weight:400; font-size:.62em; color:var(--gold); letter-spacing:0}
-
-/* 금빛 태엽 */
-.key{position:absolute; right:-5%; bottom:7%; width:18%; max-width:54px; z-index:3; pointer-events:none;
-  transform-origin:14% 50%; transform:rotate(-8deg)}
-.key svg{display:block; width:100%; height:auto; filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
-body[data-music="playing"] .key{animation:keySpin 1.9s linear infinite}
-@keyframes keySpin{from{transform:rotate(0deg)} to{transform:rotate(360deg)}}
+/* 황동 태엽 키 반짝임 (키 위치 84%, 75%) */
+.key-glint{position:absolute; left:84%; top:75%; width:32%; aspect-ratio:1/1; transform:translate(-50%,-50%);
+  border-radius:50%; pointer-events:none; z-index:4; mix-blend-mode:screen; opacity:.3;
+  background:radial-gradient(circle, rgba(255,238,186,.72) 0%, rgba(246,196,110,.26) 26%, rgba(246,196,110,0) 62%);
+  animation:keyGlow 3.4s ease-in-out infinite}
+@keyframes keyGlow{0%,100%{opacity:.2; transform:translate(-50%,-50%) scale(.9)} 50%{opacity:.5; transform:translate(-50%,-50%) scale(1.05)}}
+body[data-music="playing"] .key-glint{animation:keyPlay 1.15s ease-in-out infinite}
+@keyframes keyPlay{0%,100%{opacity:.4; transform:translate(-50%,-50%) scale(.94) rotate(0)} 50%{opacity:.95; transform:translate(-50%,-50%) scale(1.1) rotate(10deg)}}
+.key-star{position:absolute; left:78.5%; top:67.5%; font-size:15px; line-height:1; color:#FFF2CC; z-index:5; pointer-events:none;
+  text-shadow:0 0 12px rgba(255,224,150,.95); animation:twinkle 2.4s ease-in-out infinite}
+body[data-music="playing"] .key-star{animation:keyStar 1.05s linear infinite}
+@keyframes keyStar{0%{opacity:.15; transform:scale(.55) rotate(0)} 50%{opacity:1; transform:scale(1.25) rotate(180deg)} 100%{opacity:.15; transform:scale(.55) rotate(360deg)}}
 
 /* 떠오르는 음표 */
 .notes{position:absolute; inset:0; z-index:7; pointer-events:none; overflow:visible}
-.notes span{position:absolute; bottom:48%; font-size:16px; color:#F4D28C; opacity:0; font-weight:700;
+.notes span{position:absolute; top:16%; font-size:16px; color:#F4D28C; opacity:0; font-weight:700;
   text-shadow:0 0 10px rgba(255,234,180,.95)}
 .notes .n1{left:2%}
-.notes .n2{left:47%; font-size:19px; color:#EBC07A}
-.notes .n3{left:88%}
+.notes .n2{left:46%; top:6%; font-size:19px; color:#EBC07A}
+.notes .n3{left:87%; top:19%}
 body[data-music="playing"] .notes .n1{animation:noteRise 3.5s ease-out .4s infinite}
 body[data-music="playing"] .notes .n2{animation:noteRise 4.0s ease-out 1.5s infinite}
 body[data-music="playing"] .notes .n3{animation:noteRise 3.3s ease-out 2.5s infinite}
@@ -326,7 +320,7 @@ body[data-music="playing"] .mb-status .dot{background:#7FD3A8; box-shadow:0 0 0 
 /* ---------- 반응형 ---------- */
 @media (min-width:760px){
   .wrap{padding-top:calc(64px + env(safe-area-inset-top,0px)); padding-bottom:24px}
-  .globe{width:min(46vw, 360px, 42vh)}
+  .globe{width:min(46vw, 420px, 56vh)}
   .greet{font-size:40px}
   .letter-card{padding:20px 40px 20px}
   .letter p{font-size:15.5px; line-height:1.8; margin-bottom:7px}
@@ -340,17 +334,17 @@ body[data-music="playing"] .mb-status .dot{background:#7FD3A8; box-shadow:0 0 0 
 }
 @media (max-width:360px){
   .brand{font-size:11.5px}
-  .globe{width:min(80vw, 300px)}
+  .globe{width:min(96vw, 322px)}
   .polaroid{width:38vw}
   .music-btn{padding:0 22px}
 }
 @media (max-height:640px) and (max-width:759px){
   .wrap{padding-top:calc(52px + env(safe-area-inset-top,0px))}
-  .globe{width:min(62vw, 270px)}
+  .globe{width:min(70vw, 300px)}
   .greet{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
-  .globe-aura,.tap-ring,.spark,.notes span,.key,.music-btn,.is-shaking .ball-wrap,.ph{animation:none !important; transition:none !important}
+  .globe-aura,.tap-ring,.spark,.notes span,.key-glint,.key-star,.music-btn,.is-shaking .stage,.ph{animation:none !important; transition:none !important}
   .is-puff .puff{animation-duration:.4s !important}
   .fx{animation-duration:600ms !important}
 }
@@ -385,35 +379,29 @@ body[data-music="playing"] .mb-status .dot{background:#7FD3A8; box-shadow:0 0 0 
   <p class="to" id="toLine">소중한 분들께</p>
 
   <!-- ===== 스노우볼 오르골 ===== -->
-  <button id="globeBtn" class="globe" type="button" aria-label="스노우볼 — 누르면 희망이가 귤 모자에서 가방 속 모습으로 바뀌며 눈이 흩날려요" title="콕 눌러 희망이 바꾸기">
+  <button id="globeBtn" class="globe" type="button" aria-label="스노우볼 오르골 — 누르면 희망이가 귤 모자에서 가방 속 모습으로 바뀌며 눈이 흩날려요" title="콕 눌러 희망이 바꾸기">
     <span class="globe-aura" aria-hidden="true"></span>
     <span class="spark s1" aria-hidden="true">✦</span>
     <span class="spark s2" aria-hidden="true">✦</span>
     <span class="spark s3" aria-hidden="true">✧</span>
     <span class="spark s4" aria-hidden="true">✦</span>
     <span class="notes" aria-hidden="true"><span class="n1">♪</span><span class="n2">♫</span><span class="n3">✦</span></span>
-    <span class="ball-wrap">
-      <span class="tap-ring" aria-hidden="true"></span>
+    <span class="stage">
+      <img class="frame" src="globe-frame.webp" width="895" height="1120" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
       <span class="ball">
-        <img class="ph ph-1" src="himang-tangerine.jpg" width="800" height="1067" alt="귤 모자를 쓰고 담요에 싸인 채 혀를 내밀고 있는 희망이" decoding="async" fetchpriority="high">
-        <img class="ph ph-2" src="himang-bag.jpg" width="800" height="1067" alt="가방 속에서 혀를 내밀고 있는 희망이" decoding="async">
-        <canvas class="snow" aria-hidden="true"></canvas>
-        <span class="glass" aria-hidden="true"></span>
+        <span class="ball-clip">
+          <img class="ph ph-1" src="himang-tangerine.jpg" width="800" height="1067" alt="귤 모자를 쓰고 담요에 싸인 채 혀를 내밀고 있는 희망이" decoding="async" fetchpriority="high">
+          <img class="ph ph-2" src="himang-bag.jpg" width="800" height="1067" alt="가방 속에서 혀를 내밀고 있는 희망이" decoding="async">
+          <span class="shade" aria-hidden="true"></span>
+          <canvas class="snow" aria-hidden="true"></canvas>
+          <img class="glass-hl" src="globe-glass.webp" width="592" height="592" alt="" aria-hidden="true" decoding="async">
+        </span>
+        <span class="tap-ring" aria-hidden="true"></span>
         <span class="puff" aria-hidden="true"></span>
       </span>
-    </span>
-    <span class="base" aria-hidden="true">
-      <span class="base-lip"></span>
-      <span class="base-body"><span class="nameplate">2027 · 희망이 오르골</span></span>
-    </span>
-    <span class="key" aria-hidden="true">
-      <svg viewBox="0 0 64 44">
-        <g fill="none" stroke="#F3D593" stroke-width="4.2" stroke-linecap="round">
-          <path d="M4 22h26"/>
-          <circle cx="45" cy="12" r="9.5" stroke="#E2B45C"/>
-          <circle cx="45" cy="32" r="9.5" stroke="#E2B45C"/>
-        </g>
-      </svg>
+      <img class="snow-front" src="globe-snow.webp" width="502" height="139" alt="" aria-hidden="true" decoding="async">
+      <span class="key-glint" aria-hidden="true"></span>
+      <span class="key-star" aria-hidden="true">✦</span>
     </span>
   </button>
 
@@ -440,7 +428,7 @@ body[data-music="playing"] .mb-status .dot{background:#7FD3A8; box-shadow:0 0 0 
     <div class="rule" aria-hidden="true"><span>✦</span></div>
     <p class="sender">
       <span class="s-label">2027 정미년 새해 인사</span>
-      <strong>희망이 &amp; 배희정 드림</strong>
+      <strong>희망이 드림</strong>
       <span class="paw" aria-hidden="true">🐾 🐾 🐾</span>
     </p>
   </article>
@@ -893,7 +881,7 @@ SnowStage.prototype.makeFlake = function(initial){
     x = (Math.random()*2-1)*0.88;
     y = -0.92 + Math.random()*1.56;
     tries++;
-  } while((x*x + y*y > 0.86 || y > 0.80 + 0.08*x*x) && tries < 40);
+  } while((x*x + y*y > 0.86 || y > 0.69 + 0.11*x*x) && tries < 40);
   if(tries >= 40){ x = 0; y = -0.4; }
   var rnd = Math.random();
   return {
@@ -965,7 +953,7 @@ SnowStage.prototype.step = function(dt, t){
       var vn = f.vx*bx + f.vy*by;
       if(vn > 0){ f.vx -= 1.6*vn*bx; f.vy -= 1.6*vn*by; }
     }
-    var fy = 0.80 + 0.08*f.x*f.x;
+    var fy = 0.69 + 0.11*f.x*f.x;
     if(f.y > fy){
       f.y = fy;
       if(f.vy > 0.06 && act > 0.3){ f.vy *= -0.32; }
@@ -1176,7 +1164,7 @@ function toggleFace(){
   triggerShake(globeBtn, globeStage, false);
   globeStage.impulse(1.5);
   shakeChime();
-  var c = centerOf(globeBtn);
+  var c = centerOf(globeBtn.querySelector('.ball') || globeBtn);
   skyBurst(c.x, c.y, 26, false);
   spawnFx(c.x, c.y, 8);
 }
