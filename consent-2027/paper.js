@@ -65,7 +65,7 @@ window.PAPER = (k, sigSrc) => {
   const circle = (v, opts) => opts.map(o => v === o ? `<span class="o">${esc(o)}</span>` : esc(o)).join(" / ");
 
   const name = g("아이 이름"), parent = g("보호자1 성명");
-  const dm = String(k.first || "").match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+  const dm = String(k.first || "").match(/(\d{4})\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/);
   const date = dm ? `${dm[1]}년 &nbsp;${+dm[2]}월 &nbsp;${+dm[3]}일` : "2027년 &nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;일";
   const sign = sigSrc ? `<span class="sign"><img src="${esc(sigSrc)}" alt="서명"></span>` : `<span class="sign">(인)</span>`;
   const foot = (msg, noChild) => `<div class="ft">${msg ? `<p class="c">${msg}</p>` : ""}<div>${date}</div>
@@ -195,7 +195,7 @@ window.PAPER = (k, sigSrc) => {
   /* 5. 기타필요경비 동의서 — 금액은 아직 협의 중이라 금액 칸은 모두 "추후 확정 안내"로 인쇄해요 */
   {
     const F = "필요경비", ox = v => v === "동의함" || v === "신청(O)" ? `<span class="o">O</span>` : v === "동의하지 않음" || v === "신청 안 함(X)" ? `<span class="o">X</span>` : "";
-    const TBD = `추후 확정 안내<br><span class="small">(협의 중)</span>`;
+    const TBD = `추후 확정<br><span class="small">(협의 중)</span>`;
     /* 우리 원 특별활동 8종 — [이름, 대상 반, 출생연도] (index.html의 ACTS와 같은 내용) */
     const ACTS = [
       ["오감", "새싹·나무", ["2025", "2024"]],
@@ -212,19 +212,21 @@ window.PAPER = (k, sigSrc) => {
     const cls = { 0: "씨앗반", 1: "새싹반", 2: "나무반", 3: "꽃잎반", 4: "열매반" }[age] || "";
     const target = age < 0 ? "" : `${cls} (만 ${age === 4 ? "4·5" : age}세${year ? ` · ${year}년생` : ""})`;
     pages.push(page("2027학년 ○○어린이집 기타필요경비 동의서", `
+    <div class="tight">
     <p>우리 ○○어린이집은 금년도 고시된 필요경비 항목과 수납 상한액에 위배되지 않는 범위에서 아래와 같은 프로그램을 운영하여 아이들의 연령별 맞춤 프로그램을 운영하고자 합니다.</p>
     <p style="text-align:right">대상 : ${V(target)}</p>
     <table><colgroup><col style="width:15%"><col style="width:13%"><col><col style="width:8%"><col style="width:15%"><col style="width:11%"></colgroup>
       <tr><th>항 목</th><th>시·군<br>수납상한액</th><th>필요경비 사용가능한 내역<br>(종류/횟수/과목별 금액)</th><th>수납<br>주기</th><th>어린이집<br>실제 수납액</th><th>동의여부<br>(O/X)</th></tr>
       <tr><th>입학준비금</th><td class="c">${TBD}</td><td>상해보험료, 피복류 구입비<br><span class="small">(가방, 체육복, 도시락, 명찰, 전자출결태그 등)</span></td><td class="c">연</td><td class="c">${TBD}</td><td class="c">${ox(t(F, "입학준비금 (상해보험료·피복류구입비)"))}</td></tr>
-      <tr><th rowspan="${myActs.length + 1}">특별활동비</th><td class="c" rowspan="${myActs.length + 1}">${TBD}</td><td>특별활동 강사 인건비, 특별활동 교재교구 구입비 (주 1회)<br><span class="small">특별활동 8종: 오감(새싹·나무), 체육(전 연령), 영어(나무·꽃잎·열매), 키즈발레(새싹·나무), 키즈댄스(꽃잎·열매), 창의력블럭(꽃잎·열매), 오르프(꽃잎), 피아노(열매) · 특화수업: 승마·스케이트(열매반)</span></td><td class="c" rowspan="${myActs.length + 1}">월</td><td class="c">${TBD}</td><th class="small">신청여부<br>(O/X)</th></tr>
+      <tr><th rowspan="${myActs.length + 1}">특별활동비</th><td class="c" rowspan="${myActs.length + 1}">${TBD}</td><td>특별활동 강사 인건비, 교재교구 구입비 (주 1회)<br><span class="small">8종: 오감·체육·영어·키즈발레·키즈댄스·창의력블럭·오르프·피아노 / 특화: 승마·스케이트(열매반)</span></td><td class="c" rowspan="${myActs.length + 1}">월</td><td class="c">${TBD}</td><th class="small">신청여부<br>(O/X)</th></tr>
       ${myActs.map(([n, who]) => `<tr><td>${n} (${who})</td><td class="c">${TBD}</td><td class="c">${ox(t(F, `특별활동 신청 – ${n} (${who})`))}</td></tr>`).join("")}
       ${big ? `<tr><th>현장학습비</th><td class="c">${TBD}</td><td>현장학습비, 현장학습 체험비, 버스대절</td><td class="c">분기</td><td class="c">${TBD}</td><td class="c">${ox(t(F, "현장학습비"))}</td></tr>` : ""}
       <tr><th>부모부담행사비</th><td class="c">${TBD}</td><td>입학, 졸업, 연말, 생일, 재롱잔치 등 각종 행사, 앨범, 의류 대여비, 참여수업 등</td><td class="c">연</td><td class="c">${TBD}</td><td class="c">${ox(t(F, "부모부담행사비"))}</td></tr>
       ${big ? `<tr><th>지자체<br>특성화 비용</th><td class="c">${TBD}</td><td>보육교사에 의한 통상적인 연령별 보육 프로그램에 포함되지 않는 별도의 프로그램 활동에 필요한 개인에게 귀속되는 개인용 교재·교구비</td><td class="c">월</td><td class="c">${TBD}</td><td class="c">${ox(t(F, "지자체 특성화 비용"))}</td></tr>` : ""}
     </table>
-    <p class="small">※ 2027학년도 기타필요경비·특별활동비 금액과 시·군 수납 상한액은 원에서 협의 중이며, 확정되는 대로 안내합니다.<br>참고(2027년 1월 현재 납부 기준, 2027학년도 확정 금액 아님): 기타필요경비 씨앗·새싹반 57,000원 / 나무·꽃잎·열매반 97,000원 · 특별활동비 새싹반 41,000원 / 나무·꽃잎반 71,000원</p>
-    <p>O 입학준비금은 입학 후 1월 이상 경과자는 반환하지 않음.<br>O ○○어린이집에서 실시하는 각종 교육 활동을 위한 필요경비 및 특별활동비를 위의 범위 내에서 실시하며 그에 따른 비용은 수익자 부담을 원칙으로 하며 분기별 혹은 매월 납부함.<br>O 특별활동 미 신청 시 별도의 자체적으로 대체 프로그램을 마련합니다.</p>`,
+    <p class="small">※ 2027학년도 금액·시·군 수납 상한액은 원에서 협의 중이며 확정 후 안내합니다. 참고(2027년 1월 현재 기준, 2027학년도 확정 금액 아님): 기타필요경비 씨앗·새싹반 57,000원 / 나무·꽃잎·열매반 97,000원 · 특별활동비 새싹반 41,000원 / 나무·꽃잎반 71,000원</p>
+    <p class="small">O 입학준비금은 입학 후 1월 이상 경과자는 반환하지 않음. O 각종 교육 활동을 위한 필요경비 및 특별활동비는 위 범위 내에서 실시하며 수익자 부담을 원칙으로 분기별 혹은 매월 납부함. O 특별활동 미신청 시 자체 대체 프로그램을 마련합니다.</p>
+    </div>`,
     "위 사항에 대해 동의 (신청) 합니다"));
   }
 
