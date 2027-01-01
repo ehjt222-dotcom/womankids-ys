@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027학년도 ○○어린이집 아동개인기록카드</title>
+<meta name="description" content="○○어린이집 2027학년도 입학·재원 서류(부모동의서, 수요조사, 필요경비 동의 등)를 휴대폰으로 작성하고 서명해 제출하는 학부모용 페이지입니다.">
+<link rel="icon" href="favicon.svg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 차분한 가정통신문
+   IDEA: 원에서 나눠 주던 '개인기록카드 서류' 묶음을 한 장씩 넘기며 체크하고 마지막에 한 번 서명
+   PICTURE: 서식 자체 — 한 줄로 흐르는 서류 카드와 서명란
+   COLOUR and TYPE: 홈페이지와 같은 크림 바탕, 세이지 초록, 분홍·살구 포인트 / Gowun Batang + Gowun Dodum
+   LAYOUT: 가운데 한 칸(최대 720px), 위에 진행 막대, 맨 아래 서명과 제출 */
+:root{
+  --main:#6f9a5d;--main-dark:#557d45;--main-soft:#eef4e8;
+  --pink:#e08a9e;--pink-soft:#fbeef1;--point:#e9a85a;--point-soft:#fcf2e4;
+  --bg:#fcfaf6;--text:#4a3a2f;--soft:#84746a;--card:#fff;--line:#ece3d6;--err:#c2453d;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif;
+  --sans:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.3;text-wrap:balance;word-break:keep-all;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{background:var(--main-soft);border-bottom:1px solid var(--line);padding:34px 0 28px}
+header .kinder{color:var(--main-dark);font-size:15px;margin:0 0 6px;text-align:center}
+header h1{font-size:clamp(26px,6vw,36px);text-align:center}
+header h1 .sub{display:block;font-size:clamp(18px,4.2vw,22px);color:var(--soft);margin-bottom:4px}
+header p{margin:12px 0 0;color:var(--soft)}
+.hello{text-align:center;word-break:keep-all;margin-top:22px}
+.hello p{margin:0 0 16px;line-height:1.75}
+.hello p:last-child{margin-bottom:0}
+.hello b{color:var(--main-dark)}
+.demo{background:var(--point-soft);border:1px dashed var(--point);border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;font-size:14px;color:var(--soft)}
+.track{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--main);border-radius:9px;transition:width .35s}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:22px 0;box-shadow:0 4px 16px rgba(110,80,50,.05)}
+section.card[hidden],.f[hidden]{display:none}
+.grp{font-family:var(--serif);font-size:18px;color:var(--main-dark);margin:40px 4px -8px;display:flex;align-items:center;gap:10px}
+.grp::after{content:"";flex:1;height:1px;background:var(--line)}
+#forms>.grp:first-child{margin-top:28px}
+section.card h2{font-size:21px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+section.card h2 .t{font-size:var(--tsize,inherit);white-space:nowrap}
+.num{font-family:var(--sans);font-size:14px;color:var(--main-dark);background:var(--main-soft);border-radius:20px;padding:1px 10px;flex:none;font-weight:400}
+.only{font-family:var(--sans);font-size:13px;color:var(--point);font-weight:400;flex:none}
+.lead{color:var(--soft);margin:8px 0 12px;font-size:15px;line-height:1.75}
+.info{background:var(--bg);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:15px;line-height:1.75}
+.info ul,.info ol,.txt ul,.txt ol{padding-left:1.2em;margin:4px 0}
+details.more{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:8px 0 12px}
+summary{cursor:pointer;padding:10px 14px;font-size:15px;color:var(--main-dark);min-height:44px;display:flex;align-items:center}
+.txt{padding:0 16px 14px;font-size:15px;line-height:1.75}
+.tw{overflow-x:auto;margin:8px 0}
+.tw table{border-collapse:collapse;font-size:15px;line-height:1.5;min-width:100%}
+.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;background:#fff}
+.tw th{background:var(--main-soft);font-weight:400;white-space:nowrap}
+.tw table.wide{min-width:620px}
+.tw .r{text-align:right;white-space:nowrap}
+@media(max-width:600px){
+  .tw{overflow:visible}
+  .tw table,.tw table.wide{min-width:0;width:100%;display:block}
+  .tw tbody,.tw tr,.tw td{display:block}
+  .tw tr:first-child{display:none}
+  .tw tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tw td{border:0;padding:3px 0;background:none}
+  .tw td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--main-dark)}
+  .tw td:first-child{font-weight:700;font-size:15.5px;padding-bottom:6px;margin-bottom:4px;border-bottom:1px dashed var(--line)}
+  .tw td:first-child::before{display:none}
+  .tw td.empty{display:none}
+  .tw .r{text-align:left;white-space:normal}
+}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 14px}
+.f{grid-column:1/-1;margin:12px 0}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}
+.q{display:block;font-size:15px;margin-bottom:6px}
+.q b{color:var(--pink);font-weight:400}.q i{color:var(--soft);font-style:normal;font-size:14px}
+.note{color:var(--soft);font-size:14px;margin:6px 0 0}
+.warn{color:var(--err)}
+.hours{width:100%;border-collapse:collapse;margin:8px 0 10px;background:#fff;border-radius:10px;overflow:hidden}
+.hours th,.hours td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours th{color:var(--main-dark);width:45%}
+.hours td{font-variant-numeric:tabular-nums}
+.pts>b{display:block;color:var(--main-dark);margin-top:12px}
+.pts>b:first-child{margin-top:0}
+.pts ul{margin:2px 0 0;padding-left:18px}
+.pts li{margin:2px 0}
+.pts .when{margin-top:10px;background:#fff;border-radius:10px;padding:10px 12px;text-align:center;color:var(--err);font-size:15px}
+.pts .when b{color:var(--err)}
+.info,.more .txt,.tip,.lead{text-align:justify}
+.info th,.info td,.more .txt th,.more .txt td,.info li,.more .txt li{text-align:left}
+.info ol.just li,.txt ul.just li{text-align:justify}
+.pl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;margin:0 0 10px}
+.pl:last-child{margin-bottom:0}
+.pl h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15.5px;color:var(--text)}
+.pl h4 span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--main-soft);color:var(--main-dark);font-size:13px;flex:none}
+.pl ul{margin:0;padding-left:18px}
+.pl li{margin:3px 0}
+.pl li::marker{color:var(--main)}
+.docs{display:grid;gap:8px;margin:8px 0 0}
+.hasbox>div[data-has]{margin-top:12px}
+.hasbox>b+div[data-has]{margin-top:2px}
+.doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.doc>b{color:var(--main-dark)}
+.doc .cnt{font-size:12.5px;color:var(--err);background:#fbecea;border-radius:99px;padding:2px 8px;margin-left:4px}
+.doc ol{margin:6px 0 0;padding-left:20px}
+.doc li{margin:4px 0}
+.doc li em{font-style:normal;font-size:12px;color:#fff;background:var(--err);border-radius:4px;padding:1px 5px;margin-left:2px}
+.doc li small{display:block;color:var(--soft);font-size:13px}
+.agebox .age{display:inline-block;color:#fff;background:var(--main);border-radius:99px;padding:1px 12px;margin-bottom:4px}
+.agebox ul{margin:4px 0 0;padding-left:18px}.agebox li{margin:4px 0}
+.agebox li small{display:block;color:var(--soft);font-size:13.5px}
+.agebox li{margin:10px 0}.agebox .won{color:var(--main-dark)}
+.agebox li small.lim{font-size:12.5px;color:#a3998d;margin-top:2px}
+.fee{width:100%;border-collapse:collapse;margin:8px 0 0;background:#fff;border-radius:12px;overflow:hidden;font-size:15px;line-height:1.5}
+.fee th,.fee td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
+.fee tr:last-child th,.fee tr:last-child td{border-bottom:0}
+.fee tr:first-child th,.fee tr:first-child td{background:var(--main-soft);color:var(--main-dark);font-weight:400;padding:6px 10px}
+.fee th{font-weight:700;color:var(--text)}
+.fee td{width:38%;text-align:right;white-space:nowrap}
+.fee td b{color:var(--main-dark)}
+.fee small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;white-space:normal;margin-top:2px}
+.fee small.lim{color:#a3998d}
+.fee td small{white-space:nowrap}
+.fee td{width:1%}.fee3{width:100%;border-collapse:collapse;margin:8px 0 0;background:#fff;font-size:14px;line-height:1.5;table-layout:fixed}
+.fee3 th,.fee3 td{border:1px solid var(--line);padding:7px 6px;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.fee3 th{background:var(--main-soft);color:var(--main-dark);font-weight:400;font-size:13px;text-align:center}
+.fee3 th:first-child{width:46%}
+.fee3 td:not(:first-child) b{white-space:nowrap}
+.fee3 td:not(:first-child){text-align:right}
+.fee3 td b{color:var(--text)}
+.fee3 td:last-child b{color:var(--main-dark)}
+.fee3 small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px;text-align:left}
+.fee3 td:not(:first-child) small{text-align:right}
+.fee3 .dash{color:#c9bfb2}
+.f.chips .choice{gap:6px}
+.f.chips .ch{flex:0 0 auto}
+.f.chips .ch > span{min-height:0 !important;padding:6px 13px !important;border-radius:999px !important;font-size:14px !important;line-height:1.35 !important;white-space:nowrap}
+.f.chips .ch em.two{display:inline;flex-direction:row}
+.f.chips .ch em.two b{font-weight:400}
+.f.chips .ch em.two small{display:inline;font-size:12px;margin-left:2px}
+.fee3 .tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.fee3 .tags i{font-style:normal;font-size:11.5px;line-height:1.4;background:#f4efe7;color:#7d7266;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.fee3 .subj{display:flex;justify-content:space-between;gap:4px;margin-top:3px;padding-top:3px;border-top:1px dotted var(--line);color:var(--text)}
+.fee3 .subj em{font-style:normal;font-size:11px;color:#a3998d;display:block;line-height:1.3}
+.fee3 .subj>span:last-child{white-space:nowrap}
+.fee3 tr.ask td{border-top:0;padding:0 6px 8px;background:#fff}
+.fee3 tr.ask td:empty{display:none}
+.fee3 .f.inrow{margin:0 0 6px}
+.fee3 .f.inrow:last-child{margin-bottom:0}
+.fee3 .f.noq .q{display:none}
+.fee3 tr.ask td{background:#fbf8f3 !important;padding:6px 8px !important}
+.fee3 .f.inrow{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;margin:0}
+.fee3 .f.inrow + .f.inrow{margin-top:5px;padding-top:5px;border-top:1px dotted var(--line)}
+.fee3 .f.inrow::before{content:attr(data-short);font-size:13px;color:var(--soft);white-space:nowrap}
+.fee3 .f.inrow .q{display:none}
+.fee3 .f.inrow .msg{grid-column:1/-1}
+.fee3 .f.inrow .choice{gap:6px;flex-wrap:nowrap;justify-content:flex-end}
+.fee3 .f.inrow .ch{flex:0 1 96px}
+.fee3 .f.inrow .ch > span{min-height:0 !important;padding:5px 6px !important;border-radius:999px !important;font-size:13.5px !important;line-height:1.3 !important}
+.fee3 .f.inrow .ch small{display:none}
+.fee3 .f.inrow .ch em.two b{font-weight:400}
+.fee3 .f.inrow .q{font-size:13.5px;margin-bottom:4px;text-align:left}
+.fee3 tr.sum td{background:var(--main-soft);vertical-align:middle}
+.fee3 tr.sum td:last-child{text-align:right;line-height:1.9}
+.fee3 tr.sum span{color:var(--soft);font-size:12.5px}
+.fee3 tr.sum b{font-size:15.5px}
+.agebox .na{margin:8px 0 0;color:var(--soft);font-size:14px}
+.pledge{margin-top:14px;border-top:1px dashed #cdbfa9;padding-top:12px}
+.pledge span{color:var(--soft);font-size:14px}
+input[type=text],input[type=tel],input[type=date],input[type=time],select,textarea{width:100%;font:16px var(--sans);color:var(--text);background:#fff;border:1px solid #dcd0bf;border-radius:10px;padding:10px 12px;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+.ymd{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px}
+.ymd select{padding:10px 8px;text-align:center;text-align-last:center}
+body.pmode .ymd select{appearance:none;-webkit-appearance:none;background-image:none}
+:focus-visible,.ch input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--main) 45%,transparent);outline-offset:2px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.ch{position:relative;flex:1 1 130px}
+.choice:not(.col) .ch span:not(:has(.two)){white-space:nowrap}
+.choice.col .ch{flex-basis:100%}
+.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ch span{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 12px;border:1.5px solid #dcd0bf;border-radius:12px;background:#fff;text-align:center;line-height:1.4;font-size:16px}
+.choice.col .ch span{justify-content:flex-start;text-align:left}
+.ch input:checked+span{border-color:var(--main);background:var(--main-soft);color:var(--main-dark);font-weight:700}
+.ch input.no:checked+span{border-color:var(--pink);background:var(--pink-soft);color:#a9505f}
+.ch input:checked+span::before{content:"✓"}
+.ch .two{font-style:normal;display:flex;flex-direction:column;align-items:inherit}
+.choice:not(.col) .ch .two{align-items:center}
+.choice.col .ch .two{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:3px;text-align:left}
+.choice.col .ch .two small{font-size:12.5px;letter-spacing:-.2px}
+.choice.col .ch .two b{font-size:15.5px}
+.choice.col .ch input:checked+span .two{font-weight:400}
+.choice.col .ch input:checked+span .two b::before{content:"✓";margin-right:2px}
+.choice.col .ch span{padding-inline:10px}
+.ch .two small{font-size:13.5px;opacity:.8;font-weight:400;word-break:keep-all}
+.ch .two b{font-weight:inherit}
+.ch input:checked+span:has(.two)::before{content:none}
+.ch input:checked+span .two b::before{content:"✓ "}
+.bad .ch span,.bad input,.bad select,.bad textarea,.bad .pad{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;margin:6px 0 0;display:none}
+.bad .msg{display:block}
+.resume{background:var(--point-soft);border:1px solid var(--point);border-radius:16px;padding:16px 18px;margin:22px 0 0}
+.resume[hidden]{display:none}
+.resume p{margin:0 0 10px}
+.resume .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.resume .row span{flex:1 1 180px}
+.resume button{background:var(--main);color:#fff;border:0;padding:8px 16px;font-weight:700}
+.resume.ok{background:var(--main-soft);border-color:var(--main)}
+.editbox{text-align:left;background:var(--point-soft);border-radius:16px;padding:16px 18px;margin:22px 0 0}
+.editbox p{margin:6px 0}
+.linkrow{display:flex;gap:8px;margin-top:8px}
+.linkrow input{flex:1;font-size:14px}
+.go.small{width:auto;display:inline-block;margin:0;padding:8px 16px;font-size:16px;flex:none}
+.had{color:var(--main-dark);font-size:15px;margin:8px 0 0}
+.tip{background:var(--point-soft);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px;color:var(--text)}
+.up{position:relative;display:block}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.up span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:1.5px dashed var(--main);border-radius:14px;background:var(--main-soft);color:var(--main-dark);font-size:17px;font-weight:700}
+.up input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--main) 45%,transparent);outline-offset:2px}
+.flist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.flist li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 8px;background:#fff;font-size:15px}
+.flist .th{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none;background:var(--bg);display:grid;place-items:center;font-size:12px;color:var(--soft)}
+.flist .nm{flex:1;overflow-wrap:anywhere;line-height:1.35}
+.flist .nm small{display:block;color:var(--soft)}
+.flist button{background:none;border:1px solid var(--line);color:var(--soft);padding:4px 12px;flex:none}
+.flist li.wait{opacity:.6}
+.pad{position:relative;border:1.5px dashed #cdbfa9;border-radius:14px;background:#fff;height:190px;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;cursor:crosshair}
+.pad .hint{position:absolute;inset:0;display:grid;place-items:center;color:#bfb2a2;pointer-events:none}
+.pad .hint[hidden]{display:none}
+.padrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--soft);gap:10px;flex-wrap:wrap}
+button{font:16px var(--sans);cursor:pointer;border-radius:12px;min-height:44px}
+.ghost{background:none;border:1px solid var(--line);color:var(--soft);padding:6px 14px}
+.go{display:block;width:100%;background:var(--main);color:#fff;border:0;padding:16px;font-size:18px;font-weight:700;margin:6px 0 10px}
+.go:hover{background:var(--main-dark)}.go:disabled{opacity:.6;cursor:wait}
+.foot{color:var(--soft);font-size:14px;text-align:center;margin:8px 0 48px}
+.err{background:var(--pink-soft);border:1px solid var(--pink);border-radius:12px;padding:12px 14px;margin:10px 0;display:none}
+.done{display:none;text-align:center;padding:56px 0 64px}
+.seal{width:96px;height:96px;margin:0 auto 18px;border-radius:50%;background:var(--main-soft);display:grid;place-items:center;border:2px solid var(--main)}
+.done h2{font-size:28px}
+.done details{text-align:left;margin-top:24px}
+.done table{border-collapse:collapse;font-size:14px;width:100%;table-layout:fixed}
+.done td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.done td:first-child{color:var(--soft);width:50%}
+@media(max-width:600px){.f.h,.f.t{grid-column:1/-1}
+  section.card h2{flex-wrap:wrap;column-gap:8px;row-gap:6px;font-size:19.5px}
+  section.card h2 .num{flex-basis:auto}
+  section.card h2 .t{flex-basis:100%;order:2;font-size:var(--tsize,inherit);white-space:nowrap}
+  section.card h2 .only{order:1;align-self:center}section.card{padding:20px 16px;border-radius:14px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+/* 화면 모양 인쇄 (?print=1): 서류 하나가 A4 한 장 */
+@page{size:A4;margin:10mm}
+.ptool{display:none}
+body.pmode .ptool{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--main-soft);border-bottom:1px solid var(--line);padding:10px;font-size:15px}
+body.pmode [data-f="photo"],body.pmode .bar,body.pmode header,body.pmode #go,body.pmode .foot,body.pmode #err,body.pmode .msg,body.pmode #sec-sign,body.pmode .had,body.pmode .up{display:none!important}
+body.pmode main.wrap{max-width:none;width:718px;padding:0;margin:20px auto}
+body.pmode #form{pointer-events:none}
+body.pmode .tw{overflow:visible}
+.pg{transform-origin:top left;margin:0 0 30px;background:var(--bg)}
+.pg .ptop{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub,#8a7a6a);border-bottom:1px solid var(--line);padding:0 2px 4px;margin-bottom:10px}
+.pg>.grp{margin:4px 4px 10px!important}
+.pg>section.card{margin:0;box-shadow:none}
+.pid{display:flex;gap:18px;align-items:flex-start;margin:4px 0 14px}
+.pphoto{flex:none;width:calc(3cm / var(--z, 1));height:calc(4cm / var(--z, 1));border:1px solid #b9a98f;background:#fff;display:grid;place-items:center;overflow:hidden;text-align:center;color:#b9a98f;font-size:14px;line-height:1.4}
+.pphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.addrrow{display:flex;gap:8px}
+.addrrow input{flex:1;min-width:0}
+.addrbtn{flex:none;width:52px;border:1.5px solid var(--main,#7aa35a);border-radius:12px;background:var(--main-soft,#eef5e6);color:var(--main-dark,#4f7a32);display:grid;place-items:center;cursor:pointer;padding:0}
+.addrtip{margin:6px 2px 0;font-size:13.5px;color:var(--main-dark,#4f7a32)}
+#addrPop{position:fixed;inset:0;z-index:999;background:rgba(40,30,20,.45);display:grid;place-items:center;padding:16px}
+#addrPop .addrbox{width:min(520px,100%);height:min(620px,calc(100dvh - 32px));background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#addrPop .addrhead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee3d3;font-size:16px}
+#addrPop .addrhead button{border:0;background:none;font-size:20px;cursor:pointer;color:#8a7a6a;padding:4px 8px}
+#addrPop .addrwrap{flex:1;min-height:0}
+#addrPop .addrwait{padding:30px 16px;text-align:center;color:#8a7a6a}
+body.pmode .addrbtn,body.pmode .addrtip{display:none}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:10px}
+.phead>div:first-child{flex:1;min-width:0}
+.pside{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;align-content:start}
+.pside>.f,.pside>.f.h{margin:0;grid-column:auto}
+.prrn{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.prrn b{font-size:15px;font-weight:400}
+.prrn .rrn{display:flex;align-items:center;gap:0}
+.prrn .rrn i{width:26px;height:34px;border:1px solid #b9a98f;border-left-width:0;background:#fff}
+.prrn .rrn i:first-child,.prrn .rrn em+i{border-left-width:1px}
+.prrn .rrn em{font-style:normal;padding:0 6px;color:#8a7a6a}
+.prrn small{color:var(--sub,#8a7a6a);font-size:12.5px}
+.pg.att{width:718px}
+.pg.att .acap{margin:0 2px 8px;font-size:14px}
+.pg.att img{display:block;margin:0 auto;max-width:100%;max-height:940px;object-fit:contain}
+.pg.att .anote{font-size:14px;color:var(--sub,#8a7a6a);margin:0 2px 10px}
+.pg.att .alist{font-size:15px;line-height:1.6}
+.pg.att .acap b{font-size:18px}
+.pg.att .adoc0{margin-top:40px;padding:60px 20px;border:1.5px dashed #d8cbb6;border-radius:12px;text-align:center;font-size:17px;color:#8a7a6a;line-height:1.8}
+.pg.att .adoc0 small{font-size:14px}
+.aerr{color:#a9505f;font-weight:700}
+.psign{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:12px 6px 0;font-size:15px}
+.psign>span:first-child{flex-basis:100%;text-align:right;color:var(--sub,#8a7a6a);font-size:13.5px}
+.psign .sbox{display:inline-flex;align-items:center;justify-content:center;width:130px;height:52px;border-bottom:1px solid #b9a98f;color:#b9a98f;font-size:13px}
+.psign .sbox img{max-width:130px;max-height:52px;object-fit:contain}
+@media print{
+  body.pmode .ptool,body.pmode #resume{display:none!important}
+  body.pmode{background:#fff}
+  body.pmode *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.pmode main.wrap{margin:0}
+  .pg{margin:0;break-before:page;background:#fff}
+  #forms>.pg:first-child{break-before:auto}
+  .aerr{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ptool"><b>화면 모양 인쇄</b><span>서류 하나가 A4 한 장으로 나와요.</span><button type="button" class="go small" id="pprint">🖨 인쇄하기</button></div>
+<header><div class="wrap">
+  <h1><span class="sub">2027학년도 ○○어린이집</span>아동개인기록카드</h1>
+  <div class="hello">
+    <p>안녕하세요, 학부모님.<br>새 학기를 맞아 ○○어린이집과<br>함께해 주셔서 감사합니다.</p>
+    <p>부모님들의 편의를 위해 올해부터는<br>종이 서류 대신 <b>온라인으로</b><br>아동개인기록카드를 받습니다.</p>
+    <p>내용을 하나씩 읽어 보시고<br>천천히 작성해 주세요.<br>동의 여부를 빠짐없이 체크하신 뒤<br>맨 아래에 한 번 서명하시면<br>원으로 바로 전달됩니다.</p>
+    <p>제출한 뒤에도 생각나는 것이 있으면<br><b>언제든 다시 열람하여 수정하실 수 있어요.</b></p>
+  </div>
+  <div class="demo" id="demo" hidden>지금은 <b>연습 모드</b>예요. 제출해도 원으로 전달되지 않고, 이 기기 안에만 연습용으로 남아요.</div>
+</div></header>
+<div class="bar"><div class="wrap"><div class="track"><i id="prog"></i></div><span id="progtxt"></span></div></div>
+
+<main class="wrap">
+<div class="resume" id="resume" hidden></div>
+<form id="form" novalidate>
+  <div id="forms"></div>
+  <section class="card" id="sec-sign">
+    <h2><span class="num">마지막</span>보호자 서명</h2>
+    <p class="lead">위 서류의 내용을 모두 읽고 확인하였으며, 체크한 대로 동의·신청합니다. 아래 칸에 손가락이나 마우스로 서명해 주세요.</p>
+    <div class="f" data-need="sign">
+      <div class="pad" id="pad"><canvas id="cv"></canvas><div class="hint" id="hint">여기에 서명</div></div>
+      <div class="padrow"><span id="today"></span><button type="button" class="ghost" id="clear">다시 쓰기</button></div>
+      <p class="msg">서명을 해 주세요.</p>
+    </div>
+  </section>
+  <div class="err" id="err"></div>
+  <button class="go" id="go" type="submit">서류 제출하기</button>
+  <p class="foot">제출한 내용은 ○○어린이집만 확인합니다. 궁금한 점은 ☎ 000-000-0000 로 연락 주세요.</p>
+</form>
+<div class="done" id="done">
+  <div class="seal"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#557d45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></div>
+  <h2>제출이 끝났어요</h2>
+  <p>감사합니다. <span id="doneName"></span> 서류가 ○○어린이집에 전달되었어요.</p>
+  <div class="editbox">
+    <b>나중에 수정하고 싶으시면</b>
+    <p>아래 <b>수정용 주소</b>로 다시 들어오시면 제출한 내용이 그대로 열려요. 이 휴대폰에서는 사이트를 다시 열기만 해도 "수정하기" 단추가 보여요.</p>
+    <div class="linkrow"><input type="text" id="editLink" readonly aria-label="수정용 주소"><button type="button" class="go small" id="copyLink">주소 복사</button></div>
+    <p class="note" id="copied">복사한 주소를 카카오톡 '나와의 채팅'에 붙여 넣어 두시면 편해요. 이 주소를 아는 사람은 제출한 내용을 볼 수 있으니 다른 분께는 보내지 마세요.</p>
+  </div>
+  <details class="more"><summary>제출한 내용 보기</summary><div class="txt"><table id="sum"></table></div></details>
+  <p style="margin-top:26px"><button type="button" class="ghost" id="again">다른 아이 서류 작성하기</button></p>
+</div>
+</main>
+
+<script src="config.js"></script>
+<script>
+{
+/* ===== 어린이집에서 고치는 곳 ===================================== */
+/* 1) 구글 시트 연결 주소 (비어 있으면 연습 모드) */
+const SCRIPT_URL = SITE.scriptUrl;   /* config.js 에서 바꿔요 */
+SITE.page();
+/* 3) 서류 목록 — 2027학년도_개인기록카드서류.hwp 순서와 문구를 따름
+   type: agree(동의함/동의하지 않음) yesno(예/아니요) choice(하나 고르기) multi(여러 개) confirm(확인 체크)
+         text long date time tel select / need:false 는 선택 항목 / when: 다른 답에 따라 보이기
+   w:"h" 반 칸, "t" 3분의 1 칸 */
+const NEW = {id:"kind", is:"신입 (27학년도 신규 입학)"};
+const TBL = (head, rows) => `<div class="tw"><table${head.length > 4 ? ' class="wide"' : ""}><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${head[i]}"${String(c).trim() ? "" : ' class="empty"'}>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+/* 기타필요경비 표 — 2027학년도 금액은 아직 협의 중이라 금액 칸은 모두 "추후 확정"으로 보여줘요.
+   a = 아이 연령 (0 씨앗반, 1 새싹반, 2 나무반, 3 꽃잎반, 4 열매반) */
+const FEE = a => {
+  /* 사용 내역: 한 줄 요약 + 작은 꼬리표 */
+  const tags = list => `<span class="tags">${list.split(",").map(s => `<i>${s.trim()}</i>`).join("")}</span>`;
+  const subj = (n, who, won) => `<span class="subj"><span>${n ? n + " " : ""}<em>${who}</em></span>${won ? `<span>${won}</span>` : ""}</span>`;
+  const TBD = `<b>추후 확정</b><small>안내 (협의 중)</small>`;
+  const rows = [
+    ["입학준비금", `상해보험료 + 피복류${tags("가방, 체육복, 도시락, 명찰, 출결태그")}`, "연"],
+    ["특별활동비", `주 1회씩 · 강사비, 교재교구${subj("", "체육 업체명", "")}${subj("", "음악 업체명", "")}${subj("", "영어 업체명", "")}${tags("오감(새싹·나무), 키즈발레(새싹·나무), 키즈댄스(꽃잎·열매), 창의력블럭(꽃잎·열매), 피아노(열매)")}${subj("특화수업", "열매반", "승마·스케이트")}`, "월"],
+  ];
+  if (a > 0) rows.push(["현장학습비", `현장학습${tags("체험비, 버스대절")}`, "분기"]);
+  rows.push(["부모부담행사비", `행사·앨범·의류 대여·참여수업${tags("입학, 졸업, 연말, 생일, 재롱잔치")}`, "연"]);
+  if (a > 0) rows.push(["지자체 특성화 비용", `별도 프로그램 개인 교재·교구비`, "월"]);
+  const sum = `<tr class="sum"><td><b>최종 수납액</b><small>금액 확정 후 안내</small></td><td colspan="2">${TBD}</td></tr>`;
+  return `<table class="fee3"><tr><th>항목</th><th>시·군<br>상한액</th><th>실제<br>수납액</th></tr>${rows.map(([n, use, cyc]) => `<tr><td><b>${n}</b><small>${use}</small><small>수납 주기: ${cyc}</small></td><td>${TBD}</td><td>${TBD}</td></tr><tr class="ask"><td colspan="3" data-slot="${n}"></td></tr>`).join("")}${sum}</table>`;
+};
+/* 우리 원 특별활동 8종 — [이름, 대상 반, 신청할 수 있는 출생연도] */
+const ACTS = [
+  ["오감", "새싹·나무", ["2025", "2024"]],
+  ["체육", "전 연령", ["2026", "2025", "2024", "2023", "2022", "2021"]],
+  ["영어", "나무·꽃잎·열매", ["2024", "2023", "2022", "2021"]],
+  ["키즈발레", "새싹·나무", ["2025", "2024"]],
+  ["키즈댄스", "꽃잎·열매", ["2023", "2022", "2021"]],
+  ["창의력블럭", "꽃잎·열매", ["2023", "2022", "2021"]],
+  ["오르프", "꽃잎", ["2023"]],
+  ["피아노", "열매", ["2022", "2021"]],
+];
+const FORMS = SITE.fill([
+ { tag:"기본", group:"① 우리 아이와 가족", title:"영유아 기본 정보",
+   fields:[
+    {id:"kind", key:"구분", type:"choice", opts:["신입 (27학년도 신규 입학)","재원 (계속 다니는 아이)"]},
+    {id:"childName", key:"아이 이름", type:"text", w:"h"},
+    {id:"gender", key:"성별", type:"choice", opts:["남","여"], w:"h"},
+    {id:"birth", key:"생년월일", type:"ymd", w:"h", ph:"예: 2024.03.12"},
+    {id:"blood", key:"혈액형", type:"select", opts:["A형","B형","O형","AB형","모름"], w:"h", need:false},
+    {id:"photo", key:"아이 사진", type:"files", one:true, accept:"image/*", btn:"아이 사진 올리기", need:false, note:"증명사진처럼 얼굴이 정면으로 잘 보이는 사진 1장을 올려 주세요. 개인기록카드 사진 칸(3×4cm)에 들어가요."},
+    {id:"addr", key:"주소", type:"text"},
+    {id:"p1n", key:"보호자1 성명", type:"text", w:"t"},{id:"p1r", key:"보호자1 관계", type:"select", opts:["모","부","조모","조부","기타"], w:"t"},{id:"p1p", key:"보호자1 연락처", type:"tel", w:"t"},
+    {id:"p2n", key:"보호자2 성명", type:"text", w:"t", need:false},{id:"p2r", key:"보호자2 관계", type:"select", opts:["부","모","조모","조부","기타"], w:"t", need:false},{id:"p2p", key:"보호자2 연락처", type:"tel", w:"t", need:false},
+    {type:"info", html:`<div><b>* 보호자 정보</b><br>부, 모 연락처와 응급상황 시 부모와 신속하게 연락되지 않을 경우 연락 가능한 분(비상연락처)의 연락처를 기재해 주세요.</div>`},
+    {id:"e1n", key:"비상연락처1 이름", type:"text", w:"t"},{id:"e1r", key:"비상연락처1 관계", type:"text", w:"t", ph:"예: 할머니, 이모"},{id:"e1p", key:"비상연락처1 전화번호", type:"tel", w:"t"},
+    {id:"e2n", key:"비상연락처2 이름", type:"text", w:"t", need:false},{id:"e2r", key:"비상연락처2 관계", type:"text", w:"t", need:false, ph:"예: 할아버지, 삼촌"},{id:"e2p", key:"비상연락처2 전화번호", type:"tel", w:"t", need:false},
+   ] },
+ { tag:"입학신청서", title:"입학신청서", when:NEW, only:"신입원아만 해당",
+   lead:"위 영유아가 귀 어린이집에 입소하고자 신청합니다.",
+   fields:[
+    {key:"가족현황", type:"multi", opts:["부","모","조부모","형제","기타"]},
+    {key:"가족현황 기타 (몇 명)", type:"text", need:false, ph:"예: 이모 1명"},
+    {key:"건강상태", type:"choice", opts:["건강 양호","허약","질병","기타"]},
+    {key:"특이사항", type:"text", need:false},
+    {id:"prev", key:"타 어린이집 이용 시기", type:"choice", opts:["이용한 적 없음","만0세부터","만1세부터","만2세부터","만3세부터","만4세부터"]},
+    {key:"이전 어린이집 유형", type:"choice", opts:["가정","민간","국공립","유치원","기타"], when:{id:"prev", not:"이용한 적 없음"}},
+   ] },
+ { tag:"입소순위", title:"입소순위 증명서 제출 안내", when:NEW, only:"신입원아만 해당",
+   lead:"영유아보육법 제28조, 동법 시행규칙과 보육사업안내지침에 따라 입소우선순위가 정해져 있습니다. 해당하는 입소순위를 고르시고, 증빙서류를 첨부하여 제출해 주십시오.",
+   text:`<b>1순위 [자동연계]</b> — 서류 제출 불필요<ul><li>국민기초생활보장법 수급자</li><li>한부모가족지원법에 의한 보호대상자의 자녀</li><li>국민기초생활보장법 차상위계층의 자녀</li><li>보건복지부령이 정하는 장애등급 이상에 해당하는 자의 자녀</li><li>아동복지시설에서 생활 중인 영유아</li></ul>`,
+   fields:[
+    {id:"rankCat", key:"해당 순위", type:"multi", col:true, note:"해당하는 순위를 모두 골라 주세요.", opts:["1순위 (자동연계·취업·다문화·다자녀)","2순위 (기타 한부모·조손가족, 입양된 영유아)","3순위 (일반 영유아)"]},
+    {id:"rank", key:"1순위 해당 항목", type:"multi", col:true, when:{id:"rankCat", has:"1순위 (자동연계·취업·다문화·다자녀)"}, opts:["[자동연계] 위 자동연계 항목에 해당","부모가 모두 취업 중인 영유아","다문화가족의 영유아","자녀가 3명 이상인 가구 또는 영유아가 2자녀 가구의 영유아"]},
+    {key:"전체 자녀 수", type:"text", w:"h", ph:"명", note:"형제자매 모두 (초등학생 이상 포함)", when:{id:"rank", has:"자녀가 3명 이상인 가구 또는 영유아가 2자녀 가구의 영유아"}},
+    {key:"영유아 자녀 수", type:"text", w:"h", ph:"명", note:"초등학교 입학 전 자녀 (이번에 입소하는 아이 포함)", when:{id:"rank", has:"자녀가 3명 이상인 가구 또는 영유아가 2자녀 가구의 영유아"}},
+    {key:"증빙서류 첨부", type:"files", need:false, note:`<div class="info hasbox" style="margin-top:0"><b>증빙서류 안내</b><div data-has="rank|[자동연계] 위 자동연계 항목에 해당">[자동연계] 항목은 서류가 필요 없어요.</div>
+      <div data-has="rank|부모가 모두 취업 중인 영유아"><b>□ 부모가 모두 취업 중인 영유아</b><br><span class="warn"><b>아버지, 어머니 각각</b> 아래 서류를 내 주세요.</span>
+      <div class="docs"><div class="doc"><b>① 정규직</b> <span class="cnt">2가지 모두 제출</span><ol><li>재직증명서</li><li>4대보험피보험자격증명서<small>또는 소득세납세증명서, 근로소득원천징수영수증 중 1가지</small></li></ol></div>
+      <div class="doc"><b>② 비정규직</b> <span class="cnt">2가지 모두 제출</span><ol><li>근로계약서</li><li>고용·임금확인서<small>또는 소득금액증명원</small></li></ol></div>
+      <div class="doc"><b>③ 자영업자</b><ol><li>사업자등록증</li></ol></div></div>
+      </div>
+      <div data-has="rank|다문화가족의 영유아"><b>□ 다문화가족의 영유아</b><br>① 외국인등록증<br>② 가족관계증명서</div>
+      <div data-has="rank|자녀가 3명 이상인 가구 또는 영유아가 2자녀 가구의 영유아"><b>□ 다자녀 3자녀가구, 영유아 2자녀 가정의 영유아</b><br>① 가족관계증명서</div>
+      <div data-has="rankCat|2순위 (기타 한부모·조손가족, 입양된 영유아)"><b>□ 2순위: 기타 한부모·조손가족, 입양된 영유아</b><br><span class="warn"><b>해당하는 경우</b>의 서류를 내 주세요.</span>
+      <div class="docs"><div class="doc"><b>① 한부모가족</b> <span class="cnt">3가지 모두 제출</span><ol><li>가족관계증명서</li><li>한부모가족 증명서</li><li>주민등록등본</li></ol></div>
+      <div class="doc"><b>② 조손가족</b> <span class="cnt">2가지 모두 제출</span><ol><li>가족관계증명서</li><li>주민등록등본</li></ol></div>
+      <div class="doc"><b>③ 입양</b><ol><li>입양관계증명서</li></ol></div></div></div></div>
+      <p class="tip">종이 서류는 <b>휴대폰으로 사진을 찍어서</b> 올리셔도 돼요. 글자가 잘 보이게 밝은 곳에서 찍어 주세요.<br>PDF·한글·워드 파일도 올릴 수 있고, 여러 장을 한 번에 골라도 돼요.</p>`},
+    {key:"증빙서류", type:"confirm", label:"위에 첨부하지 못한 증빙서류는 원에 따로 제출하겠습니다."},
+   ] },
+ { tag:"제출서류", title:"제출 서류 첨부",
+   lead:"아래 서류를 휴대폰으로 사진 찍거나 파일로 올려 주세요. 올리기 어려우시면 원에 종이로 내셔도 돼요.",
+   fields:[
+    {key:"예방접종증명서", type:"files", need:false},
+    {key:"영유아건강검진 결과", type:"files", need:false, note:`<div class="tip" style="margin-top:0">가장 <b>최근에 받은</b> 영유아건강검진 결과를 올려 주세요.</div>`},
+    {key:"주민등록등본", type:"files", need:false},
+   ] },
+ { tag:"응급·귀가", group:"② 건강과 안전", title:"응급처치 및 귀가 동의",
+   lead:"○○어린이집에서는 영유아보육법 및 시행규칙, 사업지침 등에 따라 아래 내용에 대하여 보호자의 동의를 받아 진행하고자 합니다.",
+   info:`<b>응급처치</b><br>· 응급상황 발생 시 위의 보호자에게 가장 먼저 연락합니다. 부모님과 신속하게 연락되지 않을 경우에는 부모님이 정해 주신 비상연락처로 연락드립니다.<br>· 필요 시 119구조대에 연락하여 아래 의료기관으로 긴급 수송합니다.`,
+   fields:[
+    {id:"hosp", key:"긴급 수송 의료기관", type:"choice", col:true, opts:["기관지정 의료기관 (○○병원 ☎ 0000-0000)","보호자지정 의료기관"]},
+    {key:"보호자지정 의료기관 이름", type:"text", when:{id:"hosp", is:"보호자지정 의료기관"}},
+    {key:"응급처치 동의", type:"agree"},
+    {key:"귀가 동의", type:"agree", note:`· 위 영유아의 귀가 시 위의 보호자에게 인도하여 주십시오.<br>· 정해진 보호자 외 다른 사람에게 인계할 경우 사전에 반드시 연락하고, 귀가동의서를 작성하여 제출하겠습니다.<br><span class="warn">※ 우리 어린이집에서는 부모가 희망하더라도 영유아를 성인 보호자 없이 혼자 귀가시키지 않습니다. 다만 보호자가 보육 아동의 13세(중학생) 이상 형제, 자매에게 인계를 희망할 경우에는 예외적으로 가능하며, 이때 인계 후 발생하는 안전사고 등에 대한 책임은 보호자에게 있습니다.</span>`},
+    {key:"등·하원 방법", type:"choice", opts:["도보","자가용"], note:"우리 원은 통학차량을 운행하지 않아 도보 또는 자가용으로 등·하원합니다."},
+    {key:"부모 외 인계 보호자 성명", type:"text", w:"h", need:false, ph:"필요시 기재"},
+    {key:"인계 보호자와 영유아의 관계", type:"text", w:"h", need:false},
+   ] },
+ { tag:"식품알레르기", title:"식품 알레르기 조사",
+   lead:"어린이집 급·간식 제공 시 식품 알레르기가 있을 경우, 영유아의 건강에 심각한 문제가 발생할 수 있습니다. 식품에 대한 알레르기 반응이 있을 경우, 해당 식품과 대체 가능 식품을 알려 주시기 바랍니다.",
+   fields:[
+    {id:"allergy", key:"식품 알레르기 여부", type:"choice", opts:["있음","없음"]},
+    {key:"알레르기 유발 식품", type:"text", when:{id:"allergy", is:"있음"}},
+    {key:"알레르기 증상", type:"text", when:{id:"allergy", is:"있음"}},
+    {key:"대체 가능 식품", type:"text", when:{id:"allergy", is:"있음"}},
+    {key:"최종 발현 시점", type:"text", when:{id:"allergy", is:"있음"}, ph:"예: 2026년 10월"},
+    {key:"구체적 증상", type:"long", need:false, when:{id:"allergy", is:"있음"}},
+   ],
+   info:`*알레르기를 유발하는 대표적인 식품(예): 난류, 우유, 메밀, 땅콩, 대두, 밀, 고등어, 게, 새우, 돼지고기, 복숭아, 토마토, 아황산염 등<br>*현재 식품 알레르기 증상이 없으나 이후 증상이 발생할 경우, 반드시 어린이집으로 관련 내용을 알려 주시기 바랍니다.` },
+ { tag:"미세먼지", title:"미세먼지 고위험군 및 민감군 조사서",
+   lead:"고농도 미세먼지 발생 시 영유아와 건강 취약계층을 보호하기 위해 단계별 예보에 따라 활동을 조정합니다.",
+   text:TBL(["등급(㎍/㎥)","좋음","보통","나쁨","매우나쁨"],[["미세먼지(PM10)","0~30","31~80","81~150","151 이상"],["초미세먼지(PM2.5)","0~15","16~50","51~100","101 이상"],["민감군·고위험군","-","건강상태에 따라 유의하여 활동","실외활동 제한(실내활동 대체), 천식환자 흡입기 사용, 창문 닫기, 개인위생","실외활동 제한, 의사 상의 및 조치, 보호자 연락(조기하원 조치)"]])+`※ 민감군 및 고위험군: 영유아, 어린이, 노인, 임신부, 천식 및 폐질환자, 심장 질환 등<br>▣ 시·도별 미세먼지 농도는 에어코리아(www.airkorea.or.kr), 우리동네 대기질 앱에서 확인해 주세요.<br>▣ 가방 앞주머니에 "영유아용 황사 마스크"를 구비해 주세요.`,
+   fields:[{key:"해당 사항", type:"choice", col:true, opts:["미세먼지 민감군 및 고위험군 (천식, 알레르기, 호흡기질환 등)","일반 (해당사항 없음)"]}] },
+ { tag:"무단결석", title:"무단결석 시 정보제공 및 가정방문 동의서",
+   lead:"유치원·어린이집 아동학대 조기발견 및 관리·대응 매뉴얼에 따라 무단결석에 대한 관리와 대응을 강화하고자 합니다. (근거: 아동복지법, 아동학대범죄의 처벌 등에 관한 특례법)",
+   info:`♣ 아동 결석은 반드시 사전에 알려 주시기 바랍니다. 사전 연락이 없거나 보호자와 연락이 되지 않는 경우 무단결석으로 간주하여 다음 절차를 진행합니다.<br><span class="warn">1. 1일차: 담임교사가 가정으로 전화 연락 (필요할 경우 아동과 통화)<br>2. 2일차에도 연락이 되지 않을 경우: 유관 기관과 협조하여 가정방문<br>3. 가정방문 결과 아동과 연락이 되지 않거나 소재 안전이 확인되지 않는 경우: 아동보호전문기관 상담 또는 수사기관(112)에 신고</span>`,
+   fields:[
+    {key:"개인정보 수집 동의", type:"yesno", note:"1. 수집이용목적: 아동 소재·안전 파악<br>2. 수집항목: 아동명, 학급명, 성별, 생년월일, 주소, 전화번호, 보호자명<br>3. 이용 및 보유기간: 해당 업무 종료 시까지<br>4. 동의를 거부할 수 있으며 동의 거부 시 무단결석 아동의 소재·안전 파악에 제한이 있을 수 있습니다."},
+    {key:"개인정보 제3자 제공 동의", type:"yesno", note:"1. 제공받는 자: 읍면동주민자치센터, 아동보호전문기관, 수사기관<br>2. 이용 목적: 아동 소재·안전 파악<br>3. 제공 항목: 수집항목과 일치<br>4. 보유이용기간: 해당 업무 종료 시까지<br>5. 동의 거부 시 무단결석 아동의 소재·안전 파악에 제한이 있을 수 있습니다."},
+    {key:"가정방문 동의", type:"yesno", note:"이용목적: 아동 소재·안전 파악. 동의 거부 시 무단결석 아동의 소재·안전 파악에 제한이 있을 수 있습니다."},
+   ] },
+ { tag:"안전사고 책임한계", title:"안전사고에 대한 보육시설의 책임한계",
+   info:`1. 어린이집 입소 시 알레르기나 부작용, 기타 건강상의 유의점이 있는 영유아는 반드시 교사에게 알려 주시기 바랍니다.<br>2. 본 어린이집은 영유아의 안전사고에 만전을 기하며 모든 원아들은 입소와 동시에 유아교육기관 종합 보험에 가입됩니다. (어린이집 안전공제회 가입) 사고가 발생하였을 때에는 필요한 응급처치를 즉각 취하여 보호자에게 즉시 연락합니다.<br>3. ○○어린이집은 안전사고로 인한 상해·배상 책임보험 가입 기관임을 알려 드립니다.`,
+   fields:[{key:"확인", type:"confirm", label:"○○어린이집의 보험 가입 내역을 확인하였습니다."}] },
+ { tag:"개인정보활용", group:"③ 개인정보와 사진·영상", title:"개인정보 활용",
+   lead:"「개인정보 보호법」에 의거 귀하의 개인정보에 관해 아래와 같이 수집·이용 및 제3자 제공에 동의를 얻고자 합니다. 충분히 읽어 보신 후 동의 여부를 체크해 주세요.",
+   fields:[
+    {key:"1) 개인정보의 수집 및 이용", type:"agree", note:TBL(["수집·이용 항목","수집·이용 목적","이용 및 보유기간"],[["영유아 및 부모의 이름, 생년월일, 주소, 전화번호, 건강검진정보, 사진 등","영유아 보육활동, 건강관리, 가정과의 연계, 긴급한 상황 시 대처","1년간 보관, 이후 폐기 (영유아 퇴소 시 즉시 폐기)"]])},
+    {key:"2) 개인정보의 제3자 제공", type:"agree", note:TBL(["제공받는 자","제공 항목","이용목적","이용 및 보유기간"],[["CCTV 영상 확인 요청자","CCTV 영상","영유아의 사고 시 발생 상황 파악","영상을 확인하는 기간 (보조매체로 인해 영상을 보관할 경우 영상 저장 시, 보유기간을 정함)"]])},
+   ] },
+ { tag:"CCTV", title:"CCTV 관리 안내 및 관리대응 매뉴얼",
+   info:`<b>▣ 설치목적</b><br>어린이집 내 영유아와 보육교직원의 안전 및 보호, 안전사고예방, 시설물 안전관리, 범죄예방, 증거확보 등을 하기 위하여 설치됨.<br><br>
+   <b>▣ 보호원칙</b><br>아동학대 방지 등 영유아의 안전과 보육교사의 권리 보호 및 어린이집의 보안을 위하여 최소한의 영상정보만을 적법하고 정당하게 수집하고, 목적 외의 용도로 활용하지 아니함. 영유아 및 보육 교직원 등 정보 주체의 사생활 침해를 최소화하는 방법으로 영상정보를 처리함.<br><br>
+   <b>▣ CCTV 성능 및 촬영시간</b><ol><li>CCTV 성능: HD급(100만 화소)</li><li>CCTV 촬영: 일과 중 촬영</li><li>CCTV 정보보유기간: 60일</li><li>CCTV 저장: 100만 화소 이상(1,280×720), 초당 10프레임</li><li>영상자료의 저장장치 또는 기기: 영상장치 본체에 있는 DVR</li><li>영상정보를 열람할 수 있는 장소: 원장실</li><li>영상정보의 삭제 주기: 60일 경과 시 자동 삭제</li></ol>
+   <b>▣ 촬영시간 및 보유시간 삭제</b><br>자동촬영 후 60일 저장. 60일 후부터 1일째 영상기록 저장분 자동 삭제.<br><br>
+   <b>▣ 열람요청 사유</b><ol><li>보호자가 자신의 자녀가 학대 또는 안전사고로 신체적, 정신적 피해를 입었다고 요청하는 경우 (의사소견서 제출 필수)</li><li>관계공무원이 영유아의 안전업무 수행을 위해 요청 또는 아동보호전문기관, 안전공제회가 어린이집과 관련된 아동학대사건, 안전사고의 조사 및 처리와 관련하여 공문서 등으로 요청하는 경우</li><li>범죄수사, 법원의 재판업무수행에 필요한 경우</li></ol>
+   <b>▣ 영상정보의 열람거부</b><ol><li>개인영상정보의 보관기간이 경과하여 파기된 경우</li><li>어린이집 운영위원장이 피해의 정도, 사생활침해 등 제반사항을 고려하여 열람을 거부하는 것이 영유아의 이익에 부합된다고 판단하는 경우</li></ol>
+   <b>[열람 시 필요서류]</b><ol><li>열람요청 시 작성해야 할 서류: "CCTV 영상물 요청서"</li><li>어린이집이 작성해야 할 서류: CCTV 영상자료 열람 등 요청에 대한 결정통지서</li><li>열람을 위한 준비물: 정당한 열람권 확인을 위한 주민등록증, 가족관계증명서, 신분증 등</li></ol>
+   <b>[열람 시 주의사항]</b><ol><li>어린이집 CCTV 열람자는 비밀유지의 의무가 있습니다.</li><li>영상자료를 열람한 후 알게 된 영상 속의 내용을 제3자에게 누설하거나 부당한 목적으로 사용하여서는 안 되며, 사용할 경우 개인정보보호법 위반으로 처벌받을 수도 있습니다.</li></ol>
+   <div class="pledge"><b>CCTV 열람자 준수 서약서</b> <span>(CCTV 열람 시 작성요망)</span><br>본 어린이집에 설치된 CCTV를 열람 후부터 본인의 자녀 이외의 타 아동에 관한 내용의 발설은 하지 않으며, 제3자에게 유포 및 공유 등 사적 내용의 공개는 하지 않겠습니다. 상기 서약의 위배된 사항 발생으로 인한 기관 및 타인의 명예훼손, 재산권 침해, 초상권 침해, 사생활 침해, 음성권 침해, 성명권 침해 등에 대한 모든 법적 책임을 질 것을 서약합니다.</div>`,
+   fields:[{key:"확인", type:"confirm", label:"CCTV 관리 안내를 확인했습니다."}] },
+ { tag:"전자문서·초상권", title:"개인정보 수집·이용 및 초상권 사용 동의서", only:"인스타그램·블로그·홈페이지·키즈노트 등 안내 매체",
+   lead:"어린이집 운영, 업무간소화, 전자출결기록 관리 등을 위하여 전자문서시스템을 사용하고 있습니다. 영유아보육법, 공공기록물 관리에 관한 법률에 따라 개인정보가 포함된 문서를 전자적인 방법으로 보관하기 위하여 개인정보를 수집하고 위수탁 처리를 위한 동의를 얻고자 합니다.",
+   text:`<b>■ 개인정보 수집 및 이용</b>${TBL(["항목","수집목적","보유기간"],[["아동번호 및 성명, 생년월일, 학부모님 성명, 연락처","관계 법령에 따른 어린이집 문서 보존","5년 (퇴소 후 관계 법령에 따른 문서별 보존기간까지)"]])}
+   <b>■ 초상권 사용</b><ul><li>목적: 어린이집 내 활동, 놀이모습 사례공유 및 교육 자료로 활용, 어린이집 활동 안내</li><li>촬영범위: 보육과정 운영 및 놀이장면</li><li>활용범위: 포털사이트, 블로그, 인스타그램 등재 및 어린이집 소식, 어린이집 안내 매체에 사용</li><li>영리목적으로 사용되지 않으며, 사례공유 및 교육자료 활용 이외의 다른 목적으로 사용되지 않습니다.</li></ul>`,
+   info:`※ 위의 개인정보 수집·이용 및 초상권 사용에 대한 동의를 거부할 권리가 있습니다. 다만, 동의를 거부하신 경우 아동에 대한 기록, 문서 보존, 업무연락 및 출결 처리 관련하여 여러 제약이 있을 수 있습니다. 수집 항목은 안내된 이용목적 이외의 용도로 활용되지 않으며, 보유기간 이후 자동 삭제됩니다.`,
+   fields:[{key:"동의 (위의 사항에 따라 초상권 사용에 동의하며 그 권리를 귀 기관에 위임합니다)", type:"agree"}] },
+ { tag:"키즈노트 전자출결", title:"안심 등·하원 알림서비스 개인정보 동의서", only:"키즈노트 자동전자출결",
+   lead:"어린이집 아동의 안심 등·하원 알림서비스(자동전자출결)의 원활한 수행을 위하여 아동 개인정보의 수집과 위탁, 수탁 처리를 위한 제3자 제공 동의를 얻고자 합니다.",
+   fields:[
+    {key:"개인정보 수집·이용 동의", type:"yesno", note:TBL(["항목","수집목적","보유기간"],[["아동의 등하원 시 위치정보","위치기반 아동 출결정보 처리","퇴소 시까지"]])+"※ 동의를 거부할 권리가 있습니다. 그러나 동의를 거부할 경우 원활한 출결 처리를 할 수 없어 등하원 처리에 제한을 받을 수 있습니다."},
+    {key:"개인정보 제3자(수탁사) 제공 동의", type:"yesno", note:TBL(["제공받는 기관","제공목적","제공 항목","보유기간"],[["민간업체 (수탁사)","아동 출결정보 처리를 위한 위·수탁","아동번호, 이름, 생년월일","퇴소 시까지"]])+"※ 동의를 거부할 경우 아동의 전자출결 처리에 제한을 받을 수 있습니다."},
+   ] },
+ { tag:"수요조사", group:"④ 어린이집 운영과 비용", title:"운영계획 수립을 위한 수요조사서",
+   lead:"조사 결과에 따라 기본보육반은 더욱 효율적으로 운영하고, 연장반은 부모님이 가장 많이 희망하는 시간대를 중심으로 운영시간을 결정합니다.",
+   info:`<b>※ 어린이집 운영시간</b> 평일 07:30 ~ 19:30 · 토요보육 07:30 ~ 15:00<table class="hours"><tr><th>오전 통합보육</th><td>07:30 ~ 09:00</td></tr><tr><th>기본보육</th><td>09:00 ~ 16:00</td></tr><tr><th>연장보육</th><td>16:00 ~ 19:30</td></tr><tr><th>토요보육</th><td>07:30 ~ 15:00</td></tr></table>위 시간 안에서 희망하는 등·하원 시간을 적어 주세요.`,
+   fields:[
+    {id:"fee", key:"보육료 자격", type:"choice", opts:["기본보육 해당","연장보육 해당"]},
+    {key:"평균 등원 시간", type:"time", w:"h"},
+    {key:"평균 하원 시간", type:"time", w:"h"},
+   ] },
+ { tag:"연장보육 신청", title:"연장보육 이용 신청서", when:{id:"fee", is:"연장보육 해당"}, only:"연장보육 해당 시",
+   text:`<b>※ 주의사항</b><br>○ 17시 이후에 월 10시간 미만 연장보육을 이용하고자 할 때에는 기본보육의 이용을 권고합니다.<br>○ 보호자가 연장보육을 이용하고자 할 경우에는 어린이집과의 상담 하에 입소 및 연장보육 이용 여부를 결정한 후 읍면동 주민센터 또는 복지로(online.bokjiro.go.kr)를 통하여 연장보육 자격을 신청하고 시·군·구에서 연장보육 자격을 책정하여야 합니다.<br>○ 보호자가 연장보육 이용을 중단하고자 할 경우에는 어린이집에 이용중단을 신청하여야 합니다.<br>○ 어린이집에서 퇴소하고 가정양육수당 등 다른 보육서비스의 지원을 받고자 할 경우에는 읍면동 주민센터 또는 복지로(online.bokjiro.go.kr)를 통하여 지원 자격의 변경을 신청하여야 합니다.<br>○ 거짓이나 그 밖의 부정한 방법으로 보육료 또는 보조금을 지원받거나 타인으로 하여금 지원을 받게 한 자는 「영유아보육법」 및 관계법령에 따라 환수처분 및 형사처벌의 대상이 될 수 있습니다.`,
+   open:true,   fields:[
+    {id:"extCat", key:"해당 사유 분류", type:"multi", note:"해당하는 분류를 모두 골라 주세요. 고르시면 아래에 자세한 항목이 나와요.", opts:["취업","구직·학업","가정","장애·건강","장기부재","기타"]},
+    {key:"취업", type:"multi", col:true, when:{id:"extCat", has:"취업"}, opts:["임금근로자 (주 15시간 이상)","단시간근로자 (주 15시간 미만)","자영업자/특수형태근로자","농어업인","예술인","무급가족종사자"]},
+    {key:"구직·학업", type:"multi", when:{id:"extCat", has:"구직·학업"}, opts:["구직/취업준비","학업"]},
+    {key:"가정", type:"multi", when:{id:"extCat", has:"가정"}, opts:["다자녀","한부모가족","조손가족","다문화가정","저소득층"]},
+    {key:"장애·건강", type:"multi", when:{id:"extCat", has:"장애·건강"}, opts:["장애","장기요양/산정특례","입원/간병","임신/유산"]},
+    {key:"장기부재", type:"multi", when:{id:"extCat", has:"장기부재"}, opts:["군복무","복역"]},
+    {key:"기타 사유", type:"text", when:{id:"extCat", has:"기타"}},
+    {key:"증빙서류 첨부", type:"files", need:false, note:`<div class="tip" style="margin-top:0">해당 사유를 확인할 수 있는 서류(예: 재직증명서, 재학증명서 등)가 있으면 올려 주세요. 종이 서류는 <b>휴대폰으로 사진을 찍어서</b> 올리셔도 돼요.</div>`},
+    {key:"예상 하원 시간", type:"choice", opts:["17:00~17:30","17:30~18:00","18:00~18:30","18:30~19:00","19:00~19:30"]},
+    {key:"주의사항 확인", type:"confirm", label:"위 주의사항을 확인하고 연장보육 이용을 신청합니다."},
+   ] },
+ { tag:"통합보육", title:"통합보육 및 가정학습기간 동의",
+   info:`<div class="pts"><b>① 휴원일</b><ul><li>일요일</li><li>법정공휴일</li><li>5월 1일 '근로자의 날'</li></ul>
+   <b>② 토요보육</b><ul><li>매주 토요일 <b>07:30 ~ 15:00</b> 토요보육을 운영합니다. (평일 07:30 ~ 19:30)</li></ul>
+   <b>③ 임시 대체공휴일</b><ul><li>「공휴일에 관한 법률」 및 「관공서의 공휴일에 관한 규정」에 의거, 원칙적으로 해당 일에 운영하지 않습니다.</li></ul>
+   <b>④ 가정학습기간 및 통합보육 운영</b><ul><li>가정학습기간(하계·동계 등)과 새 학기 준비기간은 원 연간 일정에 따라 운영하며, 기간과 통합보육 운영 계획은 사전에 가정통신문으로 안내드립니다.</li><li>교직원 연수 및 연차(장기 연차 포함) 사용, 새 학기 준비기간에는 원내 보조교사 및 관내 대체교사 배치 혹은 통합보육으로 정상 운영합니다.</li></ul></div>`,
+   fields:[{key:"동의", type:"agree"}] },
+ { tag:"외부음식", title:"외부음식 제공 관련 동의서",
+   lead:"영유아보육법 제33조 및 시행규칙 제34조(급식 관리)에 따라 급식은 어린이집에서 직접 조리하여 제공하나, 아래와 같은 부득이한 경우에는 외부음식(김밥, 도시락 등)을 제공할 수 있습니다.",
+   info:`◉ 사전에 계획 및 안내된 현장학습 또는 어린이집 행사<br>◉ 감염병 등 비상 상황으로 인한 어린이집 일시 이용제한 또는 폐쇄 등으로 식자재 주문 및 공급에 차질이 생겼을 경우<br>◉ 제공된 급식이 원인으로 추정되는 식중독 등의 문제가 발생하여 식사를 중단하고 전량 폐기한 후 식사 대체품을 제공하는 경우<br>◉ 상수도, 가스, 전기 등의 공급 문제 또는 조리실 시설 고장으로 조리가 어려운 경우<br>◉ 조리원의 급작스러운 부상이나 응급을 요하는 질병으로 조리 중단 사태가 발생한 경우<br>◉ 기타 조리원 부재 및 조리실의 문제로 조리 및 급식 제공이 불가능한 경우`,
+   fields:[{key:"위 사항에 해당하는 경우 외부음식 제공", type:"agree"}] },
+ { tag:"필요경비", title:"기타필요경비 동의서",
+   lead:"금년도 고시된 필요경비 항목과 수납 상한액에 위배되지 않는 범위에서 연령별 맞춤 프로그램을 운영하고자 합니다.",
+   text:`○ 입학준비금은 입학 후 1월 이상 경과자는 반환하지 않음.<br>○ 각종 교육 활동을 위한 필요경비 및 특별활동비는 아래 연령별 안내의 범위 내에서 실시하며, 비용은 수익자 부담을 원칙으로 분기별 혹은 매월 납부함.<br>○ 특별활동 미신청 시 별도의 자체 대체 프로그램을 마련합니다.<br><br><b>※ 2027학년도 금액 안내</b><br>2027학년도 기타필요경비·특별활동비 금액과 시·군 수납 상한액은 아직 원에서 협의 중이라, 아래 표의 금액은 모두 "추후 확정"으로 표시했습니다. 확정되는 대로 따로 안내드립니다.<br><small>참고(2027년 1월 현재 납부 기준, 2027학년도 확정 금액 아님): 기타필요경비 씨앗·새싹반 57,000원 / 나무·꽃잎·열매반 97,000원 · 특별활동비 새싹반 41,000원 / 나무·꽃잎반 71,000원</small>`,
+   open:true,
+   fields:[
+    {type:"info", html:`<div class="agebox"><div data-years="">기본 정보에 <b>생년월일</b>을 적으시면 우리 아이 반에 맞는 표가 보여요.</div>
+      <div data-years="2026"><b class="age">씨앗반</b> (만 0세 · 2026년생)${FEE(0)}</div>
+      <div data-years="2025"><b class="age">새싹반</b> (만 1세 · 2025년생)${FEE(1)}</div>
+      <div data-years="2024"><b class="age">나무반</b> (만 2세 · 2024년생)${FEE(2)}</div>
+      <div data-years="2023"><b class="age">꽃잎반</b> (만 3세 · 2023년생)${FEE(3)}</div>
+      <div data-years="2022,2021"><b class="age">열매반</b> (만 4·5세 · 2022·2021년생)${FEE(4)}</div></div>`},
+    {key:"입학준비금 (상해보험료·피복류구입비)", type:"agree"},
+    ...ACTS.map(([n, who, years]) => ({key:`특별활동 신청 – ${n} (${who})`, type:"choice", when:{id:"birth", years}, opts:["신청(O)","신청 안 함(X)"]})),
+    {key:"현장학습비", type:"agree", when:{id:"birth", years:["2025","2024","2023","2022","2021"]}},
+    {key:"부모부담행사비", type:"agree"},
+    {key:"지자체 특성화 비용", type:"agree", when:{id:"birth", years:["2025","2024","2023","2022","2021"]}},
+   ] },
+ { tag:"부모교육 수요조사", group:"⑤ 함께하는 약속", title:"부모교육 및 부모참여활동 수요조사", only:"열린어린이집",
+   lead:"부모님의 양육 능력 증진과 열린 어린이집을 위해 부모참여 활동 및 부모 교육을 실시하고 있습니다. 해당하는 것을 모두 골라 주세요.",
+   fields:[
+    {key:"부모교육 희망 내용", type:"multi", w:"chips", opts:["애착, 기질, 자녀양육태도","상호작용","발달이해(뇌 교육)","인성, 안전교육","기타"]},
+    {key:"부모참여활동 희망 내용", type:"multi", w:"chips", opts:["재능기부","자원봉사 및 도우미","수업, 급식 보조","행사 및 견학지원","지역사회연계활동","기타"]},
+    {key:"부모교육 유형 및 방법", type:"multi", w:"chips", opts:["강연/세미나","비대면","소그룹","대그룹","기타"]},
+    {key:"부모교육 희망 시간", type:"multi", w:"chips", opts:["평일(오전)","평일(오후)","평일(야간)","주말","기타"]},
+    {key:"부모참여활동 희망 시간", type:"multi", w:"chips", opts:["평일(오전)","평일(오후)","평일(야간)","주말","기타"]},
+    {key:"기타 의견", type:"long", need:false},
+   ] },
+ { tag:"운영내용 확인", title:"어린이집 운영내용 확인 및 협조사항",
+   lead:"신입 및 재원아 학부모 오리엔테이션을 통해 안내드린 어린이집 운영과 관련된 협조 사항입니다. 우리 자녀들이 건강하고 안전하게 어린이집 생활을 하는 데 기본이 되는 사항이오니 적극적인 협조와 이해 부탁드립니다.",
+   info:`<ol class="just"><li>신입원아 적응프로그램</li><li>어린이집의 개방(참관)원칙 및 인계규정</li><li>감염병 질환의 예방과 관리대책</li><li>아프거나 다친 영유아에 대한 처리 절차 (환아처리지침, 상해유형에 따른 응급처치 등)</li><li>부모동의 및 조사서 작성 안내 (귀가동의, 응급처치동의, 식품알레르기 관련, 개인정보활용 등)</li><li>상해, 화재, 배상보험 가입 안내</li><li>안전사고 발생 시 어린이집이 갖는 책임한계에 관한 규정</li><li>부모 수요조사 실시 및 어린이집 운영계획 안내 (연장반 운영 포함)</li><li>보육교직원 윤리강령 (아동학대 예방지침 포함)</li></ol>※ 문의사항이 있는 경우에는 ○○어린이집(☎ 000-000-0000)으로 연락 주시기 바랍니다.`,
+   fields:[{key:"확인", type:"confirm", label:"위 운영내용과 협조사항을 확인했습니다."}] },
+ { tag:"부모님 서약서", title:"부모님 서약서",
+   lead:"본인의 자녀가 ○○어린이집에 다니는 동안 귀 기관의 교육 방침에 동의하고 제반 행사에 적극 협조할 것이며, 운영 규칙을 준수할 것을 서약합니다.",
+   text:`<div class="pl"><h4><span>1</span>보육료 납부</h4><ul class="just"><li><b>아이행복카드 결제:</b> 매월 15일 이후 보육료 결제 안내를 하여 드립니다.</li><li>기타 필요경비도 보육료와 같이 결제합니다.</li></ul></div>
+   <div class="pl"><h4><span>2</span>어린이집 운영 안내</h4><ul class="just"><li>교육 활동 참여와 급·간식 제공에 지장이 없도록 오전 9시 30분까지 등원할 수 있도록 협조 부탁드립니다.</li><li>지각이나 결석 시에는 미리 어린이집으로 연락해 주세요.</li><li>등·하원 시에는 부모님이 교사에게 직접 영유아를 인계·인수하시고, 귀가 동의서 상의 아동 인수자가 아닌 경우 미리 교사에게 연락해 주세요.</li><li>입소와 퇴소 시에는 원장 및 담임교사와 사전 면담을 최소 한 달 전에 해 주세요.</li><li>○○어린이집은 월요일~금요일 오전 7시 30분부터 오후 7시 30분까지 운영하며, 매주 토요일 오전 7시 30분부터 오후 3시까지 <b>토요보육</b>을 운영합니다.</li><li>일요일과 공휴일, 대체 공휴일은 휴원합니다.</li><li>어린이집에서 실시하는 행사에 적극 참여해 주세요.</li><li>연락처 변경 시에는 즉시 담임교사에게 알려 주시기 바랍니다.</li></ul></div>
+   <div class="pl"><h4><span>3</span>영유아 사고 시 책임 한계 안내</h4><ul class="just"><li>작성하신 투약의뢰서에 따라 투약한 결과에 대한 책임은 어린이집에서 지지 않습니다.</li><li>전염병에 감염되었을 경우, 나을 때까지 등원을 하지 않으며 등원 시에는 의사 소견서를 반드시 제출합니다.</li><li>귀가 이후 학원에서 다친 사고는 어린이집에서 책임을 지지 않습니다.</li><li>인솔자가 없는 경우에는 원아를 귀가시킬 수 없습니다.</li><li>보육 중에 일어나는 사고는 가입한 영유아 상해보험 및 배상책임보험 약관에 따라 치료 및 배상을 합니다.</li></ul></div>`,
+   open:true,
+   fields:[{key:"서약", type:"confirm", label:"위 내용을 확인하고 서약합니다."}] },
+]);
+/* ============================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 선생님 확인 페이지에서 '학부모 답 고치기'로 들어온 경우: 서명 없이 저장, 끝나면 선생님 페이지로 */
+let byTeacher = (() => { const p = new URLSearchParams(location.search); return !!p.get("edit") && p.get("by") === "teacher"; })();
+if (!SCRIPT_URL) $("#demo").hidden = false;
+const now = new Date();
+$("#today").textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일`;
+
+/* 항목 정리 */
+let n = 0;
+const ALL = [];
+FORMS.forEach(s => s.fields.forEach(f => {
+  f.id = f.id || "q" + [...(s.tag + "|" + f.key)].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7).toString(36); f.sec = s;
+  if (f.type === "info") return;
+  if (f.need === undefined) f.need = true;
+  f.sheet = s.tag === "기본" ? f.key : (f.key === "동의" ? s.tag : `${s.tag} - ${f.key}`);
+  ALL.push(f);
+}));
+const byId = id => ALL.find(f => f.id === id);
+const FILES = {};   /* 첨부파일: { 칸id: [{name, type, data, size, thumb}] } */
+const MAX_ONE = 10 * 1024 * 1024, MAX_ALL = 30 * 1024 * 1024;
+
+/* 단추 글자: 끝에 붙은 (괄호) 는 아랫줄에 작게 */
+const optText = o => { const m = String(o).match(/^(.*\S)\s*(\([^()]*\))$/); return m ? `<em class="two"><b>${esc(m[1])}</b><small>${esc(m[2])}</small></em>` : esc(o); };
+const fieldHtml = f => {
+  if (f.type === "info") return `<div class="f"><div class="info" style="margin:0">${f.html}</div></div>`;
+  const id = esc(f.id), cls = "f" + (f.w ? " " + f.w : "");
+  const tag = ["agree","yesno","choice","multi","confirm"].includes(f.type) ? `span id="l-${id}"` : `label for="${id}"`;
+  const q = `<${tag} class="q">${esc(f.key)}${f.need ? " <b>*</b>" : " <i>(선택)</i>"}</${tag.split(" ")[0]}>`;
+  const note = f.note ? `<div class="note">${f.note}</div>` : "";
+  const radios = (opts, multi) => `<div class="choice${f.col ? " col" : ""}" role="group" aria-labelledby="l-${id}">${opts.map((o, i) => `<label class="ch"><input type="${multi ? "checkbox" : "radio"}" name="${id}" value="${esc(o)}"${!multi && i === opts.length - 1 && /아니|않|안 함/.test(o) ? ' class="no"' : ""}><span>${optText(o)}</span></label>`).join("")}</div>`;
+  let body;
+  switch (f.type) {
+    case "agree": body = radios(["동의함", "동의하지 않음"]); break;
+    case "yesno": body = radios(["예", "아니요"]); break;
+    case "choice": body = radios(f.opts); break;
+    case "multi": body = radios(f.opts, true); break;
+    case "confirm": body = `<div class="choice col"><label class="ch"><input type="checkbox" name="${id}" value="확인"><span>${esc(f.label)}</span></label></div>`; break;
+    case "files": body = `<label class="up"><input type="file" id="${id}"${f.one ? "" : " multiple"} accept="${esc(f.accept || "image/*,.pdf,.hwp,.hwpx,.doc,.docx")}"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${esc(f.btn || "사진 찍기 · 파일 첨부하기")}</span></label><ul class="flist" id="list-${id}"></ul>`; break;
+    case "select": body = `<select id="${id}"><option value="">골라 주세요</option>${f.opts.map(o => `<option>${esc(o)}</option>`).join("")}</select>`; break;
+    case "ymd": {
+      /* 년·월·일을 따로 골라요 — 휴대폰에서는 돌려서 고르는 다이얼로 떠요 */
+      const opt = (n, unit) => `<option value="${String(n).padStart(unit === "년" ? 4 : 2, "0")}">${n}${unit}</option>`;
+      const range = (a, b) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => a < b ? a + i : a - i);
+      body = `<input type="hidden" id="${id}"><div class="ymd">
+        <select data-p="y" aria-label="태어난 해"><option value="">년</option>${range(2027, 2018).map(n => opt(n, "년")).join("")}</select>
+        <select data-p="m" aria-label="태어난 달"><option value="">월</option>${range(1, 12).map(n => opt(n, "월")).join("")}</select>
+        <select data-p="d" aria-label="태어난 날"><option value="">일</option>${range(1, 31).map(n => opt(n, "일")).join("")}</select></div>`;
+      break;
+    }
+    case "long": body = `<textarea id="${id}" placeholder="${esc(f.ph || "")}"></textarea>`; break;
+    default: body = `<input type="${f.type === "tel" ? "tel" : f.type === "date" || f.type === "time" ? f.type : "text"}" id="${id}" placeholder="${esc(f.ph || (f.type === "tel" ? "010-0000-0000" : ""))}"${f.type === "tel" ? ' inputmode="tel"' : f.type === "ymd" ? ' inputmode="numeric" maxlength="10" data-ymd' : ""} autocomplete="off">`;
+  }
+  const msg = f.type === "ymd" ? "년·월·일을 모두 골라 주세요." : ["text","long","tel","date","time"].includes(f.type) ? "내용을 적어 주세요." : f.type === "confirm" ? "확인에 체크해 주세요." : f.type === "multi" ? "하나 이상 골라 주세요." : "하나를 골라 주세요.";
+  return `<div class="${cls}" data-f="${id}">${f.type === "confirm" ? "" : q}${["agree","yesno","files"].includes(f.type) ? note + body : body + note}<p class="msg">${msg}</p></div>`;
+};
+let num = 0;
+$("#forms").innerHTML = FORMS.map((s, i) => `
+  ${s.group ? `<h3 class="grp">${esc(s.group)}</h3>` : ""}
+  <section class="card" id="sec-${i}">
+    <h2><span class="num">${esc(s.num || ++num)}</span><span class="t">${esc(s.title)}</span>${s.only ? `<span class="only">${esc(s.only)}</span>` : ""}</h2>
+    ${s.lead ? `<p class="lead">${esc(s.lead)}</p>` : ""}
+    ${s.text ? `<details class="more" open><summary>내용</summary><div class="txt">${s.text}</div></details>` : ""}
+    ${s.info && !s.after ? `<div class="info">${s.info}</div>` : ""}
+    <div class="fields">${s.fields.map(fieldHtml).join("")}</div>
+    ${s.info && s.after ? `<div class="info">${s.info}</div>` : ""}
+  </section>`).join("");
+
+/* 주소 칸 옆 돋보기 → 다음(카카오) 우편번호 검색 창. 도로명 주소를 넣고 동·호수는 이어서 적게 해요 */
+{
+  const inp = $("#addr");
+  inp.insertAdjacentHTML("beforebegin", `<div class="addrrow"></div>`);
+  const row = inp.previousElementSibling; row.append(inp);
+  row.insertAdjacentHTML("beforeend", `<button type="button" class="addrbtn" aria-label="주소 검색"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>`);
+  inp.placeholder = "돋보기를 눌러 주소를 찾아 주세요";
+  let lib;
+  const load = () => lib || (lib = new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+    s.onload = ok; s.onerror = () => { lib = null; no(); };
+    document.head.append(s);
+  }));
+  const close = () => $("#addrPop")?.remove();
+  row.querySelector(".addrbtn").onclick = async () => {
+    close();
+    document.body.insertAdjacentHTML("beforeend", `<div id="addrPop"><div class="addrbox"><div class="addrhead"><b>주소 검색</b><button type="button" aria-label="닫기">✕</button></div><div class="addrwrap"><p class="addrwait">주소 검색을 불러오고 있어요…</p></div></div></div>`);
+    const pop = $("#addrPop");
+    pop.onclick = e => { if (e.target === pop) close(); };
+    pop.querySelector(".addrhead button").onclick = close;
+    try { await load(); } catch { pop.querySelector(".addrwait").textContent = "주소 검색을 불러오지 못했어요. 인터넷 연결을 확인하시거나 직접 적어 주세요."; return; }
+    const wrap = pop.querySelector(".addrwrap"); wrap.innerHTML = "";
+    new daum.Postcode({
+      width: "100%", height: "100%",
+      oncomplete: d => {
+        const extra = [d.bname && /[동로가]$/.test(d.bname) ? d.bname : "", d.apartment === "Y" ? d.buildingName : ""].filter(Boolean).join(", ");
+        const base = (d.roadAddress || d.jibunAddress || d.address) + (extra ? ` (${extra})` : "");
+        close();
+        inp.value = base + ", ";
+        inp.dispatchEvent(new Event("input", { bubbles: true }));
+        inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+        const tip = row.parentElement.querySelector(".addrtip") || (row.insertAdjacentHTML("afterend", `<p class="addrtip">이어서 <b>동·호수</b>를 적어 주세요. (예: 106동 1403호)</p>`), row.nextElementSibling);
+        tip.hidden = false;
+      },
+    }).embed(wrap);
+  };
+}
+
+/* 맨 아래 서명 칸: 서명하는 보호자 이름 (인쇄할 때 서명 옆에 같이 나와요). 선생님 수정 때는 서명 칸이 없으니 필수 아님 */
+{
+  const f = { id: "signName", key: "서명하는 보호자 이름", type: "text", need: !byTeacher, sec: { tag: "서명" }, sheet: "서명한 보호자", ph: "예: 김엄마" };
+  ALL.push(f);
+  $("[data-need=sign]").insertAdjacentHTML("beforebegin", fieldHtml(f));
+}
+/* 서류 제목은 한 줄로: 가장 긴 제목이 들어가는 크기로 모든 제목을 똑같이 맞춰요 */
+const fitTitles = () => {
+  const ref = document.querySelector("section.card:not([hidden]) h2"); if (!ref) return;
+  const root = document.documentElement; root.style.removeProperty("--tsize");
+  /* 제목 칸 너비: 휴대폰에서는 제목이 한 줄을 다 쓰고, 넓은 화면에서는 번호 옆에 와요 */
+  const tEl = ref.querySelector(".t"), cs = getComputedStyle(tEl), base = parseFloat(cs.fontSize);
+  const own = getComputedStyle(tEl).flexBasis === "100%", hs = getComputedStyle(ref);
+  const max = ref.clientWidth - (own ? 0 : ref.querySelector(".num").offsetWidth + (parseFloat(hs.columnGap) || 0)) - 4;
+  const ctx = fitTitles.c || (fitTitles.c = document.createElement("canvas").getContext("2d"));
+  ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  let size = base;
+  document.querySelectorAll("section.card h2 .t").forEach(t => { const w = ctx.measureText(t.textContent).width; if (w > max) size = Math.min(size, Math.floor(base * max / w * 10) / 10); });
+  root.style.setProperty("--tsize", Math.max(14, size) + "px");
+};addEventListener("resize", fitTitles);
+document.fonts?.ready.then(fitTitles);
+
+/* 값 읽기·보이기 */
+const val = f => {
+  if (["agree","yesno","choice"].includes(f.type)) return document.querySelector(`input[name="${f.id}"]:checked`)?.value || "";
+  if (f.type === "files") return (FILES[f.id] || []).map(x => x.name).join(", ");
+  if (f.type === "multi" || f.type === "confirm") return [...document.querySelectorAll(`input[name="${f.id}"]:checked`)].map(i => i.value).join(", ");
+  if (f.type === "ymd") { const m = document.getElementById(f.id).value.replace(/\D/g, "").match(/^(\d{4})(\d\d)(\d\d)$/); return m && +m[2] >= 1 && +m[2] <= 12 && +m[3] >= 1 && +m[3] <= 31 ? `${m[1]}.${m[2]}.${m[3]}` : ""; }
+  return document.getElementById(f.id).value.trim();
+};
+/* 생년월일: 년·월·일 세 칸을 고르면 숨은 칸에 2024.03.12로 모아 둬요 (전에 낸 2024-03-12도 알아봐요) */
+const ymdFmt = s => { const d = String(s).replace(/\D/g, "").slice(0, 8); return [d.slice(0, 4), d.slice(4, 6), d.slice(6)].filter(Boolean).join("."); };
+const ymdShow = inp => { const [y = "", m = "", d = ""] = ymdFmt(inp.value).split("."); const w = inp.nextElementSibling; w.querySelector("[data-p=y]").value = y; w.querySelector("[data-p=m]").value = m; w.querySelector("[data-p=d]").value = d; };
+document.querySelectorAll(".ymd").forEach(w => w.addEventListener("change", () => {
+  const g = p => w.querySelector(`[data-p=${p}]`), y = g("y").value, m = g("m").value;
+  const last = y && m ? new Date(+y, +m, 0).getDate() : 31;   /* 그달 마지막 날까지만 */
+  [...g("d").options].forEach(o => { o.hidden = o.disabled = !!o.value && +o.value > last; });
+  if (+g("d").value > last) g("d").value = "";
+  w.previousElementSibling.value = [y, m, g("d").value].every(Boolean) ? `${y}.${m}.${g("d").value}` : y;
+}));
+const test = w => !w || (w.has ? shown(byId(w.id)) && [...document.querySelectorAll(`input[name="${byId(w.id).id}"]:checked`)].some(i => i.value === w.has) : w.years ? w.years.includes(val(byId(w.id)).slice(0, 4)) : w.is !== undefined ? val(byId(w.id)) === w.is : (val(byId(w.id)) !== "" && val(byId(w.id)) !== w.not));
+const shown = f => test(f.sec.when) && test(f.when);
+const box = f => document.querySelector(`[data-f="${f.id}"]`);
+const refresh = () => {
+  let k = 0;
+  FORMS.forEach((s, i) => { const sec = document.getElementById("sec-" + i); sec.hidden = !test(s.when); if (!sec.hidden) sec.querySelector(".num").textContent = ++k; }); fitTitles();
+  document.querySelectorAll("[data-has]").forEach(el => { el.hidden = !el.dataset.has.split(";").some(part => { const [id, ...vs] = part.split("|"); return vs.some(v => test({ id, has: v })); }); });
+  { const by = val(byId("birth")).slice(0, 4); document.querySelectorAll("[data-years]").forEach(el => { el.hidden = !el.dataset.years.split(",").includes(by); }); }
+  { const slot = { "입학준비금": "입학준비금", "특별활동": "특별활동비", "현장학습비": "현장학습비", "부모부담행사비": "부모부담행사비", "지자체 특성화": "지자체 특성화 비용" };
+    const tb = document.querySelector(".agebox > div:not([hidden]) table.fee3");
+    ALL.filter(f => f.sec.tag === "필요경비" && f.type !== "info").forEach(f => {
+      const el = box(f), k = Object.keys(slot).find(k => f.key.startsWith(k)), to = tb && k && tb.querySelector(`[data-slot="${slot[k]}"]`);
+      el.classList.toggle("inrow", !!to); el.dataset.short = k === "특별활동" ? f.key.replace(/^.*– /, "").replace(/ \(.*$/, "") : "동의 여부"; el.classList.toggle("noq", !!to && f.type === "agree");
+      (to || el.closest("section").querySelector(".fields")).appendChild(el);
+    }); }
+  document.querySelectorAll(".hasbox").forEach(el => { el.hidden = ![...el.querySelectorAll("[data-has]")].some(c => !c.hidden); });
+  ALL.forEach(f => { box(f).hidden = !test(f.when); });
+  const need = ALL.filter(f => f.need && shown(f));
+  const ok = need.filter(f => val(f)).length + (signed || byTeacher ? 1 : 0), all = need.length + 1;
+  $("#prog").style.width = (ok / all * 100) + "%";
+  $("#progtxt").textContent = `${ok} / ${all}`;
+};
+const touched = e => { const b = e.target.closest("[data-f]"); if (b) { const f = byId(b.dataset.f); if (val(f)) b.classList.remove("bad"); } refresh(); };
+$("#form").addEventListener("input", touched);
+$("#form").addEventListener("change", touched);
+
+/* 기본보육을 고르면 등·하원 시간을 기본보육 시간으로 채워요 (부모님이 바꿀 수 있어요) */
+$("#form").addEventListener("change", e => {
+  if (e.target.name !== "fee") return;
+  const basic = e.target.value === "기본보육 해당";
+  [["평균 등원 시간", basic ? "09:00" : ""], ["평균 하원 시간", basic ? "16:00" : ""]].forEach(([k, v]) => {
+    const f = ALL.find(x => x.sec.tag === "수요조사" && x.key === k);
+    const inp = box(f).querySelector("input");
+    inp.value = v; inp.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+});
+
+/* 서명 패드 */
+const cv = $("#cv"), ctx = cv.getContext("2d");
+let signed = false, drawing = false, last = null;
+const sizePad = () => {
+  const keep = signed ? cv.toDataURL() : null, r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = r.width * d; cv.height = r.height * d;
+  ctx.setTransform(d,0,0,d,0,0); ctx.lineWidth = 2.6; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = ctx.fillStyle = "#2b211b";
+  if (keep) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+};
+const padRO = new ResizeObserver(sizePad); padRO.observe($("#pad"));
+const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener("pointerdown", e => { drawing = true; last = pt(e); try { cv.setPointerCapture(e.pointerId); } catch {} ctx.beginPath(); ctx.arc(last[0], last[1], 1.2, 0, 7); ctx.fill(); });
+cv.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = pt(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p;
+  if (!signed) { signed = true; $("#hint").hidden = true; $("[data-need=sign]").classList.remove("bad"); refresh(); }
+});
+const stop = () => { drawing = false; };
+cv.addEventListener("pointerup", stop); cv.addEventListener("pointercancel", stop);
+$("#clear").addEventListener("click", () => { ctx.clearRect(0, 0, cv.width, cv.height); signed = false; $("#hint").hidden = false; refresh(); });
+const sigData = () => {
+  const w = 600, h = Math.round(600 * cv.height / cv.width), c = document.createElement("canvas"); c.width = w; c.height = h;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(cv, 0, 0, w, h); return c.toDataURL("image/png");
+};
+
+/* 첨부파일 — 사진은 가로·세로 최대 1800px JPEG로 줄여서 보냄 */
+const readURL = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+const shrink = async file => {
+  const url = await readURL(file);
+  const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; });
+  const k = Math.min(1, 1800 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  const data = c.toDataURL("image/jpeg", 0.82);
+  return { name: file.name.replace(/\.[^.]+$/, "") + ".jpg", type: "image/jpeg", data, size: Math.round(data.length * 0.75), thumb: data };
+};
+const kb = b => b > 1048576 ? (b / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(b / 1024)) + "KB";
+const drawFiles = id => {
+  const ul = document.getElementById("list-" + id); ul.textContent = "";
+  (FILES[id] || []).forEach((it, i) => {
+    const li = document.createElement("li"); if (it.wait) li.className = "wait";
+    const th = it.thumb ? Object.assign(document.createElement("img"), {src: it.thumb, alt: ""}) : document.createElement("span");
+    th.className = "th"; if (!it.thumb) th.textContent = it.wait ? "…" : (it.name.split(".").pop() || "파일").toUpperCase();
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.name;
+    const sm = document.createElement("small"); sm.textContent = it.wait ? "준비 중이에요…" : it.err || kb(it.size); nm.append(sm);
+    const del = document.createElement("button"); del.type = "button"; del.textContent = "빼기"; del.setAttribute("aria-label", it.name + " 빼기");
+    del.addEventListener("click", () => { FILES[id].splice(i, 1); drawFiles(id); refresh(); });
+    li.append(th, nm, del); ul.append(li);
+  });
+};
+document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener("change", async () => {
+  const id = inp.id, list = FILES[id] = FILES[id] || [];
+  let picked = [...inp.files]; inp.value = "";
+  if (byId(id)?.one) { list.length = 0; picked = picked.slice(0, 1); }   /* 아이 사진처럼 한 장만 받는 칸은 새로 고르면 바꿔요 */
+  for (const file of picked) {
+    const it = { name: file.name, wait: true }; list.push(it); drawFiles(id);
+    try {
+      let got;
+      if (/^image\//.test(file.type) && !/gif|svg/.test(file.type)) { try { got = await shrink(file); } catch { got = null; } }
+      if (!got) got = { name: file.name, type: file.type || "application/octet-stream", data: await readURL(file), size: file.size };
+      Object.assign(it, got, { wait: false });
+      const total = list.reduce((s, x) => s + (x.size || 0), 0);
+      if (it.size > MAX_ONE) throw new Error("파일이 너무 커요 (10MB까지)");
+      if (total > MAX_ALL) throw new Error("모두 합쳐 30MB까지 올릴 수 있어요");
+    } catch (x) { list.splice(list.indexOf(it), 1); alertBox(`${file.name}: ${x.message || "읽지 못했어요"}`); }
+    drawFiles(id); refresh();
+  }
+}));
+const alertBox = t => { const e = $("#err"); e.style.display = "block"; e.textContent = t; e.scrollIntoView({block: "center"}); };
+
+/* 제출 */
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault(); $("#err").style.display = "none";
+  const bad = ALL.filter(f => f.need && shown(f) && !val(f)).map(box);
+  ALL.forEach(f => box(f).classList.toggle("bad", bad.includes(box(f))));
+  $("[data-need=sign]").classList.toggle("bad", !signed && !byTeacher);
+  if (!signed && !byTeacher) bad.push($("[data-need=sign]"));
+  if (bad.length) { bad[0].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); return; }
+  const rows = ALL.map(f => [f.sheet, shown(f) ? val(f) : ""]);
+  if (ALL.some(f => f.type === "files" && (FILES[f.id] || []).some(x => x.wait))) { alertBox("첨부파일을 준비하고 있어요. 잠시 뒤에 다시 눌러 주세요."); return; }
+  const files = ALL.filter(f => f.type === "files" && shown(f)).flatMap(f => (FILES[f.id] || []).map(x => ({ label: f.sheet, name: x.name, type: x.type, data: x.data })));
+  const answers = {};
+  ALL.forEach(f => { if (f.type !== "files" && shown(f)) answers[f.id] = f.type === "multi" ? [...document.querySelectorAll(`input[name="${f.id}"]:checked`)].map(i => i.value) : val(f); });
+  const payload = { rows, signature: signed ? sigData() : "", files, answers, fileLabels: ALL.filter(f => f.type === "files").map(f => f.sheet), token: editToken || undefined, by: byTeacher ? "선생님" : "학부모" };
+  const btn = $("#go"); btn.disabled = true; btn.textContent = files.length ? "첨부파일과 함께 보내는 중이에요… (조금 걸려요)" : "보내는 중이에요…";
+  try {
+    const j = await server("POST", payload);
+    if (j.ok !== true || !j.token) throw new Error(j.error || "저장 실패");
+    const name = val(byId("childName"));
+    if (byTeacher) { location.href = "teacher.html#" + j.token; return; }
+    remember(j.token, name);
+    $("#doneName").textContent = name + " 어린이의";
+    $("#done h2").textContent = editToken ? "수정한 내용이 저장됐어요" : "제출이 끝났어요";
+    $("#editLink").value = linkFor(j.token);
+    $("#sum").innerHTML = rows.filter(r => r[1]).map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+    $("#form").style.display = "none"; $(".bar").style.display = "none"; $("#resume").hidden = true; $("#done").style.display = "block"; scrollTo(0, 0);
+  } catch (x) {
+    $("#err").style.display = "block";
+    $("#err").textContent = "제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 원(☎ " + SITE.phone + ")으로 연락 주세요. (" + (x.message || x) + ")";
+  } finally { btn.disabled = false; btn.textContent = byTeacher ? "선생님 수정 저장하기" : editToken ? "수정한 내용 다시 제출하기" : "서류 제출하기"; }
+});
+$("#again").addEventListener("click", () => { location.href = location.pathname; });
+$("#copyLink").addEventListener("click", async () => {
+  const t = $("#editLink"); t.select();
+  try { await navigator.clipboard.writeText(t.value); $("#copyLink").textContent = "복사했어요"; }
+  catch { $("#copyLink").textContent = "길게 눌러 복사"; }
+});
+
+/* 서버 (구글 시트). 주소가 없으면 연습 모드로 이 휴대폰 안에만 저장해서 흉내 냄 */
+const server = async (method, body) => {
+  if (SCRIPT_URL) {
+    const r = method === "GET"
+      ? await fetch(SCRIPT_URL + "?token=" + encodeURIComponent(body))
+      : await fetch(SCRIPT_URL, { method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(body) });
+    return r.json();
+  }
+  await new Promise(r => setTimeout(r, 500));
+  let db = {}; try { db = JSON.parse(localStorage.getItem("form-demo-db") || "{}"); } catch {}
+  if (method === "GET") return db[body] ? { ok: true, ...db[body] } : { ok: false, error: "수정할 서류를 찾지 못했어요" };
+  const token = body.token || (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, "") : String(Math.random()).slice(2) + Date.now());
+  const prev = db[token] || { files: {} };
+  const files = { ...prev.files }; body.files.forEach(f => { files[f.label] = (files[f.label] || 0) + 1; });
+  const stamp = new Date().toLocaleString("ko-KR");
+  db[token] = { ...prev, answers: body.answers, files, rows: body.rows, submitted: stamp, first: prev.first || stamp, by: body.by, sig: body.signature || prev.sig || "" };
+  try { localStorage.setItem("form-demo-db", JSON.stringify(db)); } catch {}
+  return { ok: true, token };
+};
+
+/* 이 휴대폰에서 제출한 서류 기억하기 */
+const linkFor = t => location.origin + location.pathname + "?edit=" + t;
+const mine = () => { try { return JSON.parse(localStorage.getItem("form-mine") || "[]"); } catch { return []; } };
+const remember = (token, name) => {
+  const list = mine().filter(x => x.token !== token);
+  list.unshift({ token, name, at: new Date().toLocaleDateString("ko-KR") });
+  try { localStorage.setItem("form-mine", JSON.stringify(list.slice(0, 5))); } catch {}
+};
+
+/* 화면 모양 인쇄 (?print=1): 보이는 서류마다 한 장(A4)으로 묶고, 넘치면 그 장만 줄여요 */
+const PMODE = new URLSearchParams(location.search).get("print") === "1";
+if (PMODE) document.body.classList.add("pmode");
+/* 학부모 서명: 선생님 페이지(이 탭을 연 창)에서 받아 와요. 연습 모드는 이 기기의 연습 저장소에서 */
+const getSig = async () => {
+  if (!editToken) return "";
+  try {
+    if (window.opener && window.opener.sigFor) return await Promise.race([window.opener.sigFor(editToken), new Promise(r => setTimeout(() => r(""), 25000))]) || "";
+  } catch {}
+  if (!SCRIPT_URL) { try { return (JSON.parse(localStorage.getItem("form-demo-db") || "{}")[editToken] || {}).sig || ""; } catch {} }
+  return "";
+};
+/* 첨부서류: 선생님 페이지에서 받아 와요 → { files:[{label,name,type,url,data?}] } 또는 { error } */
+const getFiles = async () => {
+  if (!editToken) return {};
+  try {
+    if (window.opener && window.opener.filesFor) return await Promise.race([window.opener.filesFor(editToken), new Promise(r => setTimeout(() => r({ error: "시간이 너무 오래 걸려요" }), 60000))]) || {};
+  } catch {}
+  return SCRIPT_URL ? { error: "선생님 페이지에서 인쇄 버튼으로 열어 주세요" } : {};
+};
+const makePrint = async (info = {}) => {
+  const W = 718, H = 1035;   /* A4 - 여백 10mm, 96dpi 기준 */
+  const name = val(byId("childName"));
+  if (editToken) banner("<p>학부모님 서명과 첨부서류를 불러오고 있어요… (사진이 많으면 조금 걸려요)</p>");
+  const [sig, att] = await Promise.all([getSig(), getFiles()]);
+  const parent = val(byId("signName")) || val(byId("p1n"));
+  /* 제출 날짜: 시트에서 "2026-12-11 16:53:55"로 오기도 하고, 날짜 칸이면 "Fri Dec 11 2026 16:53:55 GMT+0900"처럼 오기도 해요 */
+  const day = (() => {
+    const s = String(info.submitted || "").trim();
+    let m = s.match(/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (!m) { const d = new Date(s); if (s && !isNaN(d)) m = [, d.getFullYear(), d.getMonth() + 1, d.getDate()]; }
+    return m ? `${m[1]}년 ${+m[2]}월 ${+m[3]}일` : "&emsp;&emsp;년&emsp;&emsp;월&emsp;&emsp;일";
+  })();
+  const foot = `<div class="psign"><span>위 내용을 확인하고 체크한 대로 동의·신청합니다.</span><span>${day}</span><span>보호자 <b>${parent ? esc(parent) : "&emsp;&emsp;&emsp;"}</b></span><span class="sbox">${sig ? `<img src="${esc(sig)}" alt="학부모 서명">` : "(서명)"}</span></div>`;
+  document.querySelectorAll("textarea").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; });
+  const forms = $("#forms"); let grp = null;
+  [...forms.children].forEach(el => {
+    if (el.classList.contains("grp")) { grp = el; return; }
+    if (!el.matches("section.card") || el.hidden) return;
+    const pg = document.createElement("div"); pg.className = "pg";
+    pg.innerHTML = `<div class="ptop"><span>2027학년도 ${esc(SITE.name)} 아동개인기록카드</span><span>${name ? esc(name) + " 어린이" : ""}</span></div>`;
+    el.before(pg); if (grp) { pg.append(grp); grp = null; } pg.append(el); pg.insertAdjacentHTML("beforeend", foot);
+  });
+  /* 첨부서류: 사진은 한 장에 하나씩 맨 뒤에, 사진이 아닌 파일(PDF·한글 등)은 목록 한 장으로 */
+  const top = `<div class="ptop"><span>2027학년도 ${esc(SITE.name)} 아동개인기록카드 · 첨부서류</span><span>${name ? esc(name) + " 어린이" : ""}</span></div>`;
+  /* 아이 사진은 첫 장 사진 칸(3×4cm)에 — 여러 번 올렸으면 마지막 사진 */
+  const PHOTO = byId("photo").sheet, isPhoto = f => f.label === PHOTO;
+  const photo = (att.files || []).filter(f => isPhoto(f) && f.data).pop();
+  /* 제출 서류(예방접종증명서·건강검진·등본)는 빈 칸 대신 그 자리에 서류마다 한 장씩 */
+  const DOCS = ALL.filter(f => f.sec?.tag === "제출서류" && f.type === "files"), isDoc = f => DOCS.some(d => d.sheet === f.label);
+  const docCard = DOCS[0] && $(`[data-f="${DOCS[0].id}"]`)?.closest(".pg");
+  let docN = 0;
+  if (docCard) {
+    const html = DOCS.map(d => {
+      const mine = (att.files || []).filter(f => f.label === d.sheet), img = mine.filter(f => f.data), etc = mine.filter(f => !f.data);
+      const cap = (sub = "") => `<p class="acap"><b>${esc(d.key)}</b>${sub}</p>`;
+      const pages = img.map((f, i) => `<div class="pg att">${top}${cap()}<img src="${esc(f.data)}" alt="${esc(d.key)}"></div>`);
+      if (etc.length) pages.push(`<div class="pg att">${top}${cap()}<p class="anote">아래 파일은 사진이 아니라서 여기에 넣지 못했어요. 구글 드라이브 '첨부서류' 폴더에서 열어 따로 인쇄해 주세요.</p><ul class="alist">${etc.map(f => `<li>${esc(f.name)}</li>`).join("")}</ul></div>`);
+      if (!mine.length) pages.push(`<div class="pg att">${top}${cap()}<div class="adoc0">학부모님이 온라인으로 올리지 않았어요.<br><small>종이로 받으셨다면 이 장 대신 그 서류를 함께 철해 주세요.</small></div></div>`);
+      docN += img.length;
+      return pages.join("");
+    }).join("");
+    docCard.insertAdjacentHTML("afterend", html);
+    const g = docCard.querySelector(".grp"); if (g) docCard.nextElementSibling.querySelector(".ptop").after(g);
+    docCard.remove();
+  }
+  const pics = (att.files || []).filter(f => f.data && !isPhoto(f) && !isDoc(f)), others = (att.files || []).filter(f => !f.data && !isPhoto(f) && !isDoc(f));
+  const cells = n => Array.from({ length: n }, () => "<i></i>").join("");
+  const photoBox = cls => `<div class="pphoto${cls}">${photo ? `<img src="${esc(photo.data)}" alt="아이 사진">` : "<span>사진<br><small>3×4cm</small></span>"}</div>`;
+  /* 입학신청서에도 같은 사진을 오른쪽 위에 */
+  const appF = ALL.find(f => f.sec?.tag === "입학신청서"), appH = appF && $(`[data-f="${appF.id}"]`)?.closest("section.card")?.querySelector("h2");
+  if (appH) {   /* 제목·안내 글 옆에 사진, 그 아래부터 칸들 — 사진이 칸에 가려지지 않게 자리를 따로 잡아요 */
+    const head = document.createElement("div"); head.className = "phead";
+    const left = document.createElement("div"); appH.before(head); head.append(left);
+    left.append(appH); const lead = head.nextElementSibling; if (lead?.matches(".lead")) left.append(lead);
+    head.insertAdjacentHTML("beforeend", photoBox(" pfloat"));
+  }
+  $("#sec-0 h2").insertAdjacentHTML("afterend", `<div class="pid">
+    ${photoBox("")}
+    <div class="pside"><div class="prrn"><b>아이 주민등록번호</b><div class="rrn">${cells(6)}<em>–</em>${cells(7)}</div><small>※ 선생님이 기재합니다</small></div></div></div>`);
+  /* 이름·성별·생년월일·혈액형은 사진 옆으로 옮겨 첫 장이 덜 줄어들게 */
+  ["childName", "gender", "birth", "blood"].forEach(id => $(".pside").append(box(byId(id))));
+  const attBox = document.createElement("div"); attBox.id = "attPages"; forms.after(attBox);
+  attBox.innerHTML = pics.map((f, i) => `<div class="pg att">${top}<p class="acap"><b>첨부 ${i + 1}</b> ${esc(f.label)} · ${esc(f.name)}</p><img src="${esc(f.data)}" alt="${esc(f.name)}"></div>`).join("")
+    + (others.length ? `<div class="pg att">${top}<p class="acap"><b>따로 인쇄할 첨부서류</b></p><p class="anote">아래 파일은 사진이 아니라서 여기에 넣지 못했어요. 구글 드라이브 '첨부서류' 폴더에서 열어 따로 인쇄해 주세요.</p><ul class="alist">${others.map(f => `<li><b>${esc(f.label)}</b><br>${esc(f.name)}</li>`).join("")}</ul></div>` : "");
+  if (att.error) $(".ptool").insertAdjacentHTML("beforeend", `<span class="aerr">첨부서류를 불러오지 못했어요 (${esc(att.error)}) — 서류만 인쇄돼요.</span>`);
+  else if (editToken) $(".ptool").insertAdjacentHTML("beforeend", `<span>첨부 사진 ${pics.length + docN}장${others.length ? ` · 따로 인쇄할 파일 ${others.length}개` : ""}</span>`);
+  await Promise.all([...document.querySelectorAll("#attPages img, .pphoto img")].map(im => im.decode().catch(() => {})));
+  $("#resume").hidden = true;
+  await document.fonts?.ready;
+  document.querySelectorAll(".pg:not(.att)").forEach(pg => {
+    /* 넘치면 폭을 넓혀 가며(글이 옆으로 퍼짐) 한 장에 맞는 크기를 찾은 뒤 그만큼 줄여요.
+       사진 칸은 줄어든 만큼 미리 키워 둬서 종이에서 정확히 3×4cm가 되게 해요 (--z) */
+    for (let k = 0; k < 4; k++) {
+      pg.style.zoom = 1;
+      let w = W;
+      for (;;) { pg.style.width = w + "px"; if (pg.offsetHeight * W / w <= H || w >= W * 1.8) break; w = Math.min(W * 1.8, w * 1.06); }
+      const z = Math.min(W / w, H / pg.offsetHeight, 1);
+      pg.style.zoom = z;
+      if (!pg.querySelector(".pphoto") || Math.abs(z - (+pg.style.getPropertyValue("--z") || 1)) < .002) break;
+      pg.style.setProperty("--z", z);
+    }
+  });
+  $("#pprint").onclick = () => print();
+  setTimeout(() => print(), 400);
+};
+
+/* 다시 열었을 때 */
+const fill = a => {
+  ALL.forEach(f => {
+    const v = a[f.id]; if (v == null || f.type === "files") return;
+    if (["agree","yesno","choice","multi","confirm"].includes(f.type)) {
+      const arr = Array.isArray(v) ? v : [String(v)];
+      document.querySelectorAll(`input[name="${f.id}"]`).forEach(i => { i.checked = arr.includes(i.value); });
+    } else if (f.type === "ymd") { const inp = document.getElementById(f.id); inp.value = ymdFmt(v); ymdShow(inp); }
+    else document.getElementById(f.id).value = v;
+  });
+};
+const banner = (html, ok) => { const r = $("#resume"); r.innerHTML = html; r.hidden = false; r.classList.toggle("ok", !!ok); };
+let editToken = new URLSearchParams(location.search).get("edit") || "";
+if (editToken) {
+  banner("<p>제출하신 내용을 불러오고 있어요…</p>");
+  const timer = setTimeout(() => banner("<p>불러오는 데 시간이 오래 걸리고 있어요. 인터넷 연결을 확인해 주세요.</p>"), 15000);
+  server("GET", editToken).then(j => {
+    clearTimeout(timer);
+    if (!j.ok) throw new Error(j.error);
+    fill(j.answers || {});
+    ALL.filter(f => f.type === "files").forEach(f => {
+      const n = (j.files || {})[f.sheet];
+      if (n) box(f).insertAdjacentHTML("beforeend", f.one ? `<p class="had">이미 올린 사진이 있어요. 바꾸고 싶을 때만 새 사진을 올려 주세요.</p>` : `<p class="had">이미 첨부한 파일 ${Number(n)}개는 그대로 있어요. 더 낼 서류만 추가해 주세요.</p>`);
+    });
+    refresh();
+    if (PMODE) { makePrint({ submitted: j.submitted }); return; }
+    if (byTeacher) {
+      banner(`<p><b>선생님 수정 모드</b> · ${esc(val(byId("childName")))} 어린이${j.submitted ? `<br>(마지막 제출 ${esc(j.submitted)})` : ""}</p><p>고칠 부분만 고치고 맨 아래 <b>저장하기</b>를 눌러 주세요. 학부모님 서명은 그대로 남아서 다시 서명하지 않아도 돼요.</p>`, true);
+      $("#sec-sign").hidden = true; $(".hello").hidden = true;
+      $("#go").textContent = "선생님 수정 저장하기";
+    } else {
+      banner(`<p><b>${esc(val(byId("childName")))} 어린이</b> 서류를 불러왔어요.${j.submitted ? `<br>(마지막 제출 ${esc(j.submitted)})` : ""}</p><p>수정할 부분만 수정하시고, 맨 아래에서 <b>다시 서명</b>한 뒤 제출해 주세요.</p>`, true);
+      $("#go").textContent = "수정한 내용 다시 제출하기";
+    }
+  }).catch(x => {
+    clearTimeout(timer); editToken = ""; byTeacher = false; $("#sec-sign").hidden = false;
+    banner(`<p>제출한 서류를 불러오지 못했어요. 주소를 다시 확인해 주세요. (${esc(x.message || x)})</p><p>새로 작성하셔도 되고, 원(☎ ${esc(SITE.phone)})으로 연락 주셔도 돼요.</p>`);
+  });
+} else if (mine().length) {
+  banner(`<p>이 휴대폰에서 제출한 서류가 있어요. 수정하고 싶으시면 <b>수정하기</b>를 눌러 주세요.</p>${mine().map(m => `<div class="row"><span><b>${esc(m.name)}</b> 어린이 · ${esc(m.at)} 제출</span><button type="button" data-t="${esc(m.token)}">수정하기</button></div>`).join("")}<p class="note" style="margin-top:10px">다른 아이 서류는 아래에 새로 작성하시면 돼요.</p>`);
+  $("#resume").addEventListener("click", e => { const t = e.target.closest("[data-t]"); if (t) location.href = linkFor(t.dataset.t); });
+}
+refresh();
+if (PMODE && !editToken) makePrint();
+}
+</script>
+</body>
+</html>

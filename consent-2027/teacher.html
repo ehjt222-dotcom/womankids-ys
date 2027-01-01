@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>선생님 확인 페이지 · ○○어린이집</title>
+<link rel="icon" href="favicon.svg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* 선생님용: 제출된 아동개인기록카드를 아이별로 보고, 반·확인·메모를 적고, 답을 고치는 곳 (학부모 페이지와 같은 색·글꼴) */
+:root{
+  --main:#6f9a5d;--main-dark:#557d45;--main-soft:#eef4e8;
+  --pink:#e08a9e;--pink-soft:#fbeef1;--point:#e9a85a;--point-soft:#fcf2e4;
+  --bg:#fcfaf6;--text:#4a3a2f;--soft:#84746a;--card:#fff;--line:#ece3d6;--err:#c2453d;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif;
+  --sans:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.3;margin:0;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--main-soft);border-bottom:1px solid var(--line);padding:22px 0 18px}
+header .sub{color:var(--soft);font-size:14px}
+header h1{font-size:24px}
+header .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.demo{background:var(--point-soft);border:1px dashed var(--point);border-radius:12px;padding:9px 13px;margin:14px 0 0;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:14px 0}
+.go{display:block;width:100%;border:0;border-radius:14px;background:var(--main);color:#fff;font-size:17px;font-weight:700;padding:14px;cursor:pointer}
+.go:disabled{opacity:.6}
+.inp{width:100%;border:1.5px solid #dcd0bf;border-radius:12px;padding:11px 13px;background:#fff;font-size:16px}
+.inp:focus{outline:2px solid var(--main);border-color:var(--main)}
+.err{color:var(--err);font-size:14px;margin:8px 0 0;min-height:1em}
+/* 로그인 */
+#login .card{max-width:420px;margin:40px auto}
+#login p{color:var(--soft);font-size:15px;margin:0 0 14px}
+/* 목록 */
+.sum{display:flex;gap:8px;margin:16px 0 0}
+.sum div{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:22px;font-family:var(--serif);color:var(--main-dark)}
+.sum .no b{color:var(--err)}
+.sum small{color:var(--soft);font-size:12.5px}
+.tools{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);padding:12px 0 8px;margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid #dcd0bf;background:#fff;border-radius:999px;padding:5px 13px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.list{list-style:none;margin:6px 0 40px;padding:0}
+.kid{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;width:100%;text-align:left}
+.kid:hover{border-color:var(--main)}
+.kid .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--main-soft);color:var(--main-dark);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:17px}
+.kid .mid{flex:1}
+.kid .nm{font-weight:700;font-size:17px}
+.kid .meta{color:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;margin:3px 4px 0 0;background:var(--main-soft);color:var(--main-dark);white-space:nowrap}
+.tag.no{background:var(--pink-soft);color:var(--err)}
+.tag.new{background:var(--point-soft);color:#a8692a}
+.tag.ok{background:var(--main);color:#fff}
+.tag.t{background:#f1ece4;color:var(--soft)}
+.kid .arrow{color:#c9bfb2;font-size:20px}
+.empty{color:var(--soft);text-align:center;padding:40px 0}
+/* 상세 */
+.back{margin:16px 0 0}
+.head h2{font-size:26px}
+.head .meta{color:var(--soft);font-size:14px;margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns a,.btns button{flex:1 1 140px;text-align:center;text-decoration:none;border-radius:12px;padding:10px 12px;font-size:15px;border:1.5px solid var(--main);color:var(--main-dark);background:#fff;cursor:pointer}
+.btns a.main{background:var(--main);color:#fff}
+.note label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.note .two{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.note .chk{display:flex;align-items:center;gap:6px;border:1.5px solid #dcd0bf;border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;white-space:nowrap}
+.note .chk input{width:18px;height:18px;accent-color:var(--main)}
+.note textarea{min-height:80px;resize:vertical}
+.note .save{display:flex;align-items:center;gap:10px;margin-top:10px}
+.note .save .go{width:auto;padding:10px 22px;font-size:15px}
+.note .save span{color:var(--main-dark);font-size:14px}
+.alert{background:var(--pink-soft);border:1px solid var(--pink);border-radius:12px;padding:10px 13px;margin:12px 0 0;font-size:14.5px}
+.alert b{color:var(--err)}
+.sec{background:#fff;border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.sec summary{list-style:none;cursor:pointer;padding:12px 14px;font-family:var(--serif);font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary::after{content:"＋";color:var(--soft);font-family:var(--sans)}
+.sec[open] summary::after{content:"－"}
+.sec summary .tag{font-family:var(--sans);font-weight:400}
+.sec dl{margin:0;padding:0 14px 8px;border-top:1px solid var(--line)}
+.sec .it{display:grid;grid-template-columns:40% 1fr;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:15px}
+.sec .it:last-child{border-bottom:0}
+.sec dt{color:var(--soft);font-size:14px;word-break:keep-all}
+.sec dd{margin:0;word-break:break-word;white-space:pre-line}
+.sec dd.no{color:var(--err);font-weight:700}
+.sec dd a{color:var(--main-dark)}
+.sig{max-width:240px;border:1px solid var(--line);border-radius:10px;background:#fff;display:block;margin-top:4px}
+@media(max-width:480px){.sec .it{grid-template-columns:1fr;gap:0}.sec dt{font-size:13px}}
+@media print{.tools,.btns,.back,header .ghost,.note{display:none}.sec{break-inside:avoid}.sec dl{display:block}}
+.btns a.paper,.btns button.paper{background:var(--point-soft);border-color:var(--point);color:#8a5a1f;font-weight:700}
+.bulk{display:flex;justify-content:flex-end;margin:6px 0 0}
+.bulk button{border:1.5px solid var(--point);background:var(--point-soft);color:#8a5a1f;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-weight:700}
+.wait{position:fixed;inset:0;z-index:50;background:rgba(252,250,246,.88);display:grid;place-items:center;font-size:17px;text-align:center}
+.wait[hidden]{display:none}
+</style>
+<script src="config.js"></script>
+<script src="paper.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="row"><div><div class="sub">○○어린이집 · 2027학년도</div><h1>선생님 확인 페이지</h1></div><button class="ghost" id="out" hidden>나가기</button></div>
+  <div class="demo" id="demo" hidden>지금은 <b>연습 모드</b>예요. 이 기기에서 연습으로 제출한 서류만 보여요. (연습 비밀번호: 1234)</div>
+</div></header>
+
+<main class="wrap">
+  <section id="login" hidden>
+    <div class="card">
+      <h2 style="font-size:20px;margin-bottom:6px">선생님 비밀번호</h2>
+      <p>원에서 정한 비밀번호를 넣어 주세요. 아이들 개인정보가 있으니 다른 분께는 알려 주지 마세요.</p>
+      <form id="lf"><input class="inp" type="password" id="pw" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><p class="err" id="lerr"></p><button class="go" id="lgo">들어가기</button></form>
+    </div>
+  </section>
+
+  <section id="listv" hidden>
+    <div class="sum" id="sum"></div>
+    <div class="tools">
+      <input class="inp" type="search" id="q" placeholder="아이 이름으로 찾기" aria-label="아이 이름으로 찾기">
+      <div class="chips" id="chips" role="group" aria-label="반 고르기"></div>
+    </div>
+    <div class="bulk"><button type="button" id="bulk">🖨 보이는 아이들 서류 모두 인쇄</button></div>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section id="detail" hidden></section>
+</main>
+<div id="paper"></div>
+<div class="wait" id="wait" hidden><div>인쇄할 서류를 준비하고 있어요…<br><small id="waitn"></small></div></div>
+
+<script>
+{
+/* ===== 어린이집에서 고치는 곳 =====
+   이름·전화번호·구글 연결 주소는 모두 config.js 한 곳에서 바꿔요. */
+const SCRIPT_URL = SITE.scriptUrl;   /* config.js 에서 바꿔요 */
+SITE.page();
+/* ================================ */
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NO = /동의하지 않|^아니요$|안 함/;
+const AGE = { "2026": "만 0세", "2025": "만 1세", "2024": "만 2세", "2023": "만 3세", "2022": "만 4·5세", "2021": "만 4·5세" };
+if (!SCRIPT_URL) $("#demo").hidden = false;
+
+let PW = sessionStorage.getItem("form-t-pw") || "";
+let KIDS = [], filt = "전체";
+
+/* 서버: 진짜는 구글, 연습 모드는 이 기기에 저장된 연습 제출물 */
+const demoDB = () => { try { return JSON.parse(localStorage.getItem("form-demo-db") || "{}"); } catch { return {}; } };
+const call = async body => {
+  if (SCRIPT_URL) {
+    const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...body, pw: PW }) });
+    return r.json();
+  }
+  await new Promise(r => setTimeout(r, 300));
+  if (PW !== "1234") return { ok: false, error: "비밀번호가 맞지 않아요" };
+  const db = demoDB();
+  if (body.action === "sig") return { ok: true, sig: (db[body.token] || {}).sig || "" };
+  if (body.action === "files") return { ok: true, files: (db[body.token] || {}).fileList || [] };
+  if (body.action === "note") {
+    if (!db[body.token]) return { ok: false, error: "서류를 찾지 못했어요" };
+    db[body.token].teacher = { cls: body.cls, done: body.done, memo: body.memo };
+    localStorage.setItem("form-demo-db", JSON.stringify(db));
+    return { ok: true };
+  }
+  const header = ["제출 시각"], rows = [];
+  Object.values(db).forEach(e => (e.rows || []).forEach(r => { if (!header.includes(r[0])) header.push(r[0]); }));
+  header.push("반", "확인", "선생님 메모", "수정한 사람", "서명", "수정 시각", "_수정코드");
+  Object.entries(db).forEach(([tok, e]) => {
+    if (!e.rows) return;
+    const m = Object.fromEntries(e.rows), t = e.teacher || {};
+    Object.assign(m, { "제출 시각": e.first || e.submitted, "수정 시각": e.first && e.first !== e.submitted ? e.submitted : "", "반": t.cls || "", "확인": t.done ? "확인 완료" : "", "선생님 메모": t.memo || "", "수정한 사람": e.by && e.first !== e.submitted ? e.by : "", "서명": e.sig || "", "_수정코드": tok });
+    rows.push(header.map(h => m[h] ?? ""));
+  });
+  return { ok: true, header, rows };
+};
+
+/* 시트 한 줄 → 아이 한 명 */
+const toKids = (header, rows) => rows.map(r => {
+  const g = h => String(r[header.indexOf(h)] ?? "");
+  const items = header.map((h, i) => [h, String(r[i] ?? "")]);
+  const year = (g("생년월일").match(/(20\d\d)/) || [])[1] || "";
+  return {
+    token: g("_수정코드"), name: g("아이 이름") || "(이름 없음)", kind: g("구분").startsWith("신입") ? "신입" : g("구분") ? "재원" : "",
+    birth: g("생년월일"), age: AGE[year] || "", cls: g("반"), done: !!g("확인"), memo: g("선생님 메모"),
+    at: g("수정 시각") || g("제출 시각"), first: g("제출 시각"), by: g("수정한 사람"), sig: g("서명"),
+    phone: g("보호자1 연락처"), parent: g("보호자1 성명"),
+    nos: items.filter(([h, v]) => !h.startsWith("_") && NO.test(v)), items,
+  };
+}).filter(k => k.token).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+
+/* 화면 바꾸기 */
+const show = id => ["login", "listv", "detail"].forEach(x => { $("#" + x).hidden = x !== id; });
+const load = async () => {
+  const j = await call({ action: "list" });
+  if (!j.ok) { PW = ""; sessionStorage.removeItem("form-t-pw"); throw new Error(j.error || "불러오지 못했어요"); }
+  KIDS = toKids(j.header, j.rows);
+};
+const route = () => {
+  if (!PW) { show("login"); $("#out").hidden = true; setTimeout(() => $("#pw").focus(), 50); return; }
+  $("#out").hidden = false;
+  const tok = decodeURIComponent(location.hash.slice(1));
+  const k = tok && KIDS.find(x => x.token === tok);
+  if (k) { drawDetail(k); show("detail"); scrollTo(0, 0); } else { drawList(); show("listv"); }
+};
+
+/* 목록 */
+const drawList = () => {
+  const ages = ["전체", "만 0세", "만 1세", "만 2세", "만 3세", "만 4·5세", "확인 전", "동의 안 함 있음"];
+  $("#sum").innerHTML = `<div><b>${KIDS.length}</b><small>제출한 아이</small></div><div><b>${KIDS.filter(k => k.done).length}</b><small>확인 완료</small></div><div class="no"><b>${KIDS.filter(k => k.nos.length).length}</b><small>동의 안 함 있음</small></div>`;
+  $("#chips").innerHTML = ages.map(a => `<button type="button" aria-pressed="${a === filt}" data-a="${esc(a)}">${esc(a)}</button>`).join("");
+  const q = $("#q").value.trim();
+  const list = KIDS.filter(k => (!q || k.name.includes(q)) && (filt === "전체" || k.age === filt || (filt === "확인 전" && !k.done) || (filt === "동의 안 함 있음" && k.nos.length)));
+  shown = list; $("#bulk").textContent = `🖨 보이는 아이들 서류 모두 인쇄 (${list.length}명)`;
+  $("#list").innerHTML = list.length ? list.map(k => `<li><button type="button" class="kid" data-t="${esc(k.token)}">
+    <span class="av" aria-hidden="true">${esc(k.name.length > 2 ? k.name.slice(-2) : k.name || "?")}</span>
+    <span class="mid"><span class="nm">${esc(k.name)}</span> <span class="meta">${esc(k.age)}${k.cls ? " · " + esc(k.cls) : ""}</span><br>
+    ${k.kind === "신입" ? '<span class="tag new">신입</span>' : k.kind ? '<span class="tag t">재원</span>' : ""}${k.done ? '<span class="tag ok">✓ 확인 완료</span>' : ""}${k.nos.length ? `<span class="tag no">동의 안 함 ${k.nos.length}</span>` : ""}${k.memo ? '<span class="tag t">메모</span>' : ""}
+    <br><span class="meta">${esc(k.at)} ${k.by ? "· " + esc(k.by.replace(/\s*\(.*$/, "")) + " 수정" : "제출"}</span></span>
+    <span class="arrow" aria-hidden="true">›</span></button></li>`).join("") : `<li class="empty">${KIDS.length ? "찾는 아이가 없어요." : "아직 제출된 서류가 없어요."}</li>`;
+};
+$("#q").addEventListener("input", drawList);
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { filt = b.dataset.a; drawList(); } });
+$("#list").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) location.hash = b.dataset.t; });
+
+/* 한 아이 자세히 */
+const SKIP = new Set(["제출 시각", "수정 시각", "반", "확인", "선생님 메모", "수정한 사람", "서명", "_수정코드", "_수정데이터"]);
+const fmt = v => {
+  const links = v.split("\n").filter(x => /^https?:\/\//.test(x));
+  if (links.length) return links.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">파일 ${i + 1} 열기</a>`).join("<br>");
+  return esc(v);
+};
+const drawDetail = k => {
+  const groups = [];
+  k.items.forEach(([h, v]) => {
+    if (SKIP.has(h) || h.startsWith("_") || !v.trim()) return;
+    const solo = h === "통합보육";   /* 항목 이름이 '동의' 하나뿐인 서류 */
+    const cut = h.indexOf(" - "), sec = solo ? h : cut < 0 ? "기본 정보" : h.slice(0, cut), lab = solo ? "동의" : cut < 0 ? h : h.slice(cut + 3);
+    let g = groups.find(x => x.sec === sec); if (!g) groups.push(g = { sec, items: [] });
+    g.items.push([lab, v]);
+  });
+  const sig = k.sig ? (k.sig.startsWith("data:image") ? `<img class="sig" src="${esc(k.sig)}" alt="학부모 서명">` : `<a href="${esc(k.sig)}" target="_blank" rel="noopener">서명 보기</a>`) : "없음";
+  const editUrl = "index.html?edit=" + encodeURIComponent(k.token) + "&by=teacher";
+  $("#detail").innerHTML = `
+    <p class="back"><button class="ghost" id="back">‹ 목록으로</button></p>
+    <div class="card head">
+      <h2>${esc(k.name)}</h2>
+      <div class="meta">${[k.kind, k.age, k.birth].filter(Boolean).map(esc).join(" · ")}</div>
+      <div class="meta">보호자 ${esc(k.parent)} ${k.phone ? `· <a href="tel:${esc(k.phone.replace(/[^0-9+]/g, ""))}">${esc(k.phone)}</a>` : ""}</div>
+      <div class="meta">처음 제출 ${esc(k.first)}${k.by ? ` · 마지막 수정: ${esc(k.by)}` : ""}</div>
+      ${k.nos.length ? `<div class="alert"><b>동의하지 않은 항목 ${k.nos.length}개</b><br>${k.nos.map(([h]) => esc(h.replace(" - ", " · "))).join("<br>")}</div>` : ""}
+      <div class="btns"><a class="main" href="${esc(editUrl)}">학부모 답 고치기</a><button type="button" class="paper" id="webBtn">🖨 화면 모양으로 인쇄 (서류마다 1장)</button></div>
+    </div>
+    <form class="card note" id="note">
+      <h3 style="font-size:17px">선생님 칸</h3>
+      <div class="two"><div><label for="cls">반</label><input class="inp" id="cls" value="${esc(k.cls)}" placeholder="예: 새싹반"></div>
+      <label class="chk"><input type="checkbox" id="done" ${k.done ? "checked" : ""}> 확인 완료</label></div>
+      <label for="memo">메모 (선생님들만 봐요)</label><textarea class="inp" id="memo" placeholder="예: 3/2 서류 원본 받음">${esc(k.memo)}</textarea>
+      <div class="save"><button class="go" id="nsave">저장</button><span id="nmsg" role="status"></span></div>
+    </form>
+    ${groups.map((g, i) => `<details class="sec"${i === 0 || g.items.some(([, v]) => NO.test(v)) ? " open" : ""}><summary><span>${esc(g.sec)}</span>${g.items.some(([, v]) => NO.test(v)) ? '<span class="tag no">동의 안 함</span>' : ""}</summary><dl>${g.items.map(([l, v]) => `<div class="it"><dt>${esc(l)}</dt><dd class="${NO.test(v) ? "no" : ""}">${fmt(v)}</dd></div>`).join("")}</dl></details>`).join("")}
+    <details class="sec" open><summary><span>학부모 서명</span></summary><dl><div class="it"><dt>서명</dt><dd>${sig}</dd></div></dl></details>
+    <p style="text-align:center;margin:20px 0 40px"><button class="ghost" id="back2">‹ 목록으로</button> <button class="ghost" id="openAll">모두 펼치기</button></p>`;
+  const back = () => { location.hash = ""; };
+  $("#back").onclick = back; $("#back2").onclick = back;
+  $("#webBtn").onclick = () => { window.open(editUrl + "&print=1"); };   /* 새 탭이 window.opener.sigFor 로 서명을 받아 가요 */
+  $("#openAll").onclick = () => document.querySelectorAll(".sec").forEach(d => d.open = true);
+  $("#note").onsubmit = async e => {
+    e.preventDefault(); const b = $("#nsave"); b.disabled = true; $("#nmsg").textContent = "저장 중…";
+    try {
+      const body = { action: "note", token: k.token, cls: $("#cls").value.trim(), done: $("#done").checked, memo: $("#memo").value.trim() };
+      const j = await call(body); if (!j.ok) throw new Error(j.error);
+      Object.assign(k, { cls: body.cls, done: body.done, memo: body.memo });
+      $("#nmsg").textContent = "저장했어요 ✓";
+    } catch (x) { $("#nmsg").textContent = "저장하지 못했어요: " + (x.message || x); }
+    finally { b.disabled = false; }
+  };
+};
+
+/* 서류 모양으로 인쇄: 종이 서류(hwp) 모양에 답을 채워서, 서류마다 A4 한 장씩 */
+const st = document.createElement("style"); st.textContent = window.PAPER_CSS || ""; document.head.append(st);
+const sigCache = {};
+const sigOf = async k => {
+  if (!k.sig) return "";
+  if (k.sig.startsWith("data:image")) return k.sig;
+  if (sigCache[k.token] !== undefined) return sigCache[k.token];
+  try { const j = await call({ action: "sig", token: k.token }); return sigCache[k.token] = j.ok ? j.sig || "" : ""; } catch { return ""; }
+};
+/* 화면 모양 인쇄 탭(index.html?print=1)이 서명을 달라고 부르는 곳 */
+window.sigFor = token => { const k = KIDS.find(x => x.token === token); return k ? sigOf(k) : Promise.resolve(""); };
+/* 같은 탭이 엄마들이 첨부한 서류도 받아 가요 (Apps Script "files" — 옛 버전이면 ok:false) */
+window.filesFor = token => call({ action: "files", token }).then(j => j.ok ? { files: j.files || [] } : { error: j.error || "불러오지 못했어요" }, x => ({ error: x.message || String(x) }));
+const printPaper = async list => {
+  if (!list.length || !window.PAPER) return;
+  $("#wait").hidden = false;
+  try {
+    const html = [];
+    for (let i = 0; i < list.length; i++) {
+      $("#waitn").textContent = list.length > 1 ? `${i + 1} / ${list.length}명` : "";
+      html.push(window.PAPER(list[i], await sigOf(list[i])));
+    }
+    $("#paper").innerHTML = html.join("");
+    await Promise.all([...$("#paper").querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  } finally { $("#wait").hidden = true; }
+  document.body.classList.add("printing");
+  setTimeout(() => { print(); }, 50);
+};
+addEventListener("afterprint", () => { document.body.classList.remove("printing"); });
+let shown = [];
+$("#bulk").addEventListener("click", () => {
+  if (!shown.length) return alert("인쇄할 아이가 없어요.");
+  if (shown.length > 1 && !confirm(`지금 목록에 보이는 ${shown.length}명의 서류를 모두 인쇄할까요?\n(한 명당 A4 15~18장 정도예요)`)) return;
+  printPaper(shown);
+});
+
+/* 로그인 */
+$("#lf").addEventListener("submit", async e => {
+  e.preventDefault(); PW = $("#pw").value; $("#lerr").textContent = ""; $("#lgo").disabled = true; $("#lgo").textContent = "확인 중…";
+  try { await load(); sessionStorage.setItem("form-t-pw", PW); route(); }
+  catch (x) { $("#lerr").textContent = x.message || String(x); }
+  finally { $("#lgo").disabled = false; $("#lgo").textContent = "들어가기"; }
+});
+$("#out").addEventListener("click", () => { PW = ""; sessionStorage.removeItem("form-t-pw"); location.hash = ""; KIDS = []; $("#pw").value = ""; route(); });
+addEventListener("hashchange", route);
+(async () => { if (PW) { try { await load(); } catch { } } route(); })();
+}
+</script>
+</body>
+</html>
