@@ -90,7 +90,7 @@ window.PAPER = (k, sigSrc) => {
       <tr><th rowspan="3">비상연락</th><th>이름</th><th>관계</th><th colspan="3">전화번호</th></tr>
       <tr><td class="c">${V(g("비상연락처1 이름"))}</td><td class="c">${V(g("비상연락처1 관계"))}</td><td colspan="3" class="c">${V(g("비상연락처1 전화번호"))}</td></tr>
       <tr><td class="c">${V(g("비상연락처2 이름"))}</td><td class="c">${V(g("비상연락처2 관계"))}</td><td colspan="3" class="c">${V(g("비상연락처2 전화번호"))}</td></tr>
-      <tr><th class="gr" rowspan="6">대<br>상<br><br>영<br>유<br>아</th><th>이름</th><td>${V(name)}</td><th>성별</th><td colspan="2" class="c">${circle(g("성별"), ["남", "여"])}</td><td rowspan="3" class="c small">사진<br>사진은 원에서 촬영해서 사용하겠습니다.</td></tr>
+      <tr><th class="gr" rowspan="6">대<br>상<br><br>영<br>유<br>아</th><th>이름</th><td>${V(name)}</td><th>성별</th><td colspan="2" class="c">${circle(g("성별"), ["남", "여"])}</td><td rowspan="3" class="c small">사진<br>(3×4cm)</td></tr>
       <tr><th>생년월일</th><td colspan="4">${V(g("생년월일"))}</td></tr>
       <tr><th>건강상태</th><td colspan="4">${one(t(T, "건강상태"), ["건강 양호", "허약", "질병", "기타"])}</td></tr>
       <tr><th>특이사항</th><td colspan="5">${V(t(T, "특이사항"))}</td></tr>
